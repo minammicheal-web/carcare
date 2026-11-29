@@ -454,14 +454,14 @@ html.mk-lock,html.mk-lock body{overflow:hidden!important;overscroll-behavior:non
 :root.mk-has-dock{--mk-dock-h:86px}
 :root{--mk-dock-bg:color-mix(in srgb,var(--mk-card) 80%,transparent);--mk-dock-sh:0 12px 32px rgba(10,26,51,.24),0 2px 8px rgba(10,26,51,.14)}
 :root.mk-dark{--mk-dock-bg:color-mix(in srgb,var(--mk-card) 78%,transparent);--mk-dock-sh:0 14px 34px rgba(0,0,0,.6),0 3px 10px rgba(0,0,0,.45)}
-.mk-dock:not(#mk-z):not(#mk-z){position:fixed!important;z-index:9!important;inset:auto!important;top:auto!important;right:auto!important;left:auto!important;inset-inline-start:12px!important;
- bottom:calc(14px + env(safe-area-inset-bottom))!important;transform:none!important;margin:0!important;width:max-content!important;max-width:calc(100vw - 24px - var(--mk-fab-w,0px))!important;
+.mk-dock:not(#mk-z):not(#mk-z){position:fixed!important;z-index:9!important;inset:auto!important;top:auto!important;right:auto!important;left:50%!important;
+ bottom:calc(14px + env(safe-area-inset-bottom))!important;transform:translateX(-50%)!important;margin:0!important;width:max-content!important;max-width:calc(100vw - 24px - var(--mk-fab-w,0px))!important;
  display:flex!important;flex-wrap:nowrap!important;align-items:flex-start!important;gap:0!important;padding:6px!important;border-radius:999px!important;
  border:1px solid color-mix(in srgb,var(--mk-line) 70%,transparent)!important;background:var(--mk-dock-bg)!important;
  -webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);box-shadow:var(--mk-dock-sh)!important;
  overflow-x:auto!important;overflow-y:hidden!important;scroll-behavior:smooth;
  transition:transform .38s var(--mk-ease),opacity .28s ease,padding .35s var(--mk-ease)!important}
-.mk-dock.mk-kb:not(#mk-z):not(#mk-z),.mk-dock.mk-ov:not(#mk-z):not(#mk-z){transform:translateY(140%)!important;opacity:0;pointer-events:none}
+.mk-dock.mk-kb:not(#mk-z):not(#mk-z),.mk-dock.mk-ov:not(#mk-z):not(#mk-z){transform:translate(-50%,140%)!important;opacity:0;pointer-events:none}
 .mk-dock.mk-tabs::before,.mk-dock.mk-tabs::after{margin-block:-6px;border-radius:999px}
 .mk-dock.mk-tabs::before{margin-inline:-6px -50px}
 .mk-dock.mk-tabs::after{margin-inline:-50px -6px}
@@ -526,6 +526,10 @@ html.mk-lock,html.mk-lock body{overflow:hidden!important;overscroll-behavior:non
 :root.mk-dark .mk-hbtn:not(#mk-z):not(#mk-z),:root.mk-dark .mk-appbar .ib:not(#mk-z):not(#mk-z){box-shadow:0 4px 14px rgba(0,0,0,.4)!important}
 .mk-appbar .ib.on:not(#mk-z):not(#mk-z){background:var(--mk-acc)!important;color:var(--mk-on)!important;border-color:transparent!important}
 .mk-appbar .ib svg{width:21px;height:21px}
+
+/* with an add button on screen the dock moves to the start side; without one it stays centred */
+:root.mk-dfab .mk-dock:not(#mk-z):not(#mk-z){left:auto!important;inset-inline-start:12px!important;transform:none!important}
+:root.mk-dfab .mk-dock.mk-kb:not(#mk-z):not(#mk-z),:root.mk-dfab .mk-dock.mk-ov:not(#mk-z):not(#mk-z){transform:translateY(140%)!important}
 </style>
 <script id="mk-js">
 (function(){
@@ -913,7 +917,7 @@ const setV=(k,v)=>{if(R.style.getPropertyValue(k)!==v)R.style.setProperty(k,v)};
 function dockH(){if(!dockEl)return;const bh=dockEl.offsetHeight;setV('--mk-dock-h',Math.round(bh+14)+'px');
   if(!R.classList.contains('mk-dmini'))setV('--mk-dock-bh',Math.round(bh)+'px');else setV('--mk-dock-bh',Math.round(bh)+'px');
   const f=qa('.fab').find(b=>!b.hidden&&b.getClientRects().length&&getComputedStyle(b).opacity>.1&&getComputedStyle(b).visibility!=='hidden');
-  setV('--mk-fab-w',f?(Math.round(f.offsetWidth)+10)+'px':'0px')}
+  setV('--mk-fab-w',f?(Math.round(f.offsetWidth)+10)+'px':'0px');if(R.classList.contains('mk-dfab')!==!!f)R.classList.toggle('mk-dfab',!!f)}
 /* add button: "+" in an accent circle, the words beside it fold away while scrolling down */
 function fabWrap(){if(!DOCK)return;for(const b of qa('.fab')){if(b.querySelector(':scope>.mk-fp'))continue;const tx=b.textContent;const m=tx.match(/^\s*[+＋]\s*(.*)$/s);if(!m||b.children.length)continue;
   b.textContent='';const p=D.createElement('span');p.className='mk-fp';p.textContent='+';const l=D.createElement('span');l.className='mk-fl';l.textContent=m[1].trim();b.append(p,l)}}
