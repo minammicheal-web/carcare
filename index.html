@@ -280,6 +280,11 @@ body.fabon #toast{bottom:calc(96px + env(safe-area-inset-bottom))}
 .two>*{min-width:0}
 .fld .mk-df{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 body.langscr #tabs,body.langscr .mk-tabs,body.langscr #top nav{display:none!important}
+.carhd .cht{flex:1;min-width:0}
+.carhd .edbtn{flex:none;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:18px;display:grid;place-items:center;padding:0;cursor:pointer}
+.rmrow{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.rmrow:first-of-type{border-top:0}.rmrow .tx{flex:1;min-width:0}.rmrow .ic{font-size:20px}
+.btn.sm{min-height:36px;padding:0 14px;font-size:14px}
 </style>
 <script id="mk-cfg">(function(){var L='';try{L=(JSON.parse(localStorage.getItem('carcare.v1')||'{}').settings||{}).lang||''}catch(e){}
  var en=L==='en'||(!L&&!/^ar/i.test(navigator.language||''));document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';
@@ -729,8 +734,30 @@ const fmtD=v=>{const d=pd(v);return sh(WD[d.getDay()])+' '+d.getDate()+' '+sh(MO
 function dfSync(inp){const b=dfOf.get(inp);if(!b)return;const v=inp.value,k=inp.dataset.mkKind;
   b.querySelector('.v').textContent=k==='month'?(okM(v)?MON[+v.slice(5,7)-1]+' '+v.slice(0,4):L.chooseM):(okD(v)?fmtD(v):(inp.dataset.ph||L.chooseD));
   b.classList.toggle('ph',!v);b.disabled=inp.disabled}
-{const d=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
- Object.defineProperty(HTMLInputElement.prototype,'value',{configurable:true,get(){return d.get.call(this)},set(v){d.set.call(this,v);if(dfOf.has(this))dfSync(this)}})}
+/* ---- number fields: thousands separator while typing (100000 -> 100,000). The app still reads the plain number from .value ---- */
+const numOf=new WeakSet();
+const NUMRAW=v=>String(v==null?'':v).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/٫/g,'.').replace(/[,٬\s\u00a0]/g,'');
+function numFmt(v){const r=NUMRAW(v);if(!/^-?\d*(\.\d*)?$/.test(r))return String(v==null?'':v);
+  const neg=r[0]==='-',b=neg?r.slice(1):r,i=b.indexOf('.'),ip=i<0?b:b.slice(0,i),dp=i<0?'':b.slice(i);
+  if(/^0\d/.test(ip))return r;return (neg?'-':'')+ip.replace(/\B(?=(\d{3})+(?!\d))/g,',')+dp}
+MK.numFmt=numFmt;MK.numRaw=NUMRAW;
+let VD=null;
+{const d=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');VD=d;
+ Object.defineProperty(HTMLInputElement.prototype,'value',{configurable:true,get(){const v=d.get.call(this);if(!numOf.has(this))return v;const r=NUMRAW(v);return /^-?\d*(\.\d*)?$/.test(r)?r:v},set(v){if(numOf.has(this))v=numFmt(v);d.set.call(this,v);if(dfOf.has(this))dfSync(this)}})}
+function numInput(e){const inp=e.target;if(!numOf.has(inp))return;const raw=VD.get.call(inp),f=numFmt(raw);if(f===raw)return;
+  let pos=raw.length;try{if(inp.selectionStart!=null)pos=inp.selectionStart}catch(x){}
+  const cnt=raw.slice(0,pos).replace(/[^0-9.\-٠-٩۰-۹٫]/g,'').length;VD.set.call(inp,f);
+  let n=0,p=0;while(p<f.length&&n<cnt){if(/[0-9.\-]/.test(f[p]))n++;p++}
+  try{inp.setSelectionRange(p,p)}catch(x){}}
+function numEnhance(inp){
+  if(C.groupNum===false||numOf.has(inp)||inp.classList.contains('mk-native')||inp.hasAttribute('data-nogroup'))return;
+  const t=(inp.getAttribute('type')||'text').toLowerCase(),im=(inp.getAttribute('inputmode')||'').toLowerCase();
+  if(t!=='number'&&!(t==='text'&&(im==='numeric'||im==='decimal')))return;
+  if(inp.maxLength>0||/tel|one-time-code|cc-/.test(inp.getAttribute('autocomplete')||''))return;
+  const cur=VD.get.call(inp);
+  if(t==='number'){if(!im){const st=inp.getAttribute('step');inp.setAttribute('inputmode',st&&st!=='any'&&+st===Math.round(+st)?'numeric':'decimal')}inp.type='text';inp.setAttribute('data-mk-num','')}
+  numOf.add(inp);VD.set.call(inp,numFmt(cur));inp.addEventListener('input',numInput)}
+MK.enhanceNum=numEnhance;
 function dfEnhance(inp){if(dfOf.has(inp)||inp.classList.contains('mk-native'))return;const kind=inp.type;if(kind!=='date'&&kind!=='month')return;
   inp.dataset.mkKind=kind;const min=inp.getAttribute('min'),max=inp.getAttribute('max');inp.type='hidden';
   const b=D.createElement('button');b.type='button';b.className='mk-df';b.innerHTML='<span class="v"></span>'+IC_CAL;inp.after(b);dfOf.set(inp,b);
@@ -755,6 +782,7 @@ function decorate(root){
   if(C.autoSelect)qa('select',root.nodeType===1?root:D).forEach(ddEnhance);
   if(root.nodeType===1&&C.autoDate&&root.matches('input[type=date],input[type=month]'))dfEnhance(root);
   if(root.nodeType===1&&C.autoSelect&&root.matches('select'))ddEnhance(root);
+  qa('input',root.nodeType===1?root:D).forEach(numEnhance);if(root.nodeType===1&&root.matches('input'))numEnhance(root);
 }
 MK.decorate=decorate;
 /* tab bar end fades: class only changes when the state really changes (observers fire on every classList call) */
@@ -1219,7 +1247,9 @@ function baseInterval(car,id){
 function applies(car,id){const it=ITEM[id];if(it.no&&it.no.includes(car.fuel))return false;if(it.old&&+car.year>=2016)return false;return true}
 function interval(car,id){const b=baseInterval(car,id),o=(car.cust||{})[id]||{};return {km:o.km!=null?o.km:b.km,mo:o.mo!=null?o.mo:b.mo,custom:o.km!=null||o.mo!=null,base:b}}
 const isOff=(car,id)=>!!((car.cust||{})[id]||{}).off;
-const carItems=car=>ITEMS.filter(i=>applies(car,i.id)).map(i=>i.id);
+const isRm=(car,id)=>!!((car.cust||{})[id]||{}).rm;
+const carItems=car=>ITEMS.filter(i=>applies(car,i.id)&&!isRm(car,i.id)).map(i=>i.id);
+const rmItems=car=>ITEMS.filter(i=>applies(car,i.id)&&isRm(car,i.id)).map(i=>i.id);
 
 /* ================= data ================= */
 const KEY='carcare.v1';
@@ -1357,7 +1387,7 @@ function noCar(){
     _('<button class="btn big" style="margin-top:18px" data-a="newcar">+ إضافة عربيتي</button></section>');
 }
 function carHead(c){
-  return '<div class="carhd">'+logoHtml(c.make)+'<div><b>'+esc(carName(c))+'</b><div class="muted">'+esc(c.make+' '+c.model+' · '+yr(c.year))+'</div></div></div>';
+  return '<div class="carhd">'+logoHtml(c.make)+'<div class="cht"><b>'+esc(carName(c))+'</b><div class="muted">'+esc(c.make+' '+c.model+' · '+yr(c.year))+'</div></div><button class="edbtn" data-a="editcar" aria-label="'+T('تعديل بيانات العربية','Edit car details')+'" title="'+T('تعديل بيانات العربية','Edit car details')+'">✏️</button></div>';
 }
 function vHome(){
   const c=car();if(!c)return noCar();
@@ -1377,7 +1407,7 @@ function vHome(){
   if(nx.length)h+=_('<h4 style="margin-top:14px">الجاي بعد كده</h4>')+nx.map(x=>itemRow(x)).join('');
   h+=_('<button class="btn ghost full" style="margin-top:10px" data-go="plan">كل الصيانات</button></section>');
   if(nU&&nU<st.length)h+=_('<div class="note">فيه ')+n0(nU)+_(' صيانات لسه مش عارفين آخر مرة اتعملت فيها. سجّلها من تبويب "الصيانات".</div>');
-  const docs=[['lic','🪪',_('رخصة العربية')],['ins','🛡️',_('التأمين')]].map(x=>{const ds=docState(c[x[0]]);return ds?'<button class="it '+ds.state+'" data-a="editcar"><span class="ic">'+x[1]+'</span><span class="tx"><b>'+x[2]+'</b><div class="muted">'+T(ds.n<0?_('انتهت من ')+n0(-ds.n)+_(' يوم'):_('بتنتهي ')+esc(dLong(c[x[0]]))+_(' · باقي ')+n0(ds.n)+_(' يوم'),ds.n<0?'Expired '+n0(-ds.n)+' days ago':'Expires '+esc(dLong(c[x[0]]))+' · in '+n0(ds.n)+' days')+'</div></span></button>':''}).join('');
+  const docs=[['lic','🪪',_('رخصة العربية')],['dl','🧑‍✈️',T('رخصة القيادة','Driving licence')],['ins','🛡️',_('التأمين')]].map(x=>{const ds=docState(c[x[0]]);return ds?'<button class="it '+ds.state+'" data-a="editcar"><span class="ic">'+x[1]+'</span><span class="tx"><b>'+x[2]+'</b><div class="muted">'+T(ds.n<0?_('انتهت من ')+n0(-ds.n)+_(' يوم'):_('بتنتهي ')+esc(dLong(c[x[0]]))+_(' · باقي ')+n0(ds.n)+_(' يوم'),ds.n<0?'Expired '+n0(-ds.n)+' days ago':'Expires '+esc(dLong(c[x[0]]))+' · in '+n0(ds.n)+' days')+'</div></span></button>':''}).join('');
   if(docs)h+=_('<section class="card"><h4>الأوراق</h4>')+docs+'</section>';
   return h;
 }
@@ -1394,6 +1424,9 @@ function vPlan(){
   let h='<section class="card" style="padding:12px 16px">'+carHead(c)+'</section>';
   if(c.fresh)h+=_('<div class="note"><b>ده جدول الصيانة المقترح لعربيتك.</b> اتظبط على حسب نوع الوقود والفتيس ونوع الزيت')+(c.severe?_(' وظروف القيادة الصعبة'):'')+_('. دوس على أي صيانة عشان تسجّل آخر مرة اتعملت فيها، أو تغيّر الفترة بتاعتها. <button class="link" data-a="fresh-ok" style="padding:4px 0">تمام، فهمت</button></div>');
   h+='<section class="card" style="padding:4px 16px">'+st.map(x=>itemRow(x,ivText(x.iv))).join('')+'</section>';
+  h+='<div class="muted small" style="padding:0 6px 10px">'+T('💡 لو فيه صيانة مش موجودة في عربيتك (زي الباور ستيرنج)، دوس عليها ضغطة طويلة وامسحها.','💡 If a service doesn\'t exist in your car (like power steering), long-press it to remove it.')+'</div>';
+  const rm=rmItems(c);
+  if(rm.length)h+='<section class="card" style="padding:12px 16px"><h3 style="margin:0 0 4px">'+T('صيانات اتشالت','Removed services')+' ('+n0(rm.length)+')</h3>'+rm.map(id=>'<div class="rmrow"><span class="ic">'+ITEM[id].ic+'</span><span class="tx">'+esc(ITEM[id].n)+'</span><button class="btn tonal sm" data-a="restoreitem" data-id="'+id+'">'+T('رجّعها','Restore')+'</button></div>').join('')+'</section>';
   h+=_('<div class="muted small" style="padding:0 6px 10px">الجدول ده استرشادي ومبني على المواعيد المعروفة للصيانة. كتالوج عربيتك هو المرجع الأساسي، وتقدر تعدّل أي فترة بنفسك.</div>');
   return h;
 }
@@ -1419,7 +1452,7 @@ function vCars(){
 }
 
 /* ---- add / edit car ---- */
-function blankCar(){return {id:uid(),make:'',model:'',year:0,fuel:'petrol',trans:'auto',oil:'syn',severe:true,odo:'',nick:'',lic:'',ins:'',added:todayStr(),reads:[],last:{},cust:{}}}
+function blankCar(){return {id:uid(),make:'',model:'',year:0,fuel:'petrol',trans:'auto',oil:'syn',severe:true,odo:'',nick:'',lic:'',ins:'',dl:'',added:todayStr(),reads:[],last:{},cust:{}}}
 let edit=null;
 function startCar(c){edit=c?JSON.parse(JSON.stringify(c)):blankCar();edit._new=!c;go('setup')}
 function vSetup(){
@@ -1434,7 +1467,7 @@ function vSetup(){
     fld(_('عداد الكيلومترات دلوقتي'),'<input type="text" inputmode="numeric" id="c-odo" value="'+esc(e.odo===''?'':String(e.odo))+_('" placeholder="مثلاً 85000"><span class="unit">كم</span>'))+
     fld(_('اسم للعربية (اختياري)'),'<input type="text" id="c-nick" value="'+esc(e.nick)+_('" placeholder="مثلاً عربية البيت">'))+
     '<div style="margin-top:14px">'+swLine('id="c-sev"',e.severe,_('ظروف قيادة صعبة'),_('زحمة كتير، حر، تراب، أو مشاوير قصيرة. بيخلّي مواعيد الصيانة أقرب.'))+'</div></section>'+
-    _('<section class="card"><h3>الأوراق (اختياري)</h3><div class="two">')+fld(_('انتهاء الرخصة'),'<input type="date" id="c-lic" value="'+esc(e.lic)+'">')+fld(_('انتهاء التأمين'),'<input type="date" id="c-ins" value="'+esc(e.ins)+'">')+'</div>'+
+    _('<section class="card"><h3>الأوراق (اختياري)</h3><div class="two">')+fld(_('انتهاء الرخصة'),'<input type="date" id="c-lic" value="'+esc(e.lic)+'">')+fld(_('انتهاء التأمين'),'<input type="date" id="c-ins" value="'+esc(e.ins)+'">')+'</div>'+fld(T('انتهاء رخصة القيادة','Driving licence expiry'),'<input type="date" id="c-dl" value="'+esc(e.dl||'')+'">')+
     _('<div class="muted small" style="margin-top:8px">هنفكّرك قبل ميعاد التجديد بشهر وبأسبوع.</div></section>')+
     '<button class="btn big" data-a="savecar">'+(e._new?_('كمّل واعرض جدول الصيانة'):_('حفظ'))+'</button>';
   if(!e._new)h+=_('<button class="btn ghost full" style="margin-top:10px" data-a="delcar">مسح العربية</button>');
@@ -1466,7 +1499,7 @@ function readCarForm(){
   const o=$('#c-odo');if(o)e.odo=o.value.trim()===''?'':toNum(o.value);
   const n=$('#c-nick');if(n)e.nick=n.value.trim();
   const s=$('#c-sev');if(s)e.severe=s.checked;
-  const l=$('#c-lic');if(l)e.lic=l.value;const i=$('#c-ins');if(i)e.ins=i.value;
+  const l=$('#c-lic');if(l)e.lic=l.value;const i=$('#c-ins');if(i)e.ins=i.value;const dl=$('#c-dl');if(dl)e.dl=dl.value;
 }
 function saveCar(){
   readCarForm();const e=edit;
@@ -1476,11 +1509,21 @@ function saveCar(){
   if(e.odo===''||isNaN(e.odo)||e.odo<0){toast(_('اكتب عداد الكيلومترات'));const o=$('#c-odo');if(o)o.focus();return}
   const isNew=e._new;delete e._new;delete e._oilTouched;
   const old=S.cars.find(c=>c.id===e.id);
+  if(old&&lastRead(old).km!==e.odo)e.reads=(e.reads||[]).filter(r=>r.km<=e.odo); /* fixing a wrong reading: drop the higher ones */
   if(!old||lastRead(old).km!==e.odo)addReading(e,todayStr(),e.odo);
   if(isNew){e.fresh=true;S.cars.push(e)}else S.cars[S.cars.indexOf(old)]=e;
   S.cur=e.id;edit=null;save();
   view=isNew?'plan':'cars';try{history.replaceState({v:view},'')}catch(x){}render();window.scrollTo(0,0);
   toast(isNew?_('تمام! ده جدول الصيانة المقترح لعربيتك'):_('اتحفظت'));
+}
+function openItem(id){itemId=id;go('item')}
+async function rmItem(id){
+  const c=car(),it=ITEM[id];if(!c||!it)return;
+  const ok=await ask(T('تمسح «'+it.n+'» من عربيتك؟','Remove “'+it.n+'” from your car?'),T('مسح','Remove'),T('مش هتظهر في الجدول ولا التنبيهات. تقدر ترجّعها بعدين من آخر صفحة الصيانات.','It won\'t show in the schedule or reminders. You can restore it later at the bottom of the Services tab.'));
+  if(!ok)return;
+  c.cust=c.cust||{};const o=c.cust[id]||{};o.rm=true;c.cust[id]=o;save();
+  if(view==='item'){try{history.back()}catch(e){back()}}else render();
+  toast(T('اتمسحت','Removed'));
 }
 async function delCar(id){
   const c=S.cars.find(x=>x.id===id);if(!c)return;
@@ -1673,7 +1716,8 @@ function vItem(){
     fld(_('أو كل كام شهر'),'<input type="text" inputmode="numeric" id="i-mo" value="'+(iv.mo?iv.mo:'')+_('" placeholder="—"><span class="unit">شهر</span>'))+'</div>'+
     _('<div class="muted small" style="margin-top:8px">المقترح لعربيتك: ')+esc(ivText(iv.base)||'—')+_('. اللي ييجي الأول من الاتنين هو الميعاد.</div>')+
     '<div class="btns"><button class="btn ghost" data-a="ivreset"'+(iv.custom?'':' disabled')+_('>رجّع المقترح</button><button class="btn" data-a="ivsave">حفظ الفترة</button></div>')+
-    '<div style="margin-top:12px">'+swLine('id="i-on"',!st.off,_('تابع الصيانة دي'),_('اقفلها لو مش موجودة في عربيتك، زي سير التايمن في الموتور اللي بجنزير.'))+'</div></section>';
+    '<div style="margin-top:12px">'+swLine('id="i-on"',!st.off,_('تابع الصيانة دي'),_('اقفلها لو مش موجودة في عربيتك، زي سير التايمن في الموتور اللي بجنزير.'))+'</div>'+
+    '<button class="btn ghost" data-a="rmitem" data-id="'+id+'" style="color:var(--danger-fg);width:100%;margin-top:8px">🗑️ '+T('مسح الصيانة دي من عربيتي','Remove this service from my car')+'</button></section>';
   const L=S.log.filter(x=>x.car===c.id&&x.items.includes(id)).sort((a,b)=>a.d<b.d?1:-1);
   if(L.length)h+=_('<section class="card" style="padding:4px 16px"><h4 style="margin-top:12px">اتعملت قبل كده</h4>')+L.map(x=>'<button class="lg" data-a="openlog" data-id="'+x.id+'"><span class="tx"><b>'+esc(dLong(x.d))+'</b><div class="muted">'+(x.km?km(x.km):'')+(x.shop?' · '+esc(x.shop):'')+'</div></span>'+(x.cost?'<span class="amt">'+n0(x.cost)+_(' ج.م</span>'):'')+'</button>').join('')+'</section>';
   return h;
@@ -1833,7 +1877,7 @@ function planItems(){
     });
     if(s.odoEvery>0){const l=lastRead(c),d=addDays(l.d,s.odoEvery);
       out.push({t:nextAt(d<t?t:d),id:'odo-'+c.id,k:'remind',title:_('🚗 سجّل عداد ')+nm,text:_('اكتب رقم العداد عشان نحسب مواعيد الصيانة صح.')});}
-    if(s.remindOn)[['lic',_('رخصة العربية')],['ins',_('التأمين')]].forEach(x=>{const d=c[x[0]];if(!d)return;
+    if(s.remindOn)[['lic',_('رخصة العربية')],['dl',LANG==='en'?'driving licence':'رخصة القيادة'],['ins',_('التأمين')]].forEach(x=>{const d=c[x[0]];if(!d)return;
       [[-30,_('باقي شهر على انتهاء ')],[-7,_('باقي أسبوع على انتهاء ')],[0,_('النهارده آخر يوم في ')]].forEach((a,j)=>{const day=addDays(d,a[0]),tt=atTime(day,T);if(tt>now)out.push({t:tt,id:'doc-'+c.id+'-'+x[0]+j,k:'remind',title:'🪪 '+a[1]+x[1],text:nm+_(': جدّدها في ميعادها.')})})});
   });
   return out.sort((a,b)=>a.t-b.t).slice(0,60);
@@ -1902,6 +1946,8 @@ document.addEventListener('click',ev=>{
     case 'setlang':setLang(t.dataset.v);break;
     case 'newcar':startCar();break;
     case 'editcar':startCar(car());break;
+    case 'rmitem':rmItem(id);break;
+    case 'restoreitem':{const c=car();const o=(c.cust||{})[id];if(o){delete o.rm;if(!Object.keys(o).length)delete c.cust[id]}save();render();toast(T('رجعت الصيانة','Service restored'));break}
     case 'savecar':saveCar();break;
     case 'delcar':delCar(edit.id);break;
     case 'pickcar':S.cur=id;save();switchTab('home');toast(_('اخترت ')+carName(car()));break;
@@ -1952,7 +1998,7 @@ document.addEventListener('change',ev=>{
 /* long-press on a car or a log entry: bottom-sheet menu */
 let lpT=null,lpFired=false,lpXY=null;
 document.addEventListener('pointerdown',ev=>{
-  const el=ev.target.closest('.lg[data-a=pickcar],.lg[data-a=openlog],.lg[data-a=openfuel]');if(!el)return;
+  const el=ev.target.closest('.lg[data-a=pickcar],.lg[data-a=openlog],.lg[data-a=openfuel],.it[data-a=item]');if(!el)return;
   lpXY=[ev.clientX,ev.clientY];clearTimeout(lpT);
   lpT=setTimeout(()=>{lpFired=true;try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}longMenu(el)},500);
 });
@@ -1960,6 +2006,8 @@ document.addEventListener('pointerdown',ev=>{
 document.addEventListener('pointermove',ev=>{if(lpXY&&Math.hypot(ev.clientX-lpXY[0],ev.clientY-lpXY[1])>10)clearTimeout(lpT)});
 function longMenu(el){
   const id=el.dataset.id,isCar=el.dataset.a==='pickcar',isFuel=el.dataset.a==='openfuel';
+  if(el.dataset.a==='item'){const it=ITEM[id];
+    openModal('<h3>'+it.ic+' '+esc(it.n)+'</h3><div class="menu"><button data-lm="openitem" data-id="'+id+'"><span class="ic">📋</span>'+T('فتح','Open')+'<span class="go">›</span></button><button data-lm="rmitem" data-id="'+id+'" style="color:var(--danger-fg)"><span class="ic">🗑️</span>'+T('مسح من عربيتي','Remove from my car')+'<span class="go">›</span></button></div>');return}
   openModal('<div class="menu">'+(isCar?'<button data-lm="open" data-id="'+id+_('"><span class="ic">🚗</span>اختارها<span class="go">›</span></button><button data-lm="edit" data-id="')+id+_('"><span class="ic">✏️</span>تعديل<span class="go">›</span></button><button data-lm="delcar" data-id="')+id+_('" style="color:var(--danger-fg)"><span class="ic">🗑️</span>مسح<span class="go">›</span></button>'):
     '<button data-lm="'+(isFuel?'openfuel':'openlog')+'" data-id="'+id+_('"><span class="ic">✏️</span>فتح وتعديل<span class="go">›</span></button><button data-lm="')+(isFuel?'delfuel':'dellog')+'" data-id="'+id+_('" style="color:var(--danger-fg)"><span class="ic">🗑️</span>مسح<span class="go">›</span></button>'))+'</div>');
 }
@@ -1972,6 +2020,8 @@ document.addEventListener('click',ev=>{
   else if(k==='dellog')delLog(id);
   else if(k==='openfuel')fuelSheet(id);
   else if(k==='delfuel')delFuel(id);
+  else if(k==='openitem')openItem(id);
+  else if(k==='rmitem')rmItem(id);
 },true);
 window.addEventListener('popstate',()=>{closeMs();closePick();if($('#modal').classList.contains('show'))closeModal();if(view!=='home')back();});
 /* Android back: close our picker first (registered as an overlay too) */
