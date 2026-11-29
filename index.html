@@ -516,8 +516,9 @@ html.mk-lock,html.mk-lock body{overflow:hidden!important;overscroll-behavior:non
 /* ---------- 19 · glass app bar: stays on top; title at the start, round glass buttons at the end ---------- */
 .mk-appbar:not(#mk-z){position:sticky!important;top:0!important;z-index:8!important;background:transparent!important;
  transition:background-color .3s,box-shadow .3s,-webkit-backdrop-filter .3s,backdrop-filter .3s}
-.mk-appbar.mk-glass:not(#mk-z){background:var(--mk-dock-bg)!important;-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);
- box-shadow:0 1px 0 color-mix(in srgb,var(--mk-line) 80%,transparent),0 6px 18px rgba(10,26,51,.08)!important}
+.mk-appbar.mk-glass:not(#mk-z){background:var(--mk-bg,var(--bg))!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+.mk-appbar:not(#mk-z)::after{content:'';position:absolute;left:0;right:0;top:100%;height:40px;pointer-events:none;background:linear-gradient(to bottom,var(--mk-bg,var(--bg)),color-mix(in srgb,var(--mk-bg,var(--bg)) 0%,transparent));opacity:0;transition:opacity .3s}
+.mk-appbar.mk-glass:not(#mk-z)::after{opacity:1}
 .mk-appbar .mk-title{transition:font-size .3s var(--mk-ease)}
 .mk-appbar.mk-glass .mk-title:not(#mk-z){font-size:25px!important}
 .mk-hbtn:not(#mk-z):not(#mk-z),.mk-appbar .ib:not(#mk-z):not(#mk-z){width:46px!important;height:46px!important;min-width:46px;border-radius:50%!important;
