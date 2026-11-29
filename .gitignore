@@ -1,6 +1,9 @@
 android/app/src/main/assets/
 android/app/src/main/res/*
 !android/app/src/main/res/xml/
+!android/app/src/main/res/values/
+!android/app/src/main/res/values-night/
+!android/app/src/main/res/values-v31/
 android/.gradle/
 android/build/
 android/app/build/
