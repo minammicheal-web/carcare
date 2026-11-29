@@ -288,8 +288,8 @@ body.langscr #tabs,body.langscr .mk-tabs,body.langscr #top nav{display:none!impo
 </style>
 <script id="mk-cfg">(function(){var L='';try{L=(JSON.parse(localStorage.getItem('carcare.v1')||'{}').settings||{}).lang||''}catch(e){}
  var en=L==='en'||(!L&&!/^ar/i.test(navigator.language||''));document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';
- window.MKCFG={/*mkx*/you:{after:'.ms[data-ms=theme]',label:L==='en'?'Wallpaper colours':'ألوان الخلفية',hint:L==='en'?'Use the colours of your wallpaper (Material You)':'التطبيق ياخد ألوانه من خلفية موبايلك'},store:'carcare.v1',reload:()=>__app.mk.reload(),swipe:[{sel:'#view button.lg[data-a=openfuel]',edit:el=>el.click(),del:el=>__app.mk.delFuel(el.dataset.id)},{sel:'#view button.lg[data-a=openlog]',edit:el=>el.click(),del:el=>__app.mk.delLog(el.dataset.id)}],/*mkx-end*/icons:{"home": "🏠", "plan": "🔧", "log": "📋", "fuel": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M19.77 7.23l.01-.01-3.72-3.72L15 4.56l2.11 2.11c-.94.36-1.61 1.26-1.61 2.33 0 1.38 1.12 2.5 2.5 2.5.36 0 .69-.08 1-.21v7.21c0 .55-.45 1-1 1s-1-.45-1-1V14c0-1.1-.9-2-2-2h-1V5c0-1.1-.9-2-2-2H6c-1.1 0-2 .9-2 2v16h10v-7.5h1.5v5c0 1.38 1.12 2.5 2.5 2.5s2.5-1.12 2.5-2.5V9c0-.69-.28-1.32-.73-1.77zM12 10H6V5h6v5zm6 0c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z\"/></svg>", "cars": "🚗"},tabs:'#tabs',tab:'#tabs .tab',overlays:[{sel:'#modal',cls:'show',panel:'#sheet',kind:'sheet'},{sel:'#pick',cls:'show',panel:'#pickbox',kind:'dialog',close:function(){var p=document.getElementById('pick');if(p&&p.classList.contains('show'))p.classList.remove('show');return true}}],
- view:'#view',title:'#title',dotSel:'.dot',gear:'#gear',hbtns:'#back',autoDate:true,weekStart:en?1:6,rtl:!en,
+ window.MKCFG={hideBar:false,bar:{max:4,key:'carcare'},find:{go:k=>__app.go(k),screens:()=>__app.screens()},/*mkx*/you:{after:'.ms[data-ms=theme]',label:L==='en'?'Wallpaper colours':'ألوان الخلفية',hint:L==='en'?'Use the colours of your wallpaper (Material You)':'التطبيق ياخد ألوانه من خلفية موبايلك'},store:'carcare.v1',reload:()=>__app.mk.reload(),swipe:[{sel:'#view button.lg[data-a=openfuel]',edit:el=>el.click(),del:el=>__app.mk.delFuel(el.dataset.id)},{sel:'#view button.lg[data-a=openlog]',edit:el=>el.click(),del:el=>__app.mk.delLog(el.dataset.id)}],/*mkx-end*/icons:{"home": "🏠", "plan": "🔧", "log": "📋", "fuel": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M19.77 7.23l.01-.01-3.72-3.72L15 4.56l2.11 2.11c-.94.36-1.61 1.26-1.61 2.33 0 1.38 1.12 2.5 2.5 2.5.36 0 .69-.08 1-.21v7.21c0 .55-.45 1-1 1s-1-.45-1-1V14c0-1.1-.9-2-2-2h-1V5c0-1.1-.9-2-2-2H6c-1.1 0-2 .9-2 2v16h10v-7.5h1.5v5c0 1.38 1.12 2.5 2.5 2.5s2.5-1.12 2.5-2.5V9c0-.69-.28-1.32-.73-1.77zM12 10H6V5h6v5zm6 0c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z\"/></svg>", "cars": "🚗"},tabs:'#tabs',tab:'#tabs .tab',overlays:[{sel:'#modal',cls:'show',panel:'#sheet',kind:'sheet'},{sel:'#pick',cls:'show',panel:'#pickbox',kind:'dialog',close:function(){var p=document.getElementById('pick');if(p&&p.classList.contains('show'))p.classList.remove('show');return true}}],
+ view:'#view',title:'#title',dotSel:'.dot',gear:'#gear',hbtns:'#back,#mkxSearch',autoDate:true,weekStart:en?1:6,rtl:!en,
  text:en?{deleted:L==='en'?'Deleted':'اتمسحت',undo:L==='en'?'Undo':'تراجع',date:'Select date',month:'Select month',none:'No date',cancel:'Cancel',ok:'OK',clear:'Clear',today:'Today',thism:'This month',chooseD:'Choose a date',chooseM:'Choose a month',
   mon:['January','February','March','April','May','June','July','August','September','October','November','December'],wd:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],wl:['S','M','T','W','T','F','S'],short:0}
  :{deleted:'اتمسحت',undo:'تراجع',date:'اختار التاريخ',month:'اختار الشهر',none:'من غير تاريخ',cancel:'إلغاء',ok:'تمام',clear:'مسح',today:'النهارده',thism:'الشهر ده',chooseD:'اختار تاريخ',chooseM:'اختار شهر',
@@ -1492,7 +1492,7 @@ window.MUPD={check:check};
 <!-- mupd:end -->
 </head>
 <body>
-<div id="top"><header><button id="back" class="hide" aria-label="رجوع">‹</button><h1 id="title"><bdi dir="ltr">CarCare<span class="dot">.</span></bdi></h1><button id="gear" data-go="settings" aria-label="الإعدادات"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button></header>
+<div id="top"><header><button id="back" class="hide" aria-label="رجوع">‹</button><h1 id="title"><bdi dir="ltr">CarCare<span class="dot">.</span></bdi></h1><button id="mkxSearch" type="button" aria-label="بحث"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button><button id="gear" data-go="settings" aria-label="الإعدادات"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button></header>
 <nav id="tabs" aria-label="الأقسام"></nav></div>
 <main id="view"></main>
 <div id="modal"><div id="sheet"></div></div>
@@ -2418,8 +2418,172 @@ if(S.cars.length&&!car())S.cur=S.cars[0].id;
 render();
 syncNative();
 window.__app={mk:{reload(){S=load();render()},delFuel(id){S.fuel=S.fuel.filter(f=>f.id!==id);save();render()},delLog(id){const c=car();S.log=S.log.filter(l=>l.id!==id);if(c){Object.keys(c.last||{}).forEach(k=>{if(c.last[k].log===id)delete c.last[k]});recomputeLast(c)}save();render()}},odoCandidates:odoCandidates,fuelStats:fuelStats,get:()=>S,set:o=>{S=o;save();render()},status:status,allStatus:allStatus,planItems:planItems,interval:interval,odoNow:odoNow,avgPerDay:avgPerDay,go:go,startCar:startCar,edit:()=>edit};
+window.__app.go=go;window.__app.screens=()=>{const V=({fuel:vFuel,home:vHome,plan:vPlan,log:vLog,cars:vCars,settings:vSettings}),ks=Object.keys(V),T2=(typeof TITLES!=='undefined'?TITLES:{});return ks.map(k=>{const t=(TABS.find(x=>x[0]===k)||[]),lab=k==='settings'?(T2.settings||'Settings'):(t[t.length-1]||T2[k]||k);return[k,String(lab).replace(/<[^>]*>/g,''),()=>{try{return V[k]()}catch(e){return''}}]})};
+
+
+
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
 </script>
+<!-- mkx2:start · shared app chrome: search popup, bottom bar with More, hold + for voice. Same block in every app; configure through MKCFG (bar, find, voice). -->
+<style>
+.mkx-pop{position:fixed;inset:0;z-index:2147483000;background:color-mix(in srgb,var(--mk-bg,var(--bg,#f1f4f9)) 40%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}.mkx-pop[hidden]{display:none}
+.mkx-box{position:absolute;top:calc(14px + env(safe-area-inset-top));left:12px;right:12px;max-width:600px;margin:0 auto;max-height:min(74vh,640px);overflow:auto;overscroll-behavior:contain;box-sizing:border-box;background:var(--mk-card,var(--card,#fff));color:var(--mk-ink,var(--ink,var(--text,#0a1a33)));border:1px solid var(--mk-line,var(--line,#e0e6ef));border-radius:28px;padding:6px 8px 12px;box-shadow:0 24px 60px rgba(4,12,30,.35),0 6px 16px rgba(4,12,30,.18);font:inherit;text-align:start}
+.mkx-pop.mkx-low .mkx-box{top:auto;bottom:calc(96px + env(safe-area-inset-bottom))}
+.mkx-bar{display:flex;align-items:center;gap:2px;border-bottom:1px solid var(--mk-line,var(--line,#e0e6ef));padding:2px 0 6px;min-height:56px;box-sizing:border-box;position:sticky;top:-6px;z-index:1;background:inherit}
+.mkx-bar input{flex:1;min-width:0;height:48px;border:0!important;background:none!important;box-shadow:none!important;outline:0;font:inherit;font-size:17px;color:inherit;padding:0 6px;margin:0}.mkx-bar input::-webkit-search-cancel-button{display:none}
+.mkx-x{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:none;color:inherit;display:grid;place-items:center;cursor:pointer;padding:0}.mkx-x[hidden]{display:none}[dir=rtl] .mkx-x.bk svg{transform:scaleX(-1)}
+.mkx-hd{font-size:13px;font-weight:700;color:var(--mk-mute,var(--mute,var(--muted,var(--mut,#55647c))));margin:14px 6px 8px}.mkx-hd b{color:inherit;color:var(--mk-ink,var(--ink,var(--text,#0a1a33)))}
+.mkx-t{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 8px 4px}.mkx-t h2{margin:0;font-size:22px}
+.mkx-res{list-style:none;margin:6px 0 0;padding:0}.mkx-res button{display:flex;align-items:center;gap:12px;width:100%;text-align:start;border:0;background:none;font:inherit;color:inherit;padding:8px;border-radius:14px;min-height:56px;cursor:pointer}.mkx-res button:active{background:var(--mk-soft,color-mix(in srgb,currentColor 9%,transparent))}
+.mkx-ic{width:40px;height:40px;border-radius:50%;background:var(--mk-tint,var(--tint,var(--soft,#dce7f8)));color:var(--mk-acc,var(--acc,var(--accent,#0d3b8c)));display:grid;place-items:center;flex:none;font-size:18px}.mkx-ic svg{width:22px;height:22px}
+.mkx-st{flex:1;min-width:0}.mkx-st small{display:block;color:var(--mk-mute,var(--mute,var(--muted,var(--mut,#55647c))));font-size:13px}
+.mkx-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 4px}.mkx-chips button{border:1px solid var(--mk-line,var(--line,#e0e6ef));background:var(--mk-soft,color-mix(in srgb,currentColor 9%,transparent));color:inherit;border-radius:999px;padding:8px 16px;min-height:44px;font:inherit;font-size:14px;font-weight:600;text-align:start;cursor:pointer;display:inline-flex;align-items:center;gap:6px}.mkx-chips button small{display:block;font-weight:400;color:var(--mk-mute,var(--mute,var(--muted,var(--mut,#55647c))));font-size:12px}.mkx-chips svg{width:18px;height:18px}
+.mkx-pop mark{background:color-mix(in srgb,var(--mk-acc,var(--acc,#0d3b8c)) 22%,transparent);color:inherit;border-radius:4px;padding:0 1px}
+.mkx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:6px 4px 4px}
+.mkx-tile{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:14px;min-height:104px;box-sizing:border-box;background:var(--mk-soft,color-mix(in srgb,currentColor 9%,transparent));border:1px solid var(--mk-line,var(--line,#e0e6ef));border-radius:20px;color:inherit;font:inherit;text-align:start;cursor:pointer;transition:transform .2s cubic-bezier(.2,.8,.2,1)}.mkx-tile:active{transform:scale(.97)}
+.mkx-tile .mkx-ic{border-radius:14px;margin-bottom:10px;background:var(--mk-card,var(--card,#fff))}.mkx-tile b{font-size:15px}
+.mkx-btn{display:block;width:calc(100% - 8px);margin:12px 4px 2px;min-height:48px;border-radius:999px;border:0;background:var(--mk-tint,var(--tint,var(--soft,#dce7f8)));color:var(--mk-acc,var(--acc,#0d3b8c));font:inherit;font-weight:700;cursor:pointer}
+.mkx-chk{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;border:0;background:none;color:inherit;font:inherit;text-align:start;padding:6px 8px;border-radius:14px;cursor:pointer}.mkx-chk:active{background:var(--mk-soft,color-mix(in srgb,currentColor 9%,transparent))}
+.mkx-chk .mkx-rd{width:22px;height:22px;border-radius:50%;border:2px solid var(--mk-mute,var(--mute,#76849a));flex:none;display:grid;place-items:center;box-sizing:border-box;transition:background-color .2s,border-color .2s}.mkx-chk[aria-checked=true] .mkx-rd{background:var(--mk-acc,var(--acc,#0d3b8c));border-color:var(--mk-acc,var(--acc,#0d3b8c))}.mkx-chk .mkx-rd svg{opacity:0;transition:opacity .2s;color:var(--mk-on,var(--on,#fff))}.mkx-chk[aria-checked=true] .mkx-rd svg{opacity:1}
+.mkx-chk .mkx-ic{width:34px;height:34px;font-size:16px}.mkx-chk .mkx-ic svg{width:19px;height:19px}
+[data-mkx-more]:not(#mk-z):not(#mk-z):not(#mk-z){display:none!important}
+#mkxSearch{display:grid;place-items:center}
+</style>
+<script>
+(function(){'use strict';
+const C=window.MKCFG||{},D=document,R=D.documentElement,RM=matchMedia('(prefers-reduced-motion: reduce)');
+const AR=()=>/^ar/i.test(R.lang||'')||(R.dir||D.body.dir)==='rtl';
+const T=(en,ar)=>AR()?ar:en;
+const q=(s,r)=>(r||D).querySelector(s),qa=(s,r)=>s?[...(r||D).querySelectorAll(s)]:[];
+const E=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const clean=x=>String(x||'').replace(/[\p{Extended_Pictographic}️‍⁨⁩›‹▾]/gu,'').replace(/\s+/g,' ').trim();
+const N=x=>clean(x).toLowerCase().normalize('NFKD').replace(/[̀-ًͯ-ٰٟـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
+const haptic=k=>{try{if(window.MKN&&MKN.haptic)MKN.haptic(k);else if(window.MK&&MK.haptic)MK.haptic(k)}catch(e){}};
+const SVG={search:'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>',
+ back:'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>',
+ x:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+ more:'<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="3.5"/></svg>',
+ tick:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+ page:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg>'};
+C.icons=C.icons||{};(()=>{const v=C.vars||{},r=[];['ink','mute','acc','on','tint','card','line','bg'].forEach(k=>{if(v[k])r.push(`--mk-${k}:var(${v[k]})`)});if(r.length){const st=D.createElement('style');st.textContent=`.mkx-pop{${r.join(';')}}`;D.head.appendChild(st)}})();if(!C.icons.more)C.icons.more=SVG.more;
+
+/* ---------- popup that grows out of the button that opened it, over a blurred page ---------- */
+const POPS=[];
+function makePop(label){const box=D.createElement('div');box.className='mkx-pop';box.hidden=true;box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label',label);
+ const panel=D.createElement('div');panel.className='mkx-box';box.appendChild(panel);D.body.appendChild(box);
+ const P={box,panel,from:null,anim:null,closing:false,onClose:null};
+ const run=open=>{if(P.anim)P.anim.forEach(a=>a.cancel());if(RM.matches||!panel.animate)return Promise.resolve();
+  const b=(P.from&&P.from.isConnected?P.from:panel).getBoundingClientRect(),p=panel.getBoundingClientRect(),cx=b.left+b.width/2-p.left,cy=b.top+b.height/2-p.top,r=Math.max(8,Math.min(b.width,b.height)/2),
+   Rr=Math.hypot(Math.max(cx,p.width-cx),Math.max(cy,p.height-cy))+8,c0=`circle(${r}px at ${cx}px ${cy}px)`,c1=`circle(${Rr}px at ${cx}px ${cy}px)`,k=open?[c0,c1]:[c1,c0],d=open?380:260;
+  P.anim=[panel.animate([{clipPath:k[0],opacity:open?.6:1},{clipPath:k[1],opacity:open?1:.4}],{duration:d,easing:open?'cubic-bezier(.2,.9,.25,1)':'cubic-bezier(.4,0,.8,.4)',fill:'both'}),box.animate([{opacity:open?0:1},{opacity:open?1:0}],{duration:d,easing:'ease',fill:'both'})];
+  return P.anim[0].finished.catch(()=>{})};
+ P.open=from=>{hookBack();P.from=from||null;P.closing=false;box.classList.toggle('mkx-low',!!(from&&from.getBoundingClientRect().top>innerHeight/2));box.hidden=false;D.body.style.overflow='hidden';if(!POPS.includes(P))POPS.push(P);
+  run(true).then(()=>{if(P.anim&&!P.closing){P.anim.forEach(a=>a.cancel());P.anim=null}})};
+ P.close=()=>{if(box.hidden||P.closing)return;P.closing=true;const i=POPS.indexOf(P);if(i>=0)POPS.splice(i,1);const a=D.activeElement;if(a&&box.contains(a))a.blur();
+  run(false).then(()=>{box.hidden=true;P.closing=false;if(!POPS.length)D.body.style.overflow='';if(P.anim){P.anim.forEach(a=>a.cancel());P.anim=null}if(P.onClose)P.onClose()})};
+ box.addEventListener('click',e=>{if(e.target===box)P.close()});
+ box.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();P.close()}});
+ return P}
+function hookBack(){if(!window.MK||MK.__mkx2)return;const ob=MK.back;MK.back=function(){if(ob&&D.querySelector('.mk-ddmenu,.mk-pk'))return ob.apply(this,arguments);const p=POPS[POPS.length-1];if(p){p.close();return true}return ob?ob.apply(this,arguments):false};MK.__mkx2=1}
+const scrollToLabel=(label,root)=>setTimeout(()=>{const want=N(label);const el=qa('h1,h2,h3,h4,legend,.menu button,button,summary,label',root||(C.view&&q(C.view))||D.body).find(x=>x.offsetParent&&N(x.textContent)===want)||qa('h2,h3,h4,.menu button',root||D.body).find(x=>x.offsetParent&&N(x.textContent).includes(want));
+ if(!el)return;const c=el.closest('.card,section,.menu,fieldset')||el;window.scrollTo({top:Math.max(0,c.getBoundingClientRect().top+scrollY-110),behavior:RM.matches?'auto':'smooth'});
+ try{c.animate([{boxShadow:'0 0 0 0 transparent'},{boxShadow:'0 0 0 4px color-mix(in srgb,var(--mk-acc,var(--acc,#0d3b8c)) 45%,transparent)'},{boxShadow:'0 0 0 0 transparent'}],{duration:1400,delay:250,easing:'ease-in-out'})}catch(e){}},460);
+
+/* ---------- tabs ---------- */
+const tabKey=t=>t.dataset.tab||t.dataset.p||t.dataset.go||(t.getAttribute('href')||'').replace(/^#/,'')||t.id||'';
+const tabsBox=()=>C.tabs&&q(C.tabs);
+const allTabs=()=>qa(C.tab).filter(t=>!t.hasAttribute('data-mkx-morebtn'));
+const tabLabel=t=>clean((q('.mk-tl',t)||t).textContent);
+const tabIcon=t=>{const ic=C.icons[tabKey(t)];if(ic)return ic;const ti=q('.mk-ti',t);if(ti&&ti.innerHTML.trim())return ti.innerHTML;const s=q('svg',t);return s?s.outerHTML:SVG.page};
+
+/* ---------- bottom bar: up to 4 chosen tabs + More (only when the app has more than 4) ---------- */
+const BAR=C.bar===false?null:Object.assign({max:4},C.bar||{}),A='data-mkx-more',KEY='mkx-dock:'+(BAR&&BAR.key||C.store||location.pathname);
+let moreBtn=null,visTabs=[],applying=false;
+const lsGet=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}},lsSet=v=>{try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}};
+function chosen(){const keys=visTabs.map(tabKey),s=lsGet();let c=Array.isArray(s)?s.filter(k=>keys.includes(k)):[];if(!c.length)c=keys.slice(0,BAR.max);return c.slice(0,BAR.max)}
+function apply(){const box=tabsBox();if(!BAR||!box||applying)return;applying=true;try{
+ const tabs=allTabs();visTabs=tabs.filter(t=>{const had=t.hasAttribute(A);if(had)t.removeAttribute(A);const v=!(t.hidden||getComputedStyle(t).display==='none');if(had&&v)t.setAttribute(A,'');return v});
+ if(visTabs.length<=BAR.max){visTabs.forEach(t=>{if(t.hasAttribute(A))t.removeAttribute(A)});if(moreBtn){moreBtn.remove();moreBtn=null}return}
+ const c=chosen();visTabs.forEach(t=>{const off=!c.includes(tabKey(t));if(t.hasAttribute(A)!==off)t.toggleAttribute(A,off)});
+ if(!moreBtn||!moreBtn.isConnected){const f=tabs[0];moreBtn=D.createElement(f.tagName==='A'?'a':'button');if(moreBtn.tagName==='BUTTON')moreBtn.type='button';else moreBtn.href='#';
+  moreBtn.className=[...f.classList].filter(x=>!/^mk-|^on$|^active$|^cost$/.test(x)).join(' ');
+  if(f.dataset.tab!=null)moreBtn.dataset.tab='more';else if(f.dataset.p!=null)moreBtn.dataset.p='more';else moreBtn.id='t-more';
+  moreBtn.setAttribute('data-mkx-morebtn','');moreBtn.textContent=T('More','المزيد');}
+ const lt=tabs[tabs.length-1];if(moreBtn.parentNode!==lt.parentNode||!(lt.compareDocumentPosition(moreBtn)&4))lt.after(moreBtn);
+ syncActive()}finally{applying=false}}
+function syncActive(){if(!moreBtn)return;const a=allTabs().find(t=>t.classList.contains('on')),on=!!((a&&a.hasAttribute(A))||(BAR.isMore&&BAR.isMore()));
+ if(moreBtn.classList.contains('on')!==on){moreBtn.classList.toggle('on',on);if(on)moreBtn.setAttribute('aria-current','page');else moreBtn.removeAttribute('aria-current')}
+ const ti=q('.mk-ti',moreBtn);if(ti&&!q('svg',ti))ti.innerHTML=SVG.more;const want=T('More','المزيد'),tl=q('.mk-tl',moreBtn);if(tl&&tl.textContent!==want)tl.textContent=want;if(moreBtn.getAttribute('aria-label')!==want)moreBtn.setAttribute('aria-label',want)}
+let MP=null,mEdit=false;
+function moreRender(){const c=chosen(),rest=visTabs.filter(t=>!c.includes(tabKey(t)));const p=MP.panel;
+ if(!mEdit){p.innerHTML=`<div class="mkx-t"><h2>${E(T('More','المزيد'))}</h2><button type="button" class="mkx-x" data-mkx="close" aria-label="${E(T('Close','إغلاق'))}">${SVG.x}</button></div><div class="mkx-grid">${rest.map((t,i)=>`<button type="button" class="mkx-tile" data-mi="${i}"><span class="mkx-ic" aria-hidden="true">${tabIcon(t)}</span><b>${E(tabLabel(t))}</b></button>`).join('')}</div><button type="button" class="mkx-btn" data-mkx="edit">${E(T('Choose the bar buttons','اختار زراير الشريط'))}</button>`;MP._rest=rest;return}
+ p.innerHTML=`<div class="mkx-t"><h2>${E(T('Bottom bar','الشريط اللي تحت'))}</h2><button type="button" class="mkx-x" data-mkx="close" aria-label="${E(T('Close','إغلاق'))}">${SVG.x}</button></div><p class="mkx-hd" style="margin-top:4px">${E(T(`Pick up to ${BAR.max} pages for the bar. The rest stay in More.`,`اختار لحد ${BAR.max} صفحات للشريط، والباقي يفضل في "المزيد".`))} · <b>${c.length}/${BAR.max}</b></p>${visTabs.map((t,i)=>`<button type="button" class="mkx-chk" role="checkbox" aria-checked="${c.includes(tabKey(t))}" data-ci="${i}"><span class="mkx-rd">${SVG.tick}</span><span class="mkx-ic" aria-hidden="true">${tabIcon(t)}</span><span>${E(tabLabel(t))}</span></button>`).join('')}<button type="button" class="mkx-btn" data-mkx="done">${E(T('Done','تم'))}</button>`}
+function moreOpen(btn){if(!MP){MP=makePop(T('More','المزيد'));MP.onClose=()=>{mEdit=false};
+  MP.panel.addEventListener('click',e=>{const b=e.target.closest('[data-mi],[data-ci],[data-mkx]');if(!b)return;
+   if(b.dataset.mkx==='close')return MP.close();if(b.dataset.mkx==='edit'){mEdit=true;moreRender();haptic('tick');return}if(b.dataset.mkx==='done'){mEdit=false;moreRender();return}
+   if(b.dataset.mi!=null){const t=MP._rest[+b.dataset.mi];haptic('tick');MP.close();if(t)t.click();return}
+   if(b.dataset.ci!=null){const t=visTabs[+b.dataset.ci],k=tabKey(t),c=chosen(),i=c.indexOf(k);
+    if(i>=0){if(c.length<=1){toast(T('Keep at least one page in the bar','لازم تسيب صفحة واحدة على الأقل'));return}c.splice(i,1)}else{if(c.length>=BAR.max){toast(T(`Up to ${BAR.max} pages fit in the bar`,`الشريط ياخد ${BAR.max} صفحات بس`));return}c.push(k)}
+    const order=visTabs.map(tabKey);lsSet(order.filter(x=>c.includes(x)));haptic('tick');apply();
+    const cs=chosen();qa('[data-ci]',MP.panel).forEach(x=>{const on=cs.includes(tabKey(visTabs[+x.dataset.ci]));if(x.getAttribute('aria-checked')!==String(on))x.setAttribute('aria-checked',String(on))});const cnt=q('.mkx-hd b',MP.panel);if(cnt)cnt.textContent=cs.length+'/'+BAR.max}})}
+ mEdit=false;moreRender();MP.open(btn)}
+function toast(m){try{if(window.MK&&MK.toast){MK.toast(m);return}}catch(e){}const t=q('#toast');if(t&&typeof window.toast==='function'){window.toast(m);return}const d=D.createElement('div');d.textContent=m;d.style.cssText='position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483001;background:#0a1a33;color:#fff;padding:10px 16px;border-radius:12px;font:14px system-ui;max-width:86vw;box-shadow:0 6px 18px rgba(0,0,0,.25)';D.body.appendChild(d);d.animate([{opacity:0,transform:'translate(-50%,8px)'},{opacity:1,transform:'translate(-50%,0)'}],{duration:200});setTimeout(()=>{d.animate([{opacity:1},{opacity:0}],{duration:200}).finished.then(()=>d.remove())},2200)}
+window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-mkx-morebtn]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();haptic('tick');moreOpen(b)},true);
+
+/* ---------- search: pages, their sections and settings, by a word or part of one ---------- */
+const F=C.find||{};let SP=null,IDX=[],RES=[],mode='live';
+function build(full){const L=[],seen=new Set();const add=(label,where,run,ic,isPage)=>{label=clean(label);if(label.length<2)return;const k=N(label)+'|'+N(where);if(seen.has(k))return;seen.add(k);L.push({label,where,run,ic:ic||SVG.page,pg:!!isPage,n:N(label),w:N(where)})};
+ const P=T('Page','صفحة');
+ allTabs().filter(t=>t.hasAttribute(A)||!(t.hidden||getComputedStyle(t).display==='none')).forEach(t=>add(tabLabel(t),P,()=>t.click(),tabIcon(t),true));
+ const scan=(root,where,go,ic)=>qa('h2,h3,legend,.menu button,.setbtn',root).forEach(h=>{const x=h.cloneNode(true);qa('.ic,.go,small,svg,.mk-ti',x).forEach(n=>n.remove());const l=clean(x.textContent);if(l&&l.length<=48)add(l,where,()=>{go();scrollToLabel(l)},ic)});
+ if(full&&F.screens)try{F.screens().forEach(([key,label,html,ic])=>{const where=clean(label);if(!allTabs().some(t=>tabKey(t)===key))add(where,P,()=>F.go(key),ic,true);
+   let root=html;if(typeof html==='function')try{html=html()}catch(e){html=''}if(typeof html==='string'){root=D.createElement('div');root.innerHTML=html}if(root)scan(root,where,()=>F.go(key),ic||(allTabs().find(t=>tabKey(t)===key)?tabIcon(allTabs().find(t=>tabKey(t)===key)):null))})}catch(e){}
+ if(full&&F.pages)qa(F.pages).forEach(pg=>{const key=F.pageKey?F.pageKey(pg):pg.id,tab=allTabs().find(t=>tabKey(t)===key),where=tab?tabLabel(tab):clean((F.pageTitle&&F.pageTitle(key))||key);scan(pg,where,()=>F.go(key),tab?tabIcon(tab):null)});
+ if(F.extra)try{F.extra().forEach(x=>add(x.label,x.where||P,x.run,x.ic,x.page))}catch(e){}
+ return L}
+function find(qs){const ws=N(qs).split(' ').filter(Boolean);if(!ws.length)return[];const f=N(qs);
+ return IDX.map(x=>{if(!ws.every(w=>x.n.includes(w)||x.w.includes(w)))return null;return{x,sc:x.n.startsWith(f)?0:x.n.includes(' '+ws[0])?1:x.n.includes(ws[0])?2:3}}).filter(Boolean).sort((a,b)=>a.sc-b.sc||(b.x.pg-a.x.pg)||a.x.label.length-b.x.label.length).map(r=>r.x)}
+function hi(label,qs){const ws=N(qs).split(' ').filter(Boolean);if(!ws.length)return E(label);let map=[],nt='';for(let i=0;i<label.length;i++){const c=N(label[i])||(label[i]===' '?' ':'');for(const ch of c){nt+=ch;map.push(i)}}
+ const on=new Array(label.length).fill(false);ws.forEach(w=>{let k=nt.indexOf(w);while(k>=0){for(let j=k;j<k+w.length;j++)on[map[j]]=true;k=nt.indexOf(w,k+w.length)}});
+ let o='',m=false;for(let i=0;i<label.length;i++){if(on[i]!==m){o+=on[i]?'<mark>':'</mark>';m=on[i]}o+=E(label[i])}return o+(m?'</mark>':'')}
+function sRender(){const inp=q('input',SP.panel),out=q('.mkx-out',SP.panel),qs=inp.value.trim();q('[data-mkx=clear]',SP.panel).hidden=!qs;
+ const qa_=F.query&&qs?`<div class="mkx-chips" style="margin-top:10px"><button type="button" data-mkx="query">${SVG.search} ${E(F.query.label(qs))}</button></div>`:'';
+ if(!qs){RES=IDX.filter(x=>x.pg);mode='live';out.innerHTML=`<p class="mkx-hd">${E(T('Type a word or part of it, then tap a suggestion or press Search.','اكتب كلمة أو جزء منها، وبعدين دوس على اقتراح أو دوس بحث.'))}</p><div class="mkx-hd">${E(T('Pages','الصفحات'))}</div><div class="mkx-chips">${RES.map((x,i)=>`<button type="button" data-si="${i}">${x.ic&&x.ic.length<4?E(x.ic):x.ic} ${E(x.label)}</button>`).join('')}</div>`;return}
+ RES=find(qs);
+ if(!RES.length){out.innerHTML=`<p class="mkx-hd">${E(T('No results for','مفيش نتايج لـ'))} “<b>${E(qs)}</b>”</p>`+qa_;return}
+ if(mode==='all'){out.innerHTML=`<p class="mkx-hd">${E(T('Results for','نتايج البحث عن'))} “<b>${E(qs)}</b>” · ${RES.length}</p><div class="mkx-chips">${RES.map((x,i)=>`<button type="button" data-si="${i}"><span>${hi(x.label,qs)}<small>${E(x.where)}</small></span></button>`).join('')}</div>`+qa_;return}
+ out.innerHTML=`<ul class="mkx-res">${RES.slice(0,8).map((x,i)=>`<li><button type="button" data-si="${i}"><span class="mkx-ic" aria-hidden="true">${x.ic&&x.ic.length<4?E(x.ic):x.ic}</span><span class="mkx-st">${hi(x.label,qs)}<small>${E(x.where)}</small></span></button></li>`).join('')}</ul>`+qa_}
+function sOpen(btn){if(!SP){SP=makePop(T('Search','بحث'));
+  SP.panel.innerHTML=`<form class="mkx-bar" role="search" autocomplete="off"><button type="button" class="mkx-x bk" data-mkx="close" aria-label="${E(T('Close','إغلاق'))}">${SVG.back}</button><input type="search" enterkeyhint="search" aria-label="${E(T('Search the app','ابحث في التطبيق'))}" placeholder="${E(T('Search the app','ابحث في التطبيق'))}"><button type="button" class="mkx-x" data-mkx="clear" aria-label="${E(T('Clear','مسح'))}" hidden>${SVG.x}</button></form><div class="mkx-out"></div>`;
+  const inp=q('input',SP.panel);
+  inp.addEventListener('input',()=>{mode='live';sRender()});
+  q('form',SP.panel).addEventListener('submit',e=>{e.preventDefault();if(!inp.value.trim())return;mode='all';sRender();inp.blur()});
+  SP.panel.addEventListener('click',e=>{const b=e.target.closest('[data-si],[data-mkx]');if(!b)return;
+   if(b.dataset.mkx==='close')return SP.close();if(b.dataset.mkx==='clear'){inp.value='';mode='live';sRender();inp.focus();return}
+   if(b.dataset.mkx==='query'){const v=inp.value.trim();SP.close();setTimeout(()=>F.query.run(v),60);return}
+   const x=RES[+b.dataset.si];if(x){haptic('tick');SP.close();setTimeout(()=>x.run(),30)}})}
+ IDX=build(false);const inp=q('input',SP.panel);inp.value='';mode='live';sRender();SP.open(btn);clearTimeout(SP._t);SP._t=setTimeout(()=>{IDX=build(true);if(!SP.box.hidden&&inp.value.trim())sRender()},430);try{inp.focus({preventScroll:true})}catch(e){inp.focus()}}
+function searchSetup(){let b=q(F.button||'#mkxSearch');
+ if(b){const orig=b.onclick;if(orig&&F.query&&!F.query.run)F.query.run=v=>{orig.call(b,new MouseEvent('click'));setTimeout(()=>{const i=F.query.input&&q(F.query.input);if(i){i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}))}},80)};b.onclick=null}
+ else{const gear=C.gear&&q(C.gear);if(!gear||q('#mkxSearch'))return;b=D.createElement('button');b.type='button';b.id='mkxSearch';b.innerHTML=SVG.search;b.className='mk-hbtn';gear.parentNode.insertBefore(b,gear)}
+ b.setAttribute('aria-label',T('Search','بحث'));b.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();haptic('tap');sOpen(b)},true)}
+
+/* ---------- one add button: tap = add, hold = add by voice ---------- */
+function voiceSetup(){const V=C.voice;if(!V)return;const fab=q(V.fab||'.fab');if(!fab)return;let t=null,x0=0,y0=0,fired=false;const clr=()=>{clearTimeout(t);t=null};
+ fab.addEventListener('pointerdown',e=>{if(e.button)return;fired=false;x0=e.clientX;y0=e.clientY;clr();if(V.can&&!V.can())return;t=setTimeout(()=>{t=null;fired=true;haptic('long');try{fab.animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:320,easing:'cubic-bezier(.2,.9,.3,1.2)',composite:'add'})}catch(_){}V.run()},480)},{passive:true});
+ fab.addEventListener('pointermove',e=>{if(t&&Math.hypot(e.clientX-x0,e.clientY-y0)>12)clr()},{passive:true});['pointerup','pointercancel','pointerleave'].forEach(n=>fab.addEventListener(n,clr,{passive:true}));
+ fab.addEventListener('contextmenu',e=>e.preventDefault());fab.addEventListener('click',e=>{if(fired){fired=false;e.preventDefault();e.stopImmediatePropagation()}},true)}
+
+/* ---------- start once the app has drawn its tabs ---------- */
+function start(){searchSetup();voiceSetup();if(!BAR)return;apply();const box=tabsBox();if(!box)return;
+ new MutationObserver(()=>{if(!applying&&(!moreBtn&&allTabs().length>BAR.max||moreBtn&&(!moreBtn.isConnected||!(allTabs().pop().compareDocumentPosition(moreBtn)&4))||allTabs().some(t=>!t.hasAttribute(A)&&visTabs.indexOf(t)<0)))apply()}).observe(box,{childList:true});
+ new MutationObserver(()=>{if(!applying)syncActive()}).observe(box,{subtree:true,attributes:true,attributeFilter:['class']});
+ if(F.onRoute)F.onRoute(syncActive)}
+window.MKX={apply,search:()=>sOpen(q('#mkxSearch')||(F.button&&q(F.button))),more:()=>moreOpen(moreBtn)};
+if(D.readyState==='complete')setTimeout(start,0);else window.addEventListener('load',()=>setTimeout(start,0));
+})();
+</script>
+<!-- mkx2:end -->
 </body>
 </html>
