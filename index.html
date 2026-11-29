@@ -288,11 +288,11 @@ body.langscr #tabs,body.langscr .mk-tabs,body.langscr #top nav{display:none!impo
 </style>
 <script id="mk-cfg">(function(){var L='';try{L=(JSON.parse(localStorage.getItem('carcare.v1')||'{}').settings||{}).lang||''}catch(e){}
  var en=L==='en'||(!L&&!/^ar/i.test(navigator.language||''));document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';
- window.MKCFG={icons:{"home": "🏠", "plan": "🔧", "log": "📋", "fuel": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M19.77 7.23l.01-.01-3.72-3.72L15 4.56l2.11 2.11c-.94.36-1.61 1.26-1.61 2.33 0 1.38 1.12 2.5 2.5 2.5.36 0 .69-.08 1-.21v7.21c0 .55-.45 1-1 1s-1-.45-1-1V14c0-1.1-.9-2-2-2h-1V5c0-1.1-.9-2-2-2H6c-1.1 0-2 .9-2 2v16h10v-7.5h1.5v5c0 1.38 1.12 2.5 2.5 2.5s2.5-1.12 2.5-2.5V9c0-.69-.28-1.32-.73-1.77zM12 10H6V5h6v5zm6 0c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z\"/></svg>", "cars": "🚗"},tabs:'#tabs',tab:'#tabs .tab',overlays:[{sel:'#modal',cls:'show',panel:'#sheet',kind:'sheet'},{sel:'#pick',cls:'show',panel:'#pickbox',kind:'dialog',close:function(){var p=document.getElementById('pick');if(p&&p.classList.contains('show'))p.classList.remove('show');return true}}],
+ window.MKCFG={/*mkx*/you:{after:'.ms[data-ms=theme]',label:L==='en'?'Wallpaper colours':'ألوان الخلفية',hint:L==='en'?'Use the colours of your wallpaper (Material You)':'التطبيق ياخد ألوانه من خلفية موبايلك'},store:'carcare.v1',reload:()=>__app.mk.reload(),swipe:[{sel:'#view button.lg[data-a=openfuel]',edit:el=>el.click(),del:el=>__app.mk.delFuel(el.dataset.id)},{sel:'#view button.lg[data-a=openlog]',edit:el=>el.click(),del:el=>__app.mk.delLog(el.dataset.id)}],/*mkx-end*/icons:{"home": "🏠", "plan": "🔧", "log": "📋", "fuel": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M19.77 7.23l.01-.01-3.72-3.72L15 4.56l2.11 2.11c-.94.36-1.61 1.26-1.61 2.33 0 1.38 1.12 2.5 2.5 2.5.36 0 .69-.08 1-.21v7.21c0 .55-.45 1-1 1s-1-.45-1-1V14c0-1.1-.9-2-2-2h-1V5c0-1.1-.9-2-2-2H6c-1.1 0-2 .9-2 2v16h10v-7.5h1.5v5c0 1.38 1.12 2.5 2.5 2.5s2.5-1.12 2.5-2.5V9c0-.69-.28-1.32-.73-1.77zM12 10H6V5h6v5zm6 0c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z\"/></svg>", "cars": "🚗"},tabs:'#tabs',tab:'#tabs .tab',overlays:[{sel:'#modal',cls:'show',panel:'#sheet',kind:'sheet'},{sel:'#pick',cls:'show',panel:'#pickbox',kind:'dialog',close:function(){var p=document.getElementById('pick');if(p&&p.classList.contains('show'))p.classList.remove('show');return true}}],
  view:'#view',title:'#title',dotSel:'.dot',gear:'#gear',hbtns:'#back',autoDate:true,weekStart:en?1:6,rtl:!en,
- text:en?{date:'Select date',month:'Select month',none:'No date',cancel:'Cancel',ok:'OK',clear:'Clear',today:'Today',thism:'This month',chooseD:'Choose a date',chooseM:'Choose a month',
+ text:en?{deleted:L==='en'?'Deleted':'اتمسحت',undo:L==='en'?'Undo':'تراجع',date:'Select date',month:'Select month',none:'No date',cancel:'Cancel',ok:'OK',clear:'Clear',today:'Today',thism:'This month',chooseD:'Choose a date',chooseM:'Choose a month',
   mon:['January','February','March','April','May','June','July','August','September','October','November','December'],wd:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],wl:['S','M','T','W','T','F','S'],short:0}
- :{date:'اختار التاريخ',month:'اختار الشهر',none:'من غير تاريخ',cancel:'إلغاء',ok:'تمام',clear:'مسح',today:'النهارده',thism:'الشهر ده',chooseD:'اختار تاريخ',chooseM:'اختار شهر',
+ :{deleted:'اتمسحت',undo:'تراجع',date:'اختار التاريخ',month:'اختار الشهر',none:'من غير تاريخ',cancel:'إلغاء',ok:'تمام',clear:'مسح',today:'النهارده',thism:'الشهر ده',chooseD:'اختار تاريخ',chooseM:'اختار شهر',
   mon:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],wd:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],wl:['ح','ن','ث','ر','خ','ج','س'],short:0},
  screenKey:function(){return (document.getElementById('title')||{}).textContent}};})();</script>
 <!-- mkit:start · Mina's shared Material kit (same block in every app; only MKCFG changes) -->
@@ -530,6 +530,54 @@ html.mk-lock,html.mk-lock body{overflow:hidden!important;overscroll-behavior:non
 /* a page sliding in from the side must never widen the page: on phones that grows the viewport for a moment,
    which drops the bar and makes the screen jump */
 :root.mk-has-dock,:root.mk-has-dock body{overflow-x:clip!important}
+
+/* ---------- 20 · numbers line up (tabular figures) ---------- */
+body{font-variant-numeric:tabular-nums}
+
+/* ---------- 21 · sheets: grab handle, drag down to close ---------- */
+.mk-grab{display:block;width:36px;height:4px;border-radius:2px;background:var(--mk-mute);opacity:.38;margin:2px auto 10px;flex:none;pointer-events:none}
+[data-mk-panel].mk-dragging{transition:none!important;animation:none!important}
+[data-mk-panel].mk-dragback{transition:transform .32s cubic-bezier(.2,.9,.3,1.2)!important}
+
+/* ---------- 22 · app bar slides away while scrolling down, back on scroll up ---------- */
+.mk-appbar:not(#mk-z){transition:transform .35s var(--mk-ease),background-color .3s,box-shadow .3s!important}
+.mk-appbar.mk-hide:not(#mk-z){transform:translateY(-110%)!important}
+
+/* ---------- 23 · empty states ---------- */
+.mk-illo{position:relative;display:grid!important;place-items:center;width:96px;height:96px;margin:4px auto 10px!important;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--mk-tint) 70%,var(--mk-card)),var(--mk-tint));color:var(--mk-acc);font-size:44px!important;line-height:1}
+.mk-illo::before,.mk-illo::after{content:"";position:absolute;border-radius:50%;background:var(--mk-acc);opacity:.18}
+.mk-illo::before{width:14px;height:14px;top:4px;right:2px}
+.mk-illo::after{width:9px;height:9px;bottom:10px;left:-4px;opacity:.28}
+.mk-empty{display:flex!important;flex-direction:column;align-items:center;gap:2px;line-height:1.45}
+.mk-empty .mk-illo{width:72px;height:72px;font-size:32px!important;margin-bottom:6px!important}
+
+/* ---------- 24 · swipe a row: edit (right) / delete (left) ---------- */
+.mk-sw{position:relative;overflow:hidden}
+.mk-swbg{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 22px;pointer-events:none;z-index:0;border-radius:inherit;
+ font-family:MKIcons,system-ui,sans-serif;font-size:22px;color:#fff;font-weight:700}
+.mk-swbg.e{background:var(--mk-acc);color:var(--mk-on)}
+.mk-swbg.d{background:#dc2626;justify-content:flex-end}
+.mk-swrow{position:relative;z-index:1;will-change:transform}
+.mk-snack{position:fixed;left:50%;bottom:calc(var(--mk-dock-h,0px) + 14px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;z-index:60;
+ display:flex;align-items:center;gap:14px;padding:10px 10px 10px 18px;border-radius:14px;background:var(--mk-ink);color:var(--mk-bg);font-size:14px;font-weight:600;
+ box-shadow:var(--mk-pop);transition:transform .3s var(--mk-ease),opacity .25s;max-width:calc(100vw - 32px)}
+.mk-snack.on{transform:translate(-50%,0);opacity:1}
+.mk-snack button{border:0;background:transparent;color:color-mix(in srgb,var(--mk-acc) 40%,#9cc2ff);font:inherit;font-weight:800;padding:8px 10px;border-radius:10px;cursor:pointer}
+
+/* ---------- 25 · opening intro (after the Android splash) ---------- */
+#mk-intro{position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;background:var(--mk-bg);pointer-events:none}
+#mk-intro img{width:96px;height:96px;border-radius:26px;box-shadow:0 12px 32px rgba(10,26,51,.25)}
+
+/* ---------- 26 · Material You toggle row (added by the kit to Settings) ---------- */
+.mk-you{display:flex!important;align-items:center;justify-content:space-between;gap:12px;padding:12px 2px;cursor:pointer;color:var(--mk-ink);font-size:15px}
+.mk-you small{display:block;color:var(--mk-mute);font-size:12.5px;margin-top:2px}
+.mk-you input{-webkit-appearance:none!important;appearance:none!important;position:relative!important;flex:none!important;width:52px!important;height:32px!important;border-radius:16px!important;
+ border:2px solid var(--mk-mute)!important;background:transparent!important;transition:background-color .2s,border-color .2s!important;margin:0!important}
+.mk-you input::after{content:""!important;position:absolute!important;left:6px!important;top:6px!important;width:16px!important;height:16px!important;border:0!important;border-radius:50%!important;
+ background:var(--mk-mute)!important;transform:none!important;transition:left .2s var(--mk-ease),width .2s,height .2s,top .2s!important}
+.mk-you input:checked{background:var(--mk-acc)!important;border-color:var(--mk-acc)!important}
+.mk-you input:checked::after{left:22px!important;top:2px!important;width:24px!important;height:24px!important;background:var(--mk-on)!important}
 </style>
 <script id="mk-js">
 (function(){
@@ -866,6 +914,7 @@ function decorate(root){
   if(C.autoSelect)qa('select',root.nodeType===1?root:D).forEach(ddEnhance);
   if(root.nodeType===1&&C.autoDate&&root.matches('input[type=date],input[type=month]'))dfEnhance(root);
   if(root.nodeType===1&&C.autoSelect&&root.matches('select'))ddEnhance(root);
+  try{emptyStates(root)}catch(e){}
   qa('input',root.nodeType===1?root:D).forEach(numEnhance);if(root.nodeType===1&&root.matches('input'))numEnhance(root);
 }
 MK.decorate=decorate;
@@ -927,7 +976,7 @@ function fabWrap(){if(!DOCK)return;for(const b of qa('.fab')){if(b.querySelector
 let barEl=null;function appBar(){if(!DOCK||C.appbar===false)return;const t=C.title&&q(C.title);if(!t)return;let h=t.closest('header')||t.parentElement;
   if(h.parentElement&&h.parentElement.id==='top')h=h.parentElement;if(h!==barEl){barEl=h;cA(h,'mk-appbar')}}
 function barGlass(){if(!barEl)return;const y=(D.scrollingElement||R).scrollTop,on=y>8;if(barEl.classList.contains('mk-glass')!==on)barEl.classList.toggle('mk-glass',on)}
-let miniT=0;function dockMini(v,force){if(!dockEl||dockEl.classList.contains('mk-mini')===v)return;if(!force&&Date.now()-miniT<400)return;miniT=Date.now();dockEl.classList.toggle('mk-mini',v);R.classList.toggle('mk-dmini',v);dockFollow(450)}
+let miniT=0;function dockMini(v,force){if(!dockEl||dockEl.classList.contains('mk-mini')===v)return;if(!force&&Date.now()-miniT<400)return;miniT=Date.now();if(barEl&&C.hideBar!==false&&barEl.classList.contains('mk-hide')!==v){barEl.classList.toggle('mk-hide',v);setTimeout(()=>bars(true),380)}dockEl.classList.toggle('mk-mini',v);R.classList.toggle('mk-dmini',v);dockFollow(450)}
 function dockSetup(){if(!DOCK)return;const el=q(C.tabs);if(!el||el===dockEl)return;
   dockEl=el;if(el.parentNode!==D.body)D.body.appendChild(el);cA(el,'mk-dock','mk-tabs');cA(R,'mk-has-dock');
   el.addEventListener('click',e=>{const t=e.target.closest(C.tab);if(!t||!el.contains(t))return;const all=dockTabs(),a=all.indexOf(dockOn),b=all.indexOf(t);
@@ -936,9 +985,10 @@ function dockSetup(){if(!DOCK)return;const el=q(C.tabs);if(!el||el===dockEl)retu
   dockTabs().forEach(dockTab);qa(C.tab).forEach(t=>{if(el.contains(t))dockTab(t)});dockSync(false);dockH()}
 /* the new page slides in from the side of the tapped tab (Web Animations, so no CSS animation is ever replayed) */
 function dockView(){return (C.dockView&&q(C.dockView))||(C.view&&q(C.view))||q('.page.on')||q('main')}
-function dockSlide(){requestAnimationFrame(()=>requestAnimationFrame(()=>{const v=dockView();if(!v||RM.matches||!v.animate||!dockDir)return;
-  if(v.getAnimations&&v.getAnimations().some(a=>a.playState==='running'))return;
-  v.animate([{opacity:0,transform:'translateX('+(dockDir*48)+'px)'},{opacity:1,transform:'none'}],{duration:340,easing:'cubic-bezier(.2,.8,.2,1)'});dockDir=0}))}
+function dockSlide(){requestAnimationFrame(()=>requestAnimationFrame(()=>{const v=dockView();if(!v)return;
+  if(!RM.matches&&v.animate&&dockDir&&!(v.getAnimations&&v.getAnimations().some(a=>a.playState==='running')))
+    v.animate([{opacity:0,transform:'translateX('+(dockDir*48)+'px)'},{opacity:1,transform:'none'}],{duration:340,easing:'cubic-bezier(.2,.8,.2,1)'});
+  dockDir=0;stagger(v)}))}
 /* shrink while scrolling down, grow when scrolling up or near the top */
 if(DOCK){const last=new WeakMap();let acc=0;
   D.addEventListener('scroll',e=>{barGlass();if(!dockEl)return;const t=e.target===D?(D.scrollingElement||R):e.target;if(t.nodeType!==1||inPop(t)||(dockEl.contains(t)))return;
@@ -958,13 +1008,139 @@ if(DOCK){const SIV=Element.prototype.scrollIntoView;
   Element.prototype.scrollIntoView=function(){if(dockEl&&this!==dockEl&&dockEl.contains(this)){dockSync(false);return}return SIV.apply(this,arguments)}}
 MK.dock={sync:dockSync,mini:dockMini};
 
+/* ======================= 18 · haptics (native when the app has MKN, else a short vibration) ======================= */
+MK.haptic=function(k){try{if(window.MKN&&MKN.haptic){MKN.haptic(k||'tap');return}}catch(e){}
+  try{if(window.Android&&navigator.vibrate)navigator.vibrate(k==='long'||k==='reject'?18:k==='confirm'?[8,40,8]:6)}catch(e){}};
+D.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.mk-dock .mk-tab,.fab,.mk-hbtn');if(t)MK.haptic(t.classList.contains('mk-tab')?'tick':'tap')},true);
+D.addEventListener('change',e=>{const t=e.target;if(t&&t.matches&&t.matches('input[type=checkbox],input[type=radio]'))MK.haptic('tick')},true);
+/* a toast that appears = something was saved */
+let toastOn=false;function toastHaptic(){const t=q('#toast,.toast');if(!t)return;const cs=getComputedStyle(t),on=cs.display!=='none'&&+cs.opacity>.5&&cs.visibility!=='hidden'&&!!t.textContent.trim();
+  if(on&&!toastOn)MK.haptic('confirm');toastOn=on}
+
+/* ======================= 19 · cards enter one after another, big numbers count up ======================= */
+const CNT=new WeakMap();
+function staggerItems(v){let box=v;for(let i=0;i<3&&box.children.length===1;i++)box=box.children[0];
+  return [...box.children].filter(el=>{if(el.matches('script,style,template,.fab,.mk-dock'))return false;const r=el.getBoundingClientRect();return r.height>0&&r.top<innerHeight&&r.bottom>0}).slice(0,12)}
+function stagger(v){if(!v||RM.matches||qOn||!v.animate)return;const items=staggerItems(v);if(items.length<2)return;
+  items.forEach((el,i)=>{try{el.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:420,delay:60+i*45,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})}catch(e){}});
+  countUp(v)}
+const NUMRE=/^([^\d٠-٩-]{0,8})(-?)(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?([^\d]{0,10})$/;
+function countUp(v){if(RM.matches)return;const els=[];
+  for(const el of v.querySelectorAll('*')){if(el.children.length||!el.firstChild||el.firstChild.nodeType!==3||el.closest('input,textarea,select,button,.mk-dock,time'))continue;
+    const s=el.textContent.trim();if(s.length>24||/[:\/]/.test(s))continue;const m=s.match(NUMRE);if(!m)continue;
+    const n=parseFloat((m[3]+(m[4]||'')).replace(/,/g,''));if(!isFinite(n)||Math.abs(n)<10)continue;
+    if(!m[4]&&!m[3].includes(',')&&n>=1900&&n<=2100)continue;
+    const r=el.getBoundingClientRect();if(r.top>innerHeight||r.bottom<0||!r.height)continue;
+    if(parseFloat(getComputedStyle(el).fontSize)<17)continue;
+    els.push({node:el.firstChild,orig:el.firstChild.data,pre:el.firstChild.data.slice(0,el.firstChild.data.indexOf(s))+m[1]+m[2],post:m[5]+el.firstChild.data.slice(el.firstChild.data.indexOf(s)+s.length),n:Math.abs(n),dec:m[4]?m[4].length-1:0,comma:m[3].includes(',')||Math.abs(n)>=1000&&/,/.test(s)})}
+  if(!els.length)return;const st=performance.now(),dur=750;
+  const fmt=(x,o)=>{let t=x.toFixed(o.dec);if(o.comma){const p=t.split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');t=p.join('.')}return t};
+  for(const o of els){CNT.set(o.node,1);o.last=o.pre+fmt(0,o)+o.post;o.node.data=o.last}
+  const step=()=>{const k=Math.min(1,(performance.now()-st)/dur),e=1-Math.pow(1-k,3);let live=0;
+    for(const o of els){if(!o.node.isConnected||o.node.data!==o.last){CNT.delete(o.node);continue}live++;
+      o.last=k>=1?o.orig:o.pre+fmt(o.n*e,o)+o.post;o.node.data=o.last;if(k>=1)CNT.delete(o.node)}
+    if(k<1&&live)requestAnimationFrame(step)};requestAnimationFrame(step)}
+MK.stagger=stagger;
+
+/* ======================= 20 · the tapped card grows into the new page ======================= */
+let tapCard=null;
+D.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('.card,.menu>*,.row,li,[data-go],[data-a],.tile,.item,section');
+  if(!t||t.closest('.mk-dock,.mk-appbar,[data-mk-kind],.fab')||t===D.body)return;const r=t.getBoundingClientRect();if(r.height>innerHeight*.8)return;tapCard={r,t:Date.now(),x:e.clientX,y:e.clientY}},true);
+D.addEventListener('pointermove',e=>{if(tapCard&&Math.hypot(e.clientX-tapCard.x,e.clientY-tapCard.y)>10)tapCard=null},{capture:true,passive:true});
+function growFrom(v){if(!tapCard||Date.now()-tapCard.t>900||RM.matches||!v.animate)return false;const a=tapCard.r;tapCard=null;v.getAnimations().forEach(x=>{try{x.cancel()}catch(e){}});const b=v.getBoundingClientRect();
+  const top=Math.max(0,a.top-b.top),left=Math.max(0,a.left-b.left),right=Math.max(0,b.right-a.right),bot=Math.max(0,Math.min(b.height,innerHeight-b.top)-(a.bottom-b.top));
+  try{v.animate([{clipPath:'inset('+top+'px '+right+'px '+bot+'px '+left+'px round 20px)',opacity:.55},{clipPath:'inset(0px 0px 0px 0px round 0px)',opacity:1}],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'})}catch(e){return false}
+  return true}
+
+/* ======================= 21 · sheets: handle + drag down to close ======================= */
+function grabFor(p){if(!p||p.querySelector(':scope>.mk-grab'))return;const cs=getComputedStyle(p,'::before');if(cs.content&&cs.content!=='none'&&parseFloat(cs.height)<=8)return;
+  const g=D.createElement('span');g.className='mk-grab';g.setAttribute('aria-hidden','true');p.prepend(g)}
+function sheetsGrab(){qa('[data-mk-kind=sheet]:not(.mk-ghost) [data-mk-panel]').forEach(grabFor)}
+{let S=null;
+  D.addEventListener('touchstart',e=>{S=null;if(e.touches.length!==1)return;const p=e.target.closest&&e.target.closest('[data-mk-kind=sheet]:not(.mk-ghost) [data-mk-panel]');if(!p)return;
+    if(e.target.closest('input,textarea,select,.mk-dd,[contenteditable]'))return;const r=p.getBoundingClientRect(),y=e.touches[0].clientY;
+    S={p,y0:y,x0:e.touches[0].clientX,top:y-r.top<56,dy:0,on:false,t:performance.now()}},{passive:true,capture:true});
+  D.addEventListener('touchmove',e=>{if(!S)return;const dy=e.touches[0].clientY-S.y0,dx=e.touches[0].clientX-S.x0;
+    if(!S.on){if(dy<8||Math.abs(dx)>Math.abs(dy))return;let sc=e.target;let blocked=false;while(sc&&sc!==S.p.parentNode){if(sc.scrollTop>0){blocked=true;break}sc=sc.parentElement}
+      if(blocked&&!S.top){S=null;return}S.on=true;S.y0=e.touches[0].clientY;cA(S.p,'mk-dragging');cR(S.p,'mk-dragback')}
+    S.dy=Math.max(0,e.touches[0].clientY-S.y0);S.p.style.transform='translateY('+S.dy+'px)';if(e.cancelable)e.preventDefault()},{passive:false,capture:true});
+  const end=()=>{if(!S||!S.on){S=null;return}const p=S.p,v=S.dy/Math.max(1,performance.now()-S.t);cR(p,'mk-dragging');
+    if(S.dy>Math.min(160,p.offsetHeight*.3)||(v>.6&&S.dy>40)){MK.haptic('tick');MK.back();setTimeout(()=>{p.style.transform=''},60)}
+    else{cA(p,'mk-dragback');p.style.transform='';setTimeout(()=>cR(p,'mk-dragback'),340)}S=null};
+  D.addEventListener('touchend',end,{passive:true,capture:true});D.addEventListener('touchcancel',end,{passive:true,capture:true})}
+
+/* ======================= 22 · empty states ======================= */
+const EMO1=/^\s*(\p{Extended_Pictographic}️?)\s*$/u;
+function emptyStates(root){const r=root&&root.nodeType===1?root:D;
+  qa('.empty,'+(C.empty||'.empty'),r).forEach(el=>{if(el.classList.contains('mk-empty')||el.closest('[data-mk-kind],.mk-dock'))return;
+    if(el.getBoundingClientRect().width<200)return;cA(el,'mk-empty');const on=dockOn&&dockOn.querySelector('.mk-ti');
+    const ic=D.createElement('span');ic.className='mk-illo';ic.setAttribute('aria-hidden','true');ic.innerHTML=on?on.innerHTML:'📋';ic.querySelectorAll('.bdg').forEach(b=>b.remove());el.prepend(ic)});
+  qa('.card div,.card span,section div',r).forEach(el=>{if(el.children.length||el.classList.contains('mk-illo'))return;const t=el.textContent;if(!EMO1.test(t))return;
+    if(parseFloat(getComputedStyle(el).fontSize)<34)return;cA(el,'mk-illo')})}
+
+/* ======================= 23 · swipe a row: right = edit, left = delete (with Undo) ======================= */
+function snack(msg,undoLabel,onUndo){let s=q('#mk-snack');if(s)s.remove();s=D.createElement('div');s.id='mk-snack';s.className='mk-snack';s.setAttribute('role','status');
+  s.innerHTML='<span></span>'+(onUndo?'<button type="button"></button>':'');s.firstChild.textContent=msg;if(onUndo){const b=s.querySelector('button');b.textContent=undoLabel;b.onclick=()=>{hide();onUndo()}}
+  D.body.appendChild(s);requestAnimationFrame(()=>cA(s,'on'));const hide=()=>{cR(s,'on');setTimeout(()=>s.remove(),320)};clearTimeout(snack.t);snack.t=setTimeout(hide,4500);return s}
+MK.snack=snack;
+{const SW=(C.swipe||[]);let W=null;const TX=C.text||{};
+  const cfgOf=el=>{for(const c of SW){const r=el.closest&&el.closest(c.sel);if(r&&!r.closest('[data-mk-kind],.mk-dock'))return {c,row:r}}return null};
+  D.addEventListener('touchstart',e=>{W=null;if(!SW.length||e.touches.length!==1)return;const f=cfgOf(e.target);if(!f)return;
+    W={...f,x0:e.touches[0].clientX,y0:e.touches[0].clientY,dx:0,on:false};W.noDel=!f.c.del||(f.c.canDel&&!f.c.canDel(f.row));W.noEdit=!f.c.edit},{passive:true,capture:true});
+  D.addEventListener('touchmove',e=>{if(!W)return;const dx=e.touches[0].clientX-W.x0,dy=e.touches[0].clientY-W.y0;
+    if(!W.on){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){W=null;return}if(Math.abs(dx)<14||Math.abs(dx)<Math.abs(dy)*1.5)return;
+      if((dx>0&&W.noEdit)||(dx<0&&W.noDel)){W=null;return}
+      W.on=true;W.x0=e.touches[0].clientX;const row=W.row;
+      try{row.dispatchEvent(new TouchEvent('touchcancel',{bubbles:true,cancelable:false}))}catch(x){}
+      const wrap=D.createElement('div');wrap.className='mk-sw';const cs=getComputedStyle(row);wrap.style.borderRadius=cs.borderRadius;wrap.style.margin=cs.margin;row.style.margin='0';
+      row.parentNode.insertBefore(wrap,row);const bg=D.createElement('div');bg.className='mk-swbg';wrap.append(bg,row);cA(row,'mk-swrow');W.wrap=wrap;W.bg=bg}
+    e.stopPropagation();W.dx=e.touches[0].clientX-W.x0;if((W.dx>0&&W.noEdit)||(W.dx<0&&W.noDel))W.dx=0;
+    const w=W.row.offsetWidth,cross=Math.abs(W.dx)>w*.33;
+    W.bg.className='mk-swbg '+(W.dx>0?'e':'d');W.bg.textContent=W.dx>0?'✏️':'🗑';
+    if(cross!==W.cross){W.cross=cross;MK.haptic('tick')}
+    W.row.style.transform='translateX('+W.dx+'px)'},{passive:true,capture:true});
+  const unwrap=w=>{const row=w.row;row.style.transform='';row.style.transition='';row.style.margin='';cR(row,'mk-swrow');if(w.wrap&&w.wrap.parentNode){w.wrap.parentNode.insertBefore(row,w.wrap);w.wrap.remove()}};
+  const end=e=>{if(!W||!W.on){W=null;return}e.stopPropagation();const w=W;W=null;const width=w.row.offsetWidth;
+    if(Math.abs(w.dx)>width*.33){const left=w.dx<0;w.row.style.transition='transform .22s ease';w.row.style.transform='translateX('+(left?-width:width)+'px)';
+      setTimeout(()=>{if(left){const key=C.store,snap=key?localStorage.getItem(key):null;
+          w.wrap.animate([{height:w.wrap.offsetHeight+'px'},{height:'0px'}],{duration:200,easing:'ease'}).onfinish=()=>{unwrap(w);try{w.c.del(w.row)}catch(x){}
+            snack(TX.deleted||'Deleted',TX.undo||'Undo',key&&snap!=null&&C.reload?()=>{try{localStorage.setItem(key,snap);C.reload()}catch(x){}}:null)}}
+        else{unwrap(w);try{w.c.edit(w.row)}catch(x){}}},220)}
+    else{w.row.style.transition='transform .28s cubic-bezier(.2,.9,.3,1.2)';w.row.style.transform='translateX(0)';setTimeout(()=>unwrap(w),300)}};
+  D.addEventListener('touchend',end,{passive:true,capture:true});D.addEventListener('touchcancel',e=>{if(W&&W.on&&e.isTrusted)end(e)},{passive:true,capture:true})}
+
+/* ======================= 24 · Material You (wallpaper colours, Android 12+) ======================= */
+function youColors(){try{const j=window.MKN&&MKN.sysColors&&MKN.sysColors();return j?JSON.parse(j):null}catch(e){return null}}
+function youApply(){let st=q('#mk-you-css');const on=(()=>{try{return localStorage.getItem('mk.you')==='1'}catch(e){return false}})();const p=on&&youColors();
+  if(!p){if(st)st.remove();bars(true);return}
+  const m=Object.assign({acc:'--accent',on:'--on-accent',tint:'--soft',dot:'--dot'},C.vars),a=p.a;
+  const L={acc:a[8],on:'#ffffff',tint:a[3],dot:a[6]},Dk={acc:a[4],on:a[10],tint:a[9],dot:a[5]};
+  const decl=o=>Object.keys(o).map(k=>m[k]&&m[k].startsWith('--')?m[k]+':'+o[k]+'!important':'').filter(Boolean).join(';');
+  if(!st){st=D.createElement('style');st.id='mk-you-css';D.head.appendChild(st)}
+  st.textContent=':root:root{'+decl(L)+'}:root:root.mk-dark{'+decl(Dk)+'}';bars(true)}
+MK.you=youApply;
+function youRow(){if(!C.you||!youColors())return;const at=q(C.you.after);if(!at||at.parentNode.querySelector('.mk-you'))return;
+  const T=C.you;const l=D.createElement('label');l.className='mk-you';
+  l.innerHTML='<span><span class="t"></span><small></small></span><input type="checkbox" class="mk-keep">';l.querySelector('.t').textContent=T.label||'Wallpaper colours';
+  l.querySelector('small').textContent=T.hint||'Use the colours of your wallpaper (Material You)';
+  const cb=l.querySelector('input');try{cb.checked=localStorage.getItem('mk.you')==='1'}catch(e){}
+  cb.addEventListener('change',()=>{try{localStorage.setItem('mk.you',cb.checked?'1':'0')}catch(e){}youApply()});at.after(l)}
+
+/* ======================= 25 · opening intro: the icon from the Android splash grows away ======================= */
+function intro(){if(RM.matches)return;let seen=false;try{seen=sessionStorage.getItem('mk.intro')==='1';sessionStorage.setItem('mk.intro','1')}catch(e){}
+  if(seen||!(window.Android||/[?&]intro/.test(location.search)))return;
+  const o=D.createElement('div');o.id='mk-intro';o.innerHTML='<img alt="" src="icon-192.png">';D.body.appendChild(o);const img=o.firstChild;
+  const fin=()=>{o.animate([{opacity:1},{opacity:0}],{duration:260,easing:'ease',fill:'forwards'}).onfinish=()=>o.remove()};
+  img.animate([{transform:'scale(.9)',opacity:.9},{transform:'scale(1.06)',opacity:1,offset:.45},{transform:'scale(1.5)',opacity:0}],{duration:620,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
+  setTimeout(fin,380);const v=dockView();if(v&&v.animate)setTimeout(()=>stagger(v),360)}
+
 /* ======================= page changes fade in ======================= */
 let lastKey=null;
 function screenKey(){try{return C.screenKey?C.screenKey():(location.hash+'|'+(C.title&&q(C.title)?q(C.title).textContent:''))}catch(e){return ''}}
 function maybeEnter(){const v=C.view&&q(C.view);const k=screenKey();if(lastKey===null){lastKey=k;return}if(k===lastKey||!v)return;lastKey=k;
-  if(RM.matches||qOn||Date.now()-dockT<700)return;
+  if(RM.matches||qOn||Date.now()-dockT<700)return;if(growFrom(v)){stagger(v);return}
   if(v.getAnimations&&v.getAnimations().some(a=>a.playState==='running'))return;
-  cR(v,'mk-enter');void v.offsetWidth;cA(v,'mk-enter');setTimeout(()=>cR(v,'mk-enter'),340)}
+  cR(v,'mk-enter');void v.offsetWidth;cA(v,'mk-enter');stagger(v);setTimeout(()=>cR(v,'mk-enter'),340)}
 
 /* ======================= wiring ======================= */
 /* flat Material icons: put MKIcons first in every font stack, so emoji draw as one-colour Material icons */
@@ -975,15 +1151,15 @@ function mkIcons(){const fix=st=>{if(!st||!st.fontFamily||/MKIcons/.test(st.font
   qa('[style*="font"]').forEach(el=>fix(el.style))}
 function boot(){
   try{mkIcons()}catch(e){}
-  decorate(D);scanOverlays();lastKey=screenKey();bars(true);if(dockEl){dockSync(false);setTimeout(()=>{dockSync(false);dockH()},300)}
+  decorate(D);scanOverlays();lastKey=screenKey();bars(true);if(dockEl){dockSync(false);setTimeout(()=>{dockSync(false);dockH()},300)}youApply();youRow();try{intro()}catch(e){}
   let busy=false;
   new MutationObserver(recs=>{
-        if(busy)return;busy=true;
+        if(busy)return;if(recs.every(r=>r.type==='characterData'&&CNT.has(r.target)))return;busy=true;
     try{
       for(const r of recs)if(r.type==='childList')for(const n of r.addedNodes){if(n.nodeType===1&&!n.closest('#mk-gh'))decorate(n)}
       titleDot();
       if(qOn)for(const r of recs){if(r.type==='childList')r.addedNodes.forEach(still);else if(r.type==='attributes')still(r.target)}
-      scanOverlays(recs);maybeEnter();bars();if(dockEl){dockSync();dockOv();fabWrap();dockH()}
+      scanOverlays(recs);maybeEnter();bars();if(dockEl){dockSync();dockOv();fabWrap();dockH()}sheetsGrab();youRow();toastHaptic();
     }finally{busy=false}
   }).observe(D.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','style'],attributeOldValue:true,characterData:true});
   new MutationObserver(()=>bars(true)).observe(R,{attributes:true,attributeFilter:['class','data-theme','style']});
@@ -2241,7 +2417,7 @@ if(!S.settings.lang)view='lang';
 if(S.cars.length&&!car())S.cur=S.cars[0].id;
 render();
 syncNative();
-window.__app={odoCandidates:odoCandidates,fuelStats:fuelStats,get:()=>S,set:o=>{S=o;save();render()},status:status,allStatus:allStatus,planItems:planItems,interval:interval,odoNow:odoNow,avgPerDay:avgPerDay,go:go,startCar:startCar,edit:()=>edit};
+window.__app={mk:{reload(){S=load();render()},delFuel(id){S.fuel=S.fuel.filter(f=>f.id!==id);save();render()},delLog(id){const c=car();S.log=S.log.filter(l=>l.id!==id);if(c){Object.keys(c.last||{}).forEach(k=>{if(c.last[k].log===id)delete c.last[k]});recomputeLast(c)}save();render()}},odoCandidates:odoCandidates,fuelStats:fuelStats,get:()=>S,set:o=>{S=o;save();render()},status:status,allStatus:allStatus,planItems:planItems,interval:interval,odoNow:odoNow,avgPerDay:avgPerDay,go:go,startCar:startCar,edit:()=>edit};
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
 </script>

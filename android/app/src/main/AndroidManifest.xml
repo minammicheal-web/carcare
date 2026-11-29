@@ -13,7 +13,7 @@
         android:label="CarCare"
         android:icon="@mipmap/ic_launcher"
         android:allowBackup="true"
-        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        android:theme="@style/MKTheme">
         <activity
             android:name=".MainActivity"
             android:exported="true"
