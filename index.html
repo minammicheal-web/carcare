@@ -497,18 +497,16 @@ html.mk-lock,html.mk-lock body{overflow:hidden!important;overscroll-behavior:non
 @media (prefers-reduced-motion:reduce){.mk-dock,.mk-dock *{transition:none!important}}
 
 /* ---------- 18 · glass add button: same line as the dock, on the other side ---------- */
+/* the add button is a round glass "+" (no words), the same height as the dock */
 :root.mk-has-dock .fab:not(#mk-z):not(#mk-z){position:fixed!important;top:auto!important;right:auto!important;left:auto!important;inset-inline-end:12px!important;
- bottom:calc(14px + env(safe-area-inset-bottom))!important;z-index:9!important;margin:0!important;min-height:var(--mk-dock-bh,65px)!important;height:var(--mk-dock-bh,65px)!important;
- display:inline-flex!important;align-items:center!important;justify-content:center;gap:8px;padding:0 18px 0 8px!important;border-radius:999px!important;
+ bottom:calc(14px + env(safe-area-inset-bottom))!important;z-index:9!important;margin:0!important;min-height:0!important;min-width:0!important;
+ width:var(--mk-dock-bh,65px)!important;height:var(--mk-dock-bh,65px)!important;display:grid!important;place-items:center!important;padding:0!important;border-radius:50%!important;
  background:var(--mk-dock-bg)!important;color:var(--mk-acc)!important;border:1px solid color-mix(in srgb,var(--mk-line) 70%,transparent)!important;
- -webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);box-shadow:var(--mk-dock-sh)!important;
- font-weight:800!important;font-size:15px!important;white-space:nowrap;
- transition:height .35s var(--mk-ease),min-height .35s var(--mk-ease),padding .35s var(--mk-ease),transform .38s var(--mk-ease),opacity .25s!important}
-.mk-fp{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--mk-acc);color:var(--mk-on);font-size:24px;font-weight:600;line-height:1;flex:none;
+ -webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);box-shadow:var(--mk-dock-sh)!important;font-size:0!important;
+ transition:width .35s var(--mk-ease),height .35s var(--mk-ease),transform .38s var(--mk-ease),opacity .25s!important}
+.mk-fp{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--mk-acc);color:var(--mk-on);font-size:26px!important;font-weight:500;line-height:1;
  box-shadow:0 3px 10px color-mix(in srgb,var(--mk-acc) 45%,transparent);transition:width .35s var(--mk-ease),height .35s var(--mk-ease)}
-.mk-fl{display:inline-block;max-width:200px;overflow:hidden;transition:max-width .35s var(--mk-ease),opacity .22s}
-:root.mk-dmini .fab:not(#mk-z):not(#mk-z){padding:0 5px!important}
-:root.mk-dmini .mk-fl{max-width:0;opacity:0;margin-inline-start:-8px}
+.mk-fl{display:none!important}
 :root.mk-dmini .mk-fp{width:40px;height:40px}
 :root.mk-has-dock.mk-dkb .fab:not(#mk-z):not(#mk-z),:root.mk-has-dock.mk-dov .fab:not(#mk-z):not(#mk-z){transform:translateY(140%)!important;opacity:0!important;pointer-events:none}
 :root.mk-has-dock .micfab:not(#mk-z){bottom:calc(var(--mk-dock-bh,65px) + 24px + env(safe-area-inset-bottom))!important}
@@ -920,7 +918,7 @@ function dockH(){if(!dockEl)return;const bh=dockEl.offsetHeight;setV('--mk-dock-
   setV('--mk-fab-w',f?(Math.round(f.offsetWidth)+10)+'px':'0px');if(R.classList.contains('mk-dfab')!==!!f)R.classList.toggle('mk-dfab',!!f)}
 /* add button: "+" in an accent circle, the words beside it fold away while scrolling down */
 function fabWrap(){if(!DOCK)return;for(const b of qa('.fab')){if(b.querySelector(':scope>.mk-fp'))continue;const tx=b.textContent;const m=tx.match(/^\s*[+＋]\s*(.*)$/s);if(!m||b.children.length)continue;
-  b.textContent='';const p=D.createElement('span');p.className='mk-fp';p.textContent='+';const l=D.createElement('span');l.className='mk-fl';l.textContent=m[1].trim();b.append(p,l)}}
+  b.textContent='';const p=D.createElement('span');p.className='mk-fp';p.textContent='+';const l=D.createElement('span');l.className='mk-fl';l.textContent=m[1].trim();if(!b.getAttribute('aria-label')&&l.textContent)b.setAttribute('aria-label',l.textContent);b.append(p,l)}}
 /* app bar: sticky, turns to glass and the title shrinks once the page scrolls */
 let barEl=null;function appBar(){if(!DOCK||C.appbar===false)return;const t=C.title&&q(C.title);if(!t)return;let h=t.closest('header')||t.parentElement;
   if(h.parentElement&&h.parentElement.id==='top')h=h.parentElement;if(h!==barEl){barEl=h;cA(h,'mk-appbar')}}
@@ -950,6 +948,10 @@ if(DOCK){const last=new WeakMap();let acc=0;
 /* hide the dock while a sheet, dialog or picker is open, so popups always sit on top */
 function dockOv(){if(!dockEl)return;let on=false;try{on=ALL.some(o=>isOpen(o))||!!q('.mk-pk,.mk-ddmenu')}catch(e){}
   if(dockEl.classList.contains('mk-ov')!==on){dockEl.classList.toggle('mk-ov',on);R.classList.toggle('mk-dov',on)}}
+/* a tab inside the dock never scrolls the page: apps that call scrollIntoView on the active tab
+   would otherwise nudge the whole page (the WebView counts the bar as partly off-screen) */
+if(DOCK){const SIV=Element.prototype.scrollIntoView;
+  Element.prototype.scrollIntoView=function(){if(dockEl&&this!==dockEl&&dockEl.contains(this)){dockSync(false);return}return SIV.apply(this,arguments)}}
 MK.dock={sync:dockSync,mini:dockMini};
 
 /* ======================= page changes fade in ======================= */
