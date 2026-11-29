@@ -33,5 +33,12 @@
             </intent-filter>
         </receiver>
         <receiver android:name=".M3Update$Receiver" android:exported="false" />
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/odo_paths" />
+        </provider>
     </application>
 </manifest>

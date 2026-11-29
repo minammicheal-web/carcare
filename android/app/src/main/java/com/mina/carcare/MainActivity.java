@@ -34,6 +34,7 @@ public class MainActivity extends Activity {
     private static final int PICK = 1;
     private static final int AUTH = 2;
     private WebView web;
+    private OdoScan odo;
     private ValueCallback<Uri[]> fileCallback;
     private volatile String pendingAction = "";
 
@@ -50,6 +51,8 @@ public class MainActivity extends Activity {
         web.addJavascriptInterface(new Bridge(), "Android");
         web.addJavascriptInterface(new M3Update(this, web, "carcare"), "M3U");
         web.addJavascriptInterface(new M3Feedback(this, web), "M3");
+        odo = new OdoScan(this, web);
+        web.addJavascriptInterface(odo, "Odo");
 
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -89,6 +92,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onActivityResult(int req, int res, Intent data) {
         super.onActivityResult(req, res, data);
+        if (odo != null && odo.onResult(req, res, data)) return;
         if (req == AUTH) {
             try {
                 AuthorizationResult r = Identity.getAuthorizationClient(this).getAuthorizationResultFromIntent(data);

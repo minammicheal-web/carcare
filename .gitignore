@@ -1,5 +1,6 @@
 android/app/src/main/assets/
-android/app/src/main/res/
+android/app/src/main/res/*
+!android/app/src/main/res/xml/
 android/.gradle/
 android/build/
 android/app/build/
