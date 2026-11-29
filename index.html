@@ -1548,7 +1548,9 @@ function odoCandidates(lines,lastKm,estKm){
 }
 window.onOdoScan=function(r){
   const target=scanTarget,box=target&&document.querySelector('.scanbox[data-scan="'+target+'"] .scanres');if(!box)return;
-  if(!r||!r.ok){box.innerHTML=r&&r.error&&r.error!=='cancel'?'<div class="muted small" style="color:var(--danger-fg)">'+esc(r.error)+'</div>':'';return}
+  if(!r||!r.ok){const m={nocam:T('مفيش كاميرا متاحة على الموبايل ده.','No camera app is available on this phone.'),open:T('ماقدرناش نفتح الصورة.','Couldn\'t open the photo.'),read:T('ماقدرناش نقرا الصورة. جرّب صورة تانية أو اكتب الرقم بإيدك.','Couldn\'t read the photo. Try another one or type the number.'),
+    model:T('أداة قراءة الأرقام لسه بتتنزل من Google Play. اتأكد إن النت شغال وجرّب كمان دقيقة.','The number reader is still downloading from Google Play. Check your internet and try again in a minute.')}[r&&r.error];
+    box.innerHTML=m?'<div class="muted small" style="color:var(--danger-fg)">'+esc(m)+'</div>':'';return}
   const c=car(),o=c?odoNow(c):null;
   const cand=odoCandidates(r.lines||[],o?o.last.km:null,o?o.km:null);
   let h=r.img?'<img class="scanimg" src="'+r.img+'" alt="">':'';

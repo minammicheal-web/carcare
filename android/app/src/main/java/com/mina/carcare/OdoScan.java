@@ -13,6 +13,7 @@ import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
 import androidx.core.content.FileProvider;
 import androidx.exifinterface.media.ExifInterface;
+import com.google.mlkit.common.MlKitException;
 import com.google.mlkit.vision.common.InputImage;
 import com.google.mlkit.vision.text.Text;
 import com.google.mlkit.vision.text.TextRecognition;
@@ -25,8 +26,8 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 /**
- * Reads the odometer from a photo, on the phone (ML Kit, bundled model, no internet).
- * JS: Android.scanOdo(id, "camera"|"gallery") -> window.onOdoScan({id, ok, img, w, h, lines:[{t, h, x, y, w}], error})
+ * Reads the odometer from a photo, on the phone (ML Kit through Google Play services; the model is downloaded once at install).
+ * JS: Android.scanOdo(id, "camera"|"gallery") -> window.onOdoScan({id, ok, img, w, h, lines:[{t, h, x, y, w}], error: cancel|nocam|open|read|model})
  */
 public class OdoScan {
     static final int CAMERA = 31, GALLERY = 32;
@@ -46,7 +47,7 @@ public class OdoScan {
                     Intent i = new Intent(Intent.ACTION_GET_CONTENT);
                     i.addCategory(Intent.CATEGORY_OPENABLE);
                     i.setType("image/*");
-                    act.startActivityForResult(Intent.createChooser(i, "صورة العداد"), GALLERY);
+                    act.startActivityForResult(Intent.createChooser(i, null), GALLERY);
                 } else {
                     File dir = new File(act.getCacheDir(), "odo");
                     dir.mkdirs();
@@ -59,7 +60,7 @@ public class OdoScan {
                     act.startActivityForResult(i, CAMERA);
                 }
             } catch (Exception e) {
-                fail(id, "مفيش كاميرا متاحة على الموبايل ده");
+                fail(id, "nocam");
             }
         });
     }
@@ -71,7 +72,7 @@ public class OdoScan {
         pendingId = null;
         if (res != Activity.RESULT_OK) { send(id, err("cancel")); return true; }
         final Uri uri = req == CAMERA ? Uri.fromFile(shot) : (data != null ? data.getData() : null);
-        if (uri == null) { fail(id, "ماقدرناش نفتح الصورة"); return true; }
+        if (uri == null) { fail(id, "open"); return true; }
         new Thread(() -> read(id, uri)).start();
         return true;
     }
@@ -79,7 +80,7 @@ public class OdoScan {
     private void read(String id, Uri uri) {
         try {
             Bitmap bmp = load(uri, 2000);
-            if (bmp == null) { fail(id, "ماقدرناش نفتح الصورة"); return; }
+            if (bmp == null) { fail(id, "open"); return; }
             final JSONObject o = new JSONObject();
             o.put("id", id);
             o.put("w", bmp.getWidth());
@@ -97,13 +98,17 @@ public class OdoScan {
                             }
                         o.put("ok", true);
                         o.put("lines", lines);
-                    } catch (Exception ex) { try { o.put("ok", false); o.put("error", "حصلت مشكلة"); } catch (Exception ignored) { } }
+                    } catch (Exception ex) { try { o.put("ok", false); o.put("error", "read"); } catch (Exception ignored) { } }
                     send(id, o);
                     rec.close();
                 })
-                .addOnFailureListener(e -> { fail(id, "ماقدرناش نقرا الصورة"); rec.close(); });
+                .addOnFailureListener(e -> {
+                    boolean noModel = e instanceof MlKitException && ((MlKitException) e).getErrorCode() == MlKitException.UNAVAILABLE;
+                    fail(id, noModel ? "model" : "read");
+                    rec.close();
+                });
         } catch (Throwable e) {
-            fail(id, "ماقدرناش نقرا الصورة");
+            fail(id, "read");
         }
     }
 
