@@ -394,6 +394,14 @@ html.mk-lock,html.mk-lock body{overflow:hidden!important;overscroll-behavior:non
 @keyframes mkSheetOut{to{transform:translateY(100%)}}
 @keyframes mkDlgIn{from{opacity:0;transform:scale(.9)}}
 @keyframes mkDlgOut{to{opacity:0;transform:scale(.92)}}
+/* ---- popups (2026-11-30): centred, grow out of the tapped button, page behind blurred, no drag handle ---- */
+[data-mk-pop]:not(#mk-z):not(#mk-z){display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;padding:max(20px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom))!important}
+[data-mk-kind=dialog]:not(.mk-menu),[data-mk-pop]{-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1)}
+[data-mk-pop] [data-mk-panel]:not(.mk-full):not(#mk-z):not(#mk-z){position:relative!important;inset:auto!important;width:100%!important;max-width:520px!important;max-height:min(86vh,760px)!important;margin:0!important;border-radius:26px!important;overflow-y:auto!important;box-shadow:0 24px 60px rgba(0,0,0,.35)!important;transform-origin:center}
+[data-mk-pop] [data-mk-panel].sheet::before,[data-mk-pop] [data-mk-panel]>.mk-grab,[data-mk-pop] [data-mk-panel]>.grab,[data-mk-pop] [data-mk-panel]>.handle{display:none!important}
+[data-mk-grow]:not(.mk-ghost) [data-mk-panel]:not(#mk-z):not(#mk-z){animation:none!important}
+[data-mk-pop] [data-mk-panel].mk-full:not(#mk-z):not(#mk-z){position:fixed!important;inset:0;max-width:none!important;width:auto!important;height:auto!important;max-height:none!important;border-radius:0!important;box-shadow:none!important;padding-top:calc(18px + env(safe-area-inset-top))!important;padding-bottom:calc(18px + env(safe-area-inset-bottom))!important}
+
 @keyframes mkMenuIn{from{opacity:0;transform:scaleY(.86) translateY(-6px)}}
 @keyframes mkMenuOut{to{opacity:0;transform:scaleY(.92)}}
 @keyframes mkEnter{from{opacity:0;transform:translateY(10px)}}
@@ -464,7 +472,12 @@ html.mk-lock,html.mk-lock body{overflow:hidden!important;overscroll-behavior:non
 :root.mk-dfab .mk-dock:not(#mk-z):not(#mk-z){max-width:calc(100vw - 34px - var(--mk-fab))!important}
 /* five tabs beside the add button: share the space instead of scrolling */
 :root.mk-dfab .mk-dock:not(.mk-mini) .mk-tab:not(#mk-z):not(#mk-z):not(#mk-z){min-width:0!important;flex:1 1 0!important;padding-left:0!important;padding-right:0!important}:root.mk-dfab .mk-dock:not(.mk-mini):not(#mk-z):not(#mk-z){width:calc(100vw - 34px - var(--mk-fab))!important}:root.mk-dfab .mk-dock:not(.mk-mini) .mk-tl:not(#mk-z):not(#mk-z){max-width:none!important;font-size:10.5px!important;letter-spacing:-.2px!important;overflow:visible!important;white-space:nowrap}
-:root.mk-dfab{--mk-c:0}:root.mk-dmini{--mk-fab:44px}
+:root.mk-dfab{--mk-c:0}
+/* the bar grows and shrinks smoothly when the + button comes or goes (width used to jump) */
+:root .mk-dock.mk-tabs:not(#mk-z):not(#mk-z):not(#mk-z){transition:transform .38s var(--mk-ease),max-width .38s var(--mk-ease),width .38s var(--mk-ease),opacity .28s ease,padding .35s var(--mk-ease)!important}:root.mk-dmini{--mk-fab:44px}
+/* without the add button too: five tabs share the bar's width instead of scrolling, so "More" is never half-hidden under the edge fade */
+:root:not(.mk-dfab) .mk-dock:not(.mk-mini) .mk-tab:not(#mk-z):not(#mk-z):not(#mk-z){min-width:0!important;flex:1 1 0!important;padding-left:0!important;padding-right:0!important}:root:not(.mk-dfab) .mk-dock:not(.mk-mini):not(#mk-z):not(#mk-z){width:calc(100vw - 24px)!important;max-width:560px!important}
+:root .mk-dock .mk-tl:not(#mk-z):not(#mk-z){white-space:nowrap}
 .mk-dock.mk-kb:not(#mk-z):not(#mk-z),.mk-dock.mk-ov:not(#mk-z):not(#mk-z){transform:translate(calc((50vw - 12px - 50%) * var(--mk-c,1) * var(--mk-dir,1)),140%)!important;opacity:0;pointer-events:none}
 .mk-dock.mk-tabs::before,.mk-dock.mk-tabs::after{margin-block:-6px;border-radius:999px}
 .mk-dock.mk-tabs::before{margin-inline:-6px -50px}
@@ -502,6 +515,8 @@ html.mk-lock,html.mk-lock body{overflow:hidden!important;overscroll-behavior:non
 
 /* ---------- 18 · glass add button: same line as the dock, on the other side ---------- */
 /* the add button: one white circle with a blue plus, as tall as the dock (66 → 44 when it shrinks) */
+/* a hidden + button must not be drawn under the bottom bar */
+:root .fab[hidden]:not(#mk-z):not(#mk-z):not(#mk-z),:root .fab.hide:not(#mk-z):not(#mk-z):not(#mk-z){display:none!important}
 :root.mk-has-dock .fab:not(#mk-z):not(#mk-z){position:fixed!important;top:auto!important;right:auto!important;left:auto!important;inset-inline-end:12px!important;
  bottom:calc(14px + env(safe-area-inset-bottom))!important;z-index:9!important;margin:0!important;min-height:0!important;min-width:0!important;
  width:var(--mk-fab)!important;height:var(--mk-fab)!important;display:grid!important;place-items:center!important;padding:0!important;border-radius:50%!important;
@@ -635,7 +650,21 @@ D.addEventListener('pointerdown',e=>{const t=e.target;if(t.closest&&t.closest(QS
 D.addEventListener('click',e=>{const t=e.target;if(t.closest&&t.closest(QSEL.replace(/,$/,'')))quiet()},true);
 
 /* ======================= overlays: lock the page, animate in and out ======================= */
-const OV=C.overlays.map(o=>Object.assign({kind:'sheet'},o));
+/* bottom sheets become centred popups (MKCFG.center:false keeps sheets; an overlay with keepSheet:true stays a sheet) */
+const OV=C.overlays.map(o=>{o=Object.assign({kind:'sheet'},o);if(C.center!==false&&o.kind==='sheet'&&!o.keepSheet){o.kind='dialog';o.pop=true}return o});
+/* remember where the last tap was, so a popup can grow out of it */
+let lastTap=null;
+D.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('button,a,[data-a],[role=button],.row,.chip,.card,li,.tile,.item,.dfield,.ms-b,.cal-d,input,label');
+  if(!t)return;const r=t.getBoundingClientRect();if(r.width>innerWidth*.98&&r.height>innerHeight*.6)return;lastTap={x:r.left+r.width/2,y:r.top+r.height/2,w:r.width,t:Date.now()}},true);
+function growPop(p,el){if(RM.matches||!p.animate)return;el.setAttribute('data-mk-grow','');
+  const r=p.getBoundingClientRect(),o=lastTap&&Date.now()-lastTap.t<900?lastTap:null;if(!r.width)return;
+  const dx=o?o.x-(r.left+r.width/2):0,dy=o?o.y-(r.top+r.height/2):24,sc=o?Math.max(.08,Math.min(.5,o.w/r.width)):.92;
+  p.animate([{transform:'translate('+dx+'px,'+dy+'px) scale('+sc+')',opacity:0},{opacity:1,offset:.45},{transform:'none',opacity:1}],{duration:340,easing:'cubic-bezier(.2,.85,.25,1)'})}
+/* MK.full(panel, fn): the open popup grows smoothly to fill the screen (e.g. to edit); fn changes its content */
+MK.full=function(p,fn){if(!p)return;const r=p.getBoundingClientRect();cA(p,'mk-full');if(fn)fn();p.scrollTop=0;
+  if(RM.matches||!p.animate||!r.width)return;
+  p.animate([{top:r.top+'px',left:r.left+'px',right:(innerWidth-r.right)+'px',bottom:(innerHeight-r.bottom)+'px',borderRadius:'26px'},{top:'0px',left:'0px',right:'0px',bottom:'0px',borderRadius:'0px'}],{duration:340,easing:'cubic-bezier(.2,.85,.25,1)'});
+  [...p.children].forEach((c,i)=>c.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:260,delay:80+Math.min(i,8)*18,easing:'ease-out',fill:'backwards'}))};
 const MN=C.menus.map(o=>Object.assign({kind:'menu'},o));
 const ALL=OV.concat(MN);
 const elOf=o=>{const l=qa(o.sel);return l.find(x=>!x.classList.contains('mk-ghost'))||null};
@@ -652,7 +681,8 @@ function ghostHost(){if(ghostRoot)return ghostRoot;const h=D.createElement('div'
 function ghost(node,kind){if(RM.matches)return;try{
   const g=ghostHost();cA(node,'mk-ghost');node.setAttribute('data-mk-kind',kind);node.removeAttribute('data-mk-seen');
   g.appendChild(node);setTimeout(()=>node.remove(),kind==='sheet'?280:240)}catch(e){}}
-function markOpen(o,el){el.setAttribute('data-mk-kind',o.kind);const p=o.panel?q(o.panel,el):el;if(p&&p!==el)p.setAttribute('data-mk-panel','');
+function markOpen(o,el){el.setAttribute('data-mk-kind',o.kind);if(o.pop&&!el.hasAttribute('data-mk-pop'))el.setAttribute('data-mk-pop','');const p=o.panel?q(o.panel,el):el;if(p&&p!==el)p.setAttribute('data-mk-panel','');
+  if(o.kind==='dialog'&&p&&p!==el&&!o.noGrow)growPop(p,el);
   if(o.kind==='menu'){cA(el,'mk-menu');bnc(el)}
   if(p)cA(p,'mk-scroll');
   clearTimeout(el._mkS);el.removeAttribute('data-mk-seen');el._mkS=setTimeout(()=>{if(isOpen(o,el))el.setAttribute('data-mk-seen','')},420)}
@@ -671,15 +701,26 @@ function scanOverlays(recs){
           const rem=recs?recs.filter(r=>r.type==='childList'&&r.target===pp).flatMap(r=>[...r.removedNodes]):[];
           if(gp&&rem.length&&!pp.childNodes.length){rem.forEach(n=>gp.appendChild(n))}}
         g.style.removeProperty('display');
-        pe.removeAttribute('data-mk-seen');pe.removeAttribute('data-mk-kind');
+        pe.removeAttribute('data-mk-seen');pe.removeAttribute('data-mk-kind');pe.removeAttribute('data-mk-pop');pe.removeAttribute('data-mk-grow');{const pp=o.panel&&q(o.panel,pe);if(pp)cR(pp,'mk-full')}
         ghost(g,o.kind)}
     }
-    if(!open&&el){el.removeAttribute('data-mk-seen')}
+    if(!open&&el){el.removeAttribute('data-mk-seen');if(el.hasAttribute('data-mk-pop'))el.removeAttribute('data-mk-pop');if(el.hasAttribute('data-mk-grow'))el.removeAttribute('data-mk-grow')}
     st.set(o,{open,el:open?el:null})}
   const any=ALL.some(o=>(st.get(o)||{}).open)||!!q('.mk-pk')||!!q('.mk-ddmenu');
   R.classList.toggle('mk-lock',any);
 }
 MK.anyOpen=()=>R.classList.contains('mk-lock');
+
+/* ======================= labels on an outline take the colour behind them; menu icons have no box ======================= */
+{const NS=C.notch||'.ms-l,.of>.fl,.of .fl,.mk-notch',FI=C.flatIcons||'.menu .ic,.setbtn .ic,.xh .ic,#mupd .ic,.mk-flat-ic';
+  const fs=D.createElement('style');fs.id='mk-flat';fs.textContent=FI.split(',').map(x=>x.trim()+':not(#mk-z):not(#mk-z)').join(',')+'{background:transparent!important;box-shadow:none!important}';D.head.appendChild(fs);
+  const solid=c=>c&&c!=='transparent'&&!/^rgba\(.*,\s*0\)$/.test(c);
+  const under=e=>{while(e&&e!==D.documentElement){const c=getComputedStyle(e).backgroundColor;if(solid(c))return c;e=e.parentElement}return getComputedStyle(D.body).backgroundColor};
+  let qd=0;const fix=()=>{qd=0;for(const l of qa(NS)){if(!l.getClientRects().length)continue;const c=under(l.parentElement);if(c&&l.style.backgroundColor!==c)l.style.setProperty('background-color',c,'important')}};
+  const sch=()=>{if(!qd){qd=1;requestAnimationFrame(fix)}};
+  const mo=new MutationObserver(sch);const go=()=>{mo.observe(D.body,{childList:true,subtree:true});mo.observe(R,{attributes:true,attributeFilter:['class','data-theme']});sch()};
+  if(D.body)go();else D.addEventListener('DOMContentLoaded',go);
+  MK.notch=sch}
 
 /* ======================= bounce at the ends of a list + keep touches out of the page under popups ======================= */
 function bnc(el){cA(el,'mk-bnc','mk-scroll')}
@@ -956,19 +997,31 @@ function dockSync(anim){if(!dockEl)return;const ind=dockInd(),on=dockTabs().find
   if(!on){setSt(ind,'opacity','0');dockOn=null;dockLast=null;return}
   setSt(ind,'opacity','1');
   const p=dockPos(on),k=tabKey(on)||on.textContent,prev=dockLast&&dockLast.k!==k?dockLast:null;dockLast={k,x:p.x,w:p.w};
-  setSt(ind,'width',p.w+'px');setSt(ind,'transform','translateX('+p.x+'px)');
-  if(anim!==false&&prev&&!RM.matches&&ind.animate){const l=Math.min(prev.x,p.x),r=Math.max(prev.x+prev.w,p.x+p.w);
-    ind.animate([{transform:'translateX('+prev.x+'px)',width:prev.w+'px'},{transform:'translateX('+l+'px)',width:(r-l)+'px',offset:.45},{transform:'translateX('+p.x+'px)',width:p.w+'px'}],
-      {duration:420,easing:'cubic-bezier(.3,.7,.2,1)'})}
+  /* move by following the tab's live position every frame, so a bar that grows or shrinks at the same time (the + button
+     coming or going) cannot leave the highlight aiming at an old spot and then jumping */
+  if(anim!==false&&prev&&!RM.matches){const st=dockCur||prev;dockTw={on:on,fx:st.x,fw:st.w,t0:performance.now()};if(!dockTwOn){dockTwOn=true;requestAnimationFrame(dockStep)}}
+  else if(!dockTw||dockTw.on!==on){dockTw=null;dockPut(ind,p.x,p.w)}
   if(dockOn!==on){dockOn=on;
     const dr=dockEl.getBoundingClientRect(),tr=on.getBoundingClientRect();
     if(tr.left<dr.left+40||tr.right>dr.right-40)dockEl.scrollBy({left:(tr.left+tr.width/2)-(dr.left+dr.width/2),behavior:RM.matches?'auto':'smooth'})}}
+let dockTw=null,dockTwOn=false,dockCur=null;
+function dockPut(ind,x,w){dockCur={x:x,w:w};setSt(ind,'width',w.toFixed(2)+'px');setSt(ind,'transform','translateX('+x.toFixed(2)+'px)')}
+function dockStep(now){
+  const tw=dockTw,ind=dockEl&&dockInd();if(!tw||!ind||!tw.on.isConnected){dockTwOn=false;dockTw=null;return}
+  const p=dockPos(tw.on),t=Math.min(1,(now-tw.t0)/420),e=1-Math.pow(1-t,3);
+  /* stretch toward the new tab first, then let go of the old side */
+  const a=Math.min(1,e/.55),b=Math.max(0,(e-.25)/.75);
+  const fr=tw.fx+tw.fw,tr=p.x+p.w,goR=p.x>=tw.fx;
+  const L=goR?tw.fx+(p.x-tw.fx)*b:tw.fx+(p.x-tw.fx)*a,R2=goR?fr+(tr-fr)*a:fr+(tr-fr)*b;
+  dockPut(ind,L,Math.max(8,R2-L));
+  if(t<1)requestAnimationFrame(dockStep);else{dockTw=null;dockTwOn=false;dockPut(ind,p.x,p.w)}}
 /* follow the indicator while the bar grows or shrinks */
 function dockFollow(ms){const end=performance.now()+(ms||420);const f=()=>{dockSync(false);if(performance.now()<end)requestAnimationFrame(f)};requestAnimationFrame(f)}
 const setV=(k,v)=>{if(R.style.getPropertyValue(k)!==v)R.style.setProperty(k,v)};
 function dockH(){if(!dockEl)return;
   setV('--mk-dir',getComputedStyle(dockEl).direction==='rtl'?'-1':'1');
-  const f=qa('.fab').find(b=>!b.hidden&&b.getClientRects().length&&getComputedStyle(b).visibility!=='hidden'&&+getComputedStyle(b).opacity>.1&&!b.classList.contains('hide'));
+  /* not by opacity: a + button that is fading in is already there (checking opacity made the bar flip back over it) */
+  const f=R.classList.contains('mk-dkb')||R.classList.contains('mk-dov')?null:qa('.fab').find(b=>!b.hidden&&b.getClientRects().length&&getComputedStyle(b).visibility!=='hidden'&&!b.classList.contains('hide'));
   if(R.classList.contains('mk-dfab')!==!!f){R.classList.toggle('mk-dfab',!!f);dockFollow(450)}
   if(f&&f!==fabSeen&&!RM.matches&&f.animate)f.animate([{transform:'scale(.4)',opacity:0},{transform:'none',opacity:1}],{duration:320,easing:'cubic-bezier(.34,1.4,.5,1)'});fabSeen=f||null}
 let fabSeen=null;
@@ -2472,7 +2525,7 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.s
 <style>
 .mkx-pop{position:fixed;inset:0;z-index:2147483000;background:color-mix(in srgb,var(--mk-bg,var(--bg,#f1f4f9)) 40%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}.mkx-pop[hidden]{display:none}
 .mkx-box{position:absolute;top:calc(14px + env(safe-area-inset-top));left:12px;right:12px;max-width:600px;margin:0 auto;max-height:min(74vh,640px);overflow:auto;overscroll-behavior:contain;box-sizing:border-box;background:var(--mk-card,var(--card,#fff));color:var(--mk-ink,var(--ink,var(--text,#0a1a33)));border:1px solid var(--mk-line,var(--line,#e0e6ef));border-radius:28px;padding:6px 8px 12px;box-shadow:0 24px 60px rgba(4,12,30,.35),0 6px 16px rgba(4,12,30,.18);font:inherit;text-align:start}
-.mkx-pop.mkx-low .mkx-box{top:auto;bottom:calc(96px + env(safe-area-inset-bottom))}
+.mkx-pop.mkx-low .mkx-box{top:50%;bottom:auto;transform:translateY(-50%);border-radius:26px}
 .mkx-bar{display:flex;align-items:center;gap:2px;border-bottom:1px solid var(--mk-line,var(--line,#e0e6ef));padding:2px 0 6px;min-height:56px;box-sizing:border-box;position:sticky;top:-6px;z-index:1;background:inherit}
 .mkx-bar input{flex:1;min-width:0;height:48px;border:0!important;background:none!important;box-shadow:none!important;outline:0;font:inherit;font-size:17px;color:inherit;padding:0 6px;margin:0}.mkx-bar input::-webkit-search-cancel-button{display:none}
 .mkx-x{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:none;color:inherit;display:grid;place-items:center;cursor:pointer;padding:0}.mkx-x[hidden]{display:none}[dir=rtl] .mkx-x.bk svg{transform:scaleX(-1)}
