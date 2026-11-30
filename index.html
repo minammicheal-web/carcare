@@ -288,7 +288,7 @@ body.langscr #tabs,body.langscr .mk-tabs,body.langscr #top nav{display:none!impo
 </style>
 <script id="mk-cfg">(function(){var L='';try{L=(JSON.parse(localStorage.getItem('carcare.v1')||'{}').settings||{}).lang||''}catch(e){}
  var en=L==='en'||(!L&&!/^ar/i.test(navigator.language||''));document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';
- window.MKCFG={hideBar:false,bar:{max:4,key:'carcare'},find:{go:k=>__app.go(k),screens:()=>__app.screens()},/*mkx*/you:{after:'.ms[data-ms=theme]',label:L==='en'?'Wallpaper colours':'ألوان الخلفية',hint:L==='en'?'Use the colours of your wallpaper (Material You)':'التطبيق ياخد ألوانه من خلفية موبايلك'},store:'carcare.v1',reload:()=>__app.mk.reload(),swipe:[{sel:'#view button.lg[data-a=openfuel]',edit:el=>el.click(),del:el=>__app.mk.delFuel(el.dataset.id)},{sel:'#view button.lg[data-a=openlog]',edit:el=>el.click(),del:el=>__app.mk.delLog(el.dataset.id)}],/*mkx-end*/icons:{"home": "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/></svg>", "plan": "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z\"/></svg>", "log": "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4\"/><path d=\"M12 16h4\"/><path d=\"M8 11h.01\"/><path d=\"M8 16h.01\"/></svg>", "fuel": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M19.77 7.23l.01-.01-3.72-3.72L15 4.56l2.11 2.11c-.94.36-1.61 1.26-1.61 2.33 0 1.38 1.12 2.5 2.5 2.5.36 0 .69-.08 1-.21v7.21c0 .55-.45 1-1 1s-1-.45-1-1V14c0-1.1-.9-2-2-2h-1V5c0-1.1-.9-2-2-2H6c-1.1 0-2 .9-2 2v16h10v-7.5h1.5v5c0 1.38 1.12 2.5 2.5 2.5s2.5-1.12 2.5-2.5V9c0-.69-.28-1.32-.73-1.77zM12 10H6V5h6v5zm6 0c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z\"/></svg>", "cars": "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2\"/><circle cx=\"7\" cy=\"17\" r=\"2\"/><path d=\"M9 17h6\"/><circle cx=\"17\" cy=\"17\" r=\"2\"/></svg>"},tabs:'#tabs',tab:'#tabs .tab',overlays:[{sel:'#modal',cls:'show',panel:'#sheet',kind:'sheet'},{sel:'#pick',cls:'show',panel:'#pickbox',kind:'dialog',close:function(){var p=document.getElementById('pick');if(p&&p.classList.contains('show'))p.classList.remove('show');return true}}],
+ window.MKCFG={hideBar:false,bar:{max:4,key:'carcare',isMore:()=>!!(window.__app&&__app.isMore&&__app.isMore())},find:{go:k=>__app.go(k),screens:()=>__app.screens()},/*mkx*/you:{after:'.ms[data-ms=theme]',label:L==='en'?'Wallpaper colours':'ألوان الخلفية',hint:L==='en'?'Use the colours of your wallpaper (Material You)':'التطبيق ياخد ألوانه من خلفية موبايلك'},store:'carcare.v1',reload:()=>__app.mk.reload(),swipe:[{sel:'#view button.lg[data-a=openfuel]',edit:el=>el.click(),del:el=>__app.mk.delFuel(el.dataset.id)},{sel:'#view button.lg[data-a=openlog]',edit:el=>el.click(),del:el=>__app.mk.delLog(el.dataset.id)}],/*mkx-end*/icons:{"home": "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/></svg>", "plan": "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z\"/></svg>", "log": "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4\"/><path d=\"M12 16h4\"/><path d=\"M8 11h.01\"/><path d=\"M8 16h.01\"/></svg>", "fuel": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M19.77 7.23l.01-.01-3.72-3.72L15 4.56l2.11 2.11c-.94.36-1.61 1.26-1.61 2.33 0 1.38 1.12 2.5 2.5 2.5.36 0 .69-.08 1-.21v7.21c0 .55-.45 1-1 1s-1-.45-1-1V14c0-1.1-.9-2-2-2h-1V5c0-1.1-.9-2-2-2H6c-1.1 0-2 .9-2 2v16h10v-7.5h1.5v5c0 1.38 1.12 2.5 2.5 2.5s2.5-1.12 2.5-2.5V9c0-.69-.28-1.32-.73-1.77zM12 10H6V5h6v5zm6 0c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z\"/></svg>", "cars": "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2\"/><circle cx=\"7\" cy=\"17\" r=\"2\"/><path d=\"M9 17h6\"/><circle cx=\"17\" cy=\"17\" r=\"2\"/></svg>"},tabs:'#tabs',tab:'#tabs .tab',overlays:[{sel:'#modal',cls:'show',panel:'#sheet',kind:'sheet'},{sel:'#pick',cls:'show',panel:'#pickbox',kind:'dialog',close:function(){var p=document.getElementById('pick');if(p&&p.classList.contains('show'))p.classList.remove('show');return true}}],
  view:'#view',title:'#title',dotSel:'.dot',gear:'#gear',hbtns:'#back,#mkxSearch',autoDate:true,weekStart:en?1:6,rtl:!en,
  text:en?{deleted:L==='en'?'Deleted':'اتمسحت',undo:L==='en'?'Undo':'تراجع',date:'Select date',month:'Select month',none:'No date',cancel:'Cancel',ok:'OK',clear:'Clear',today:'Today',thism:'This month',chooseD:'Choose a date',chooseM:'Choose a month',
   mon:['January','February','March','April','May','June','July','August','September','October','November','December'],wd:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],wl:['S','M','T','W','T','F','S'],short:0}
@@ -1602,7 +1602,7 @@ const go=()=>scan(document.body);if(document.body)go();document.addEventListener
 /* ================= language (chosen on first launch, changed in Settings) ================= */
 const LANG=(()=>{try{return (JSON.parse(localStorage.getItem('carcare.v1')||'{}').settings||{}).lang||''}catch(e){return ''}})();
 const DIR=LANG==='en'||(!LANG&&!/^ar/i.test(navigator.language||''))?'ltr':'rtl';
-const EN=window.CC_EN||{};
+const EN=window.CC_EN||{};Object.assign(EN,{'المزيد':'More','اختار زراير الشريط':'Choose the bar buttons'});
 const _=s=>LANG==='en'&&EN[s]!=null?EN[s]:s;
 const T=(ar,en)=>LANG==='en'?en:ar;
 document.documentElement.lang=LANG||(DIR==='rtl'?'ar':'en');document.documentElement.dir=DIR;
@@ -1763,18 +1763,26 @@ function ask(msg,ok,sub){return new Promise(res=>{
 })}
 const TABS=[['home',_('الرئيسية')],['plan',_('الصيانات')],['log',_('السجل')],['fuel',_('البنزين')],['cars',_('عربياتي')]];
 const tabIdx=v=>TABS.findIndex(t=>t[0]===v);
-function buildTabs(){$('#tabs').innerHTML=TABS.map(t=>'<button class="tab" data-tab="'+t[0]+'" data-go="'+t[0]+'">'+t[1]+'</button>').join('')}
+/* top-level pages: every tab plus the More page */
+const isTop=v=>v==='more'||tabIdx(v)>=0;
+/* order the screen swipe follows: the pages shown on the bottom bar, then More */
+function barSeq(){const b=[...document.querySelectorAll('#tabs .tab')],s=b.filter(t=>!t.hasAttribute('data-mkx-more')&&!t.hasAttribute('data-mkx-morebtn')).map(t=>t.dataset.tab);if(!s.includes('home'))s.unshift('home');/* Home is the round button in the top bar: the swipe starts there */if(b.some(t=>t.hasAttribute('data-mkx-morebtn')))s.push('more');return s}
+/* a page kept in More sits where the More button is */
+function seqPos(v){const s=barSeq();let i=s.indexOf(v);if(i<0&&isTop(v))i=s.indexOf('more');return i}
+function buildTabs(){$('#tabs').innerHTML=TABS.filter(t=>t[0]!=='home').map(t=>'<button class="tab" data-tab="'+t[0]+'" data-go="'+t[0]+'">'+t[1]+'</button>').join('')}
 function switchTab(v,dir){
   if(v===view)return;
-  const from=tabIdx(view),to=tabIdx(v);
+  const from=seqPos(view),to=seqPos(v);
   const d=dir||(from<0||to>from?1:-1);
   try{if(view==='home')history.pushState({v:v},'');else history.replaceState({v:v},'')}catch(e){}
   view=v;render();window.scrollTo(0,0);
-  const el=$('#view');el.classList.remove('anim-l','anim-r');void el.offsetWidth;el.classList.add(d>0?'anim-r':'anim-l');
+  /* the next page comes in from the right in English and from the left in Arabic */
+  const rtl=getComputedStyle(document.documentElement).direction==='rtl';
+  const el=$('#view');el.classList.remove('anim-l','anim-r');void el.offsetWidth;el.classList.add((d>0)!==rtl?'anim-l':'anim-r');
 }
 function go(v){
-  if(tabIdx(v)>=0){switchTab(v);return}
-  prevView=tabIdx(view)>=0?view:prevView;view=v;try{history.pushState({v:v},'')}catch(e){}render();window.scrollTo(0,0);
+  if(isTop(v)){switchTab(v);return}
+  prevView=isTop(view)?view:prevView;view=v;try{history.pushState({v:v},'')}catch(e){}render();window.scrollTo(0,0);
 }
 /* ---- Material dropdown: field + centred pop-up list ---- */
 const ARROW='<svg class="ms-ar" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 10l5 5 5-5z" fill="currentColor"/></svg>';
@@ -2339,23 +2347,30 @@ function testNotification(){
 }
 
 /* ================= render ================= */
+/* More: a normal page listing the pages that are not on the bottom bar */
+function vMore(){
+  const ic=(window.MKCFG&&MKCFG.icons)||{};
+  const t=[...document.querySelectorAll('#tabs .tab[data-mkx-more]')].map(b=>{const k=b.dataset.tab,i=b.querySelector('.mk-ti');
+    return '<button type="button" class="mkx-tile" data-go="'+k+'"><span class="mkx-ic" aria-hidden="true">'+(ic[k]||(i?i.innerHTML:''))+'</span><b>'+esc(TABS[tabIdx(k)][1])+'</b></button>'}).join('');
+  return '<div class="mkx-grid" style="padding:0">'+t+'</div><button type="button" class="mkx-btn" style="width:100%;margin:14px 0 0" data-a="morebar">'+_('اختار زراير الشريط')+'</button>';
+}
 function render(){
   closeMs();
   if(view==='lang'){$('#title').innerHTML='<bdi dir="ltr">CarCare<span class="dot">.</span></bdi>';$('#back').classList.add('hide');$('#gear').classList.add('hide');document.body.classList.add('langscr');$('#view').innerHTML=vLang();$('#fab').hidden=true;document.body.classList.remove('fabon');return}
   document.body.classList.remove('langscr');
-  const isTab=tabIdx(view)>=0;
+  const isTab=isTop(view);
   if(isTab||view==='home')$('#title').innerHTML='<bdi dir="ltr">CarCare<span class="dot">.</span></bdi>';else $('#title').textContent=view==='setup'&&edit&&!edit._new?_('تعديل العربية'):TITLES[view]||'';
   $('#back').classList.toggle('hide',isTab);
   $('#gear').classList.toggle('hide',view==='settings');
   document.querySelectorAll('.tab').forEach(b=>{const on=b.dataset.tab===view;if(b.classList.contains('on')!==on)b.classList.toggle('on',on);if(on){b.setAttribute('aria-current','page')}else b.removeAttribute('aria-current')});
-  $('#view').innerHTML=({fuel:vFuel,home:vHome,plan:vPlan,log:vLog,cars:vCars,settings:vSettings,setup:vSetup,item:vItem})[view]();
+  $('#view').innerHTML=({fuel:vFuel,home:vHome,plan:vPlan,log:vLog,cars:vCars,settings:vSettings,setup:vSetup,item:vItem,more:vMore})[view]();
   const fab=$('#fab'),show=!!car()&&(view==='fuel'||view==='log'||view==='home'||view==='plan'||view==='cars'||view==='item');
   fab.hidden=!show;document.body.classList.toggle('fabon',show);
   fab.textContent=view==='cars'?_('+ إضافة عربية'):view==='fuel'?'+ '+(car()&&car().fuel==='ev'?_('شحنة جديدة'):_('تفويلة جديدة')):_('+ صيانة جديدة');
 }
 function back(){
   if(view==='setup'){edit=null}
-  if(tabIdx(view)>0)view='home';else if(tabIdx(view)<0)view=tabIdx(prevView)>=0?prevView:'home';
+  if(isTop(view))view='home';else view=isTop(prevView)?prevView:'home';
   render();window.scrollTo(0,0);
 }
 
@@ -2370,6 +2385,7 @@ document.addEventListener('click',ev=>{
   const t=ev.target.closest('[data-a]');if(!t)return;
   const a=t.dataset.a,id=t.dataset.id;
   switch(a){
+    case 'morebar':if(window.MKX){MKX.more();setTimeout(()=>{const e=document.querySelector('.mkx-pop:not([hidden]) [data-mkx=edit]');if(e)e.click()},0)}break;
     case 'msopen':{const box=t.closest('.ms');if(msBox===box)closeMs();else openMs(box);break}
     case 'pf':{readCarForm();const f=t.dataset.pf;if(f==='make')pickMake();else if(f==='model')pickModel();else pickYear();break}
     case 'pclose':closePick();break;
@@ -2485,20 +2501,23 @@ document.addEventListener('pointerdown',ev=>{
   const e=document.createElement('span');e.className='rip';e.style.cssText='width:'+sz+'px;height:'+sz+'px;left:'+x+'px;top:'+y+'px';
   b.appendChild(e);setTimeout(()=>e.remove(),650);
 },{passive:true});
-/* ---- swipe left/right between tabs (RTL: swipe left goes back) ---- */
+/* ---- More on the bottom bar opens the More page (not a pop-up); runs before the shared bar's own handler ---- */
+window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-mkx-morebtn]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();switchTab('more')},true);
+new MutationObserver(()=>{if(view==='more')render()}).observe($('#tabs'),{subtree:true,attributes:true,attributeFilter:['data-mkx-more']});
+/* ---- swipe left/right between tabs: in English swipe left for the next tab, in Arabic (RTL) swipe right ---- */
 (function(){
-  let sx=0,sy=0,mode=0,on=false;const el=()=>$('#view');
+  let sx=0,sy=0,mode=0,on=false;const el=()=>$('#view');const fw=dx=>getComputedStyle(document.documentElement).direction==='rtl'?dx>0:dx<0;
   const blocked=t=>(window.__hscroll&&__hscroll(t))||$('#modal').classList.contains('show')||$('#pick').classList.contains('show')||document.querySelector('.mk-ddpop')||t.closest('input,textarea,.ms,#top,.fab,.chips');
-  document.addEventListener('touchstart',ev=>{on=false;mode=0;if(ev.touches.length!==1||tabIdx(view)<0||blocked(ev.target))return;sx=ev.touches[0].clientX;sy=ev.touches[0].clientY;on=true;el().classList.remove('snap')},{passive:true});
+  document.addEventListener('touchstart',ev=>{on=false;mode=0;if(ev.touches.length!==1||seqPos(view)<0||blocked(ev.target))return;sx=ev.touches[0].clientX;sy=ev.touches[0].clientY;on=true;el().classList.remove('snap')},{passive:true});
   document.addEventListener('touchmove',ev=>{
     if(!on)return;const dx=ev.touches[0].clientX-sx,dy=ev.touches[0].clientY-sy;
     if(!mode){if(Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy)*1.4)mode=1;else if(Math.abs(dy)>12){on=false;return}}
-    if(mode){const i=tabIdx(view),edge=(dx<0&&i===0)||(dx>0&&i===TABS.length-1);el().style.transform='translateX('+(dx*(edge?.12:.35))+'px)'}
+    if(mode){const i=seqPos(view),edge=(!fw(dx)&&i===0)||(fw(dx)&&i===barSeq().length-1);el().style.transform='translateX('+(dx*(edge?.12:.35))+'px)'}
   },{passive:true});
   document.addEventListener('touchend',ev=>{
     if(!on||!mode){on=false;return}on=false;
-    const dx=ev.changedTouches[0].clientX-sx,i=tabIdx(view),e=el(),nxt=dx>0?i+1:i-1;
-    if(Math.abs(dx)>70&&nxt>=0&&nxt<TABS.length){e.style.transform='';switchTab(TABS[nxt][0],dx>0?1:-1)}
+    const dx=ev.changedTouches[0].clientX-sx,s=barSeq(),i=seqPos(view),e=el(),nxt=fw(dx)?i+1:i-1;
+    if(Math.abs(dx)>70&&nxt>=0&&nxt<s.length){e.style.transform='';switchTab(s[nxt],fw(dx)?1:-1)}
     else{e.classList.add('snap');e.style.transform='';setTimeout(()=>e.classList.remove('snap'),260)}
   },{passive:true});
   document.addEventListener('touchcancel',()=>{on=false;el().style.transform=''},{passive:true});
@@ -2513,7 +2532,7 @@ if(S.cars.length&&!car())S.cur=S.cars[0].id;
 render();
 syncNative();
 window.__app={mk:{reload(){S=load();render()},delFuel(id){S.fuel=S.fuel.filter(f=>f.id!==id);save();render()},delLog(id){const c=car();S.log=S.log.filter(l=>l.id!==id);if(c){Object.keys(c.last||{}).forEach(k=>{if(c.last[k].log===id)delete c.last[k]});recomputeLast(c)}save();render()}},odoCandidates:odoCandidates,fuelStats:fuelStats,get:()=>S,set:o=>{S=o;save();render()},status:status,allStatus:allStatus,planItems:planItems,interval:interval,odoNow:odoNow,avgPerDay:avgPerDay,go:go,startCar:startCar,edit:()=>edit};
-window.__app.go=go;window.__app.screens=()=>{const V=({fuel:vFuel,home:vHome,plan:vPlan,log:vLog,cars:vCars,settings:vSettings}),ks=Object.keys(V),T2=(typeof TITLES!=='undefined'?TITLES:{});return ks.map(k=>{const t=(TABS.find(x=>x[0]===k)||[]),lab=k==='settings'?(T2.settings||'Settings'):(t[t.length-1]||T2[k]||k);return[k,String(lab).replace(/<[^>]*>/g,''),()=>{try{return V[k]()}catch(e){return''}}]})};
+window.__app.go=go;window.__app.view=()=>view;window.__app.isMore=()=>view==='more';window.__app.screens=()=>{const V=({fuel:vFuel,home:vHome,plan:vPlan,log:vLog,cars:vCars,settings:vSettings}),ks=Object.keys(V),T2=(typeof TITLES!=='undefined'?TITLES:{});return ks.map(k=>{const t=(TABS.find(x=>x[0]===k)||[]),lab=k==='settings'?(T2.settings||'Settings'):(t[t.length-1]||T2[k]||k);return[k,String(lab).replace(/<[^>]*>/g,''),()=>{try{return V[k]()}catch(e){return''}}]})};
 
 
 
@@ -2682,5 +2701,297 @@ if(D.readyState==='complete')setTimeout(start,0);else window.addEventListener('l
 })();
 </script>
 <!-- mkx2:end -->
+<script id="mk-help">
+/* help content for this app: what each screen does (? button) and the FAQ page */
+window.MKHELP={
+screens:{
+ home:{t:{ar:'الرئيسية — حالة عربيتك',en:'Home — your car at a glance'},
+  d:{ar:'ملخص حالة العربية: الصيانات المتأخرة واللي قرّبت، آخر قراءة عداد، والرخص.',en:'Your car\'s state at a glance: overdue and coming services, the last odometer reading, and its papers.'},
+  s:[{ar:'لو لسه مضفتش عربية، دوس <b>+ إضافة عربيتي</b> واختار الماركة والموديل والسنة.',en:'If you have not added a car yet, tap <b>+ Add my car</b> and choose the make, model and year.'},
+   {ar:'دوس <b>تحديث العداد</b> كل فترة واكتب الكيلومترات، عشان مواعيد الصيانة تفضل مظبوطة.',en:'Every now and then tap <b>Update odometer</b> and type the kilometres, so service dates stay right.'},
+   {ar:'شوف <b>محتاجة اهتمامك</b>: الصيانات المتأخرة بالأحمر واللي قرّبت بالأصفر. دوس على أي واحدة عشان تسجّلها.',en:'Check <b>Needs attention</b>: overdue services are red, coming ones yellow. Tap one to log it.'},
+   {ar:'دوس زرار <b>+</b> الدايري عشان تسجّل صيانة عملتها.',en:'Tap the round <b>+</b> button to log a service you did.'}],
+  tips:[{ar:'عندك أكتر من عربية؟ اختار العربية من صفحة "عربياتي".',en:'More than one car? Pick it in My cars.'}]},
+ plan:{t:{ar:'الصيانات — جدول عربيتك',en:'Services — your car\'s schedule'},
+  d:{ar:'جدول الصيانة المقترح لعربيتك حسب نوع الوقود والفتيس والزيت، وكل صيانة إمتى ميعادها.',en:'The suggested service schedule for your car, by fuel, gearbox and oil type, and when each service is due.'},
+  s:[{ar:'دوس على أي صيانة (زي زيت الموتور) عشان تشوف تفاصيلها.',en:'Tap a service (for example engine oil) to open it.'},
+   {ar:'لو عارف آخر مرة اتعملت، سجّل التاريخ وقراءة العداد ساعتها. التطبيق هيحسب الميعاد الجاي.',en:'If you know when it was last done, log the date and the odometer then. The app works out the next date.'},
+   {ar:'تقدر تغيّر كل كام كيلو أو كام شهر من <b>الفترة</b>، أو ترجع للمقترح.',en:'Change how many km or months it repeats under <b>Interval</b>, or go back to the suggestion.'},
+   {ar:'صيانة مش في عربيتك (زي سير الكاتينة في موتور بجنزير)؟ اقفلها من جوه الصيانة.',en:'A service your car does not have (like a timing belt on an engine with a chain)? Turn it off inside the service.'}],
+  tips:[{ar:'الجدول ده دليل عام. كتالوج عربيتك هو الأساس.',en:'The schedule is a guide. Your owner\'s manual comes first.'}]},
+ log:{t:{ar:'السجل — الصيانات اللي اتعملت',en:'History — services done'},
+  d:{ar:'كل صيانة عملتها بالتاريخ والعداد والتكلفة، وإجمالي اللي صرفته.',en:'Every service you did with its date, odometer and cost, and what you spent in total.'},
+  s:[{ar:'دوس زرار <b>+</b> عشان تسجّل صيانة جديدة.',en:'Tap the round <b>+</b> button to log a new service.'},
+   {ar:'اختار الصيانات اللي اتعملت، واكتب العداد والتكلفة والورشة لو حابب.',en:'Choose the services that were done, and type the odometer, cost and workshop if you like.'},
+   {ar:'دوس على أي صيانة في القايمة عشان تعدّلها أو تمسحها.',en:'Tap a service in the list to edit or delete it.'}],
+  tips:[{ar:'اسحب الصف ناحية للتعديل، والناحية التانية للمسح.',en:'Swipe a row one way to edit it, the other way to delete it.'}]},
+ fuel:{t:{ar:'البنزين — الاستهلاك',en:'Fuel — consumption'},
+  d:{ar:'سجّل كل مرة تفوّل فيها، والتطبيق يحسب استهلاك عربيتك لكل 100 كم وصرفك في الشهر.',en:'Log every fill-up and the app works out your car\'s use per 100 km and what you spend a month.'},
+  s:[{ar:'كل ما تفوّل، دوس زرار <b>+</b>.',en:'Each time you fill up, tap the round <b>+</b> button.'},
+   {ar:'اكتب قراءة العداد، واتنين من التلاتة: المبلغ، سعر اللتر، عدد اللترات. التالت بيتحسب لوحده.',en:'Type the odometer and any two of amount, price and litres. The third is worked out.'},
+   {ar:'لو ملّيت التانك، شغّل <b>فوّلت فل تانك</b>. بعد تفويلتين فل تانك الاستهلاك بيظهر.',en:'If you filled the tank, turn on <b>Filled the tank</b>. After two full tanks the consumption shows.'}],
+  tips:[{ar:'لو الاستهلاك زاد فجأة، التطبيق بينبّهك تكشف على ضغط الكاوتش والفلتر والبوجيهات.',en:'If use jumps, the app tells you to check tyre pressure, the air filter and spark plugs.'}]},
+ cars:{t:{ar:'عربياتي',en:'My cars'},
+  d:{ar:'كل عربياتك. اختار العربية اللي شغال عليها، أو ضيف واحدة جديدة.',en:'All your cars. Pick the one you are working on, or add a new one.'},
+  s:[{ar:'دوس على عربية عشان تختارها.',en:'Tap a car to select it.'},
+   {ar:'اضغط ضغطة طويلة عشان تعدّلها أو تمسحها.',en:'Press and hold to edit or delete it.'},
+   {ar:'دوس زرار <b>+</b> عشان تضيف عربية جديدة.',en:'Tap the round <b>+</b> button to add another car.'}]},
+ setup:{t:{ar:'بيانات العربية',en:'Car details'},
+  d:{ar:'بيانات عربيتك اللي على أساسها بيتعمل جدول الصيانة.',en:'Your car\'s details: the service schedule is built from them.'},
+  s:[{ar:'اختار الماركة والموديل والسنة (تقدر تدوّر بالعربي أو الإنجليزي).',en:'Choose the make, model and year (search in English or Arabic).'},
+   {ar:'اكتب قراءة العداد دلوقتي.',en:'Type the odometer reading now.'},
+   {ar:'لو بتسوق في زحمة وحر وتراب أو مشاوير قصيرة، شغّل <b>ظروف قيادة صعبة</b>.',en:'Driving in traffic, heat, dust or short trips? Turn on <b>Hard driving conditions</b>.'},
+   {ar:'لو حابب، اكتب تاريخ انتهاء رخصة العربية والرخصة بتاعتك عشان نفكّرك.',en:'If you like, add the car licence and driving licence expiry dates so we remind you.'},
+   {ar:'دوس <b>كمّل واعرض جدول الصيانة</b>.',en:'Tap <b>Continue and show the schedule</b>.'}]},
+ item:{t:{ar:'تفاصيل الصيانة',en:'Service details'},
+  d:{ar:'آخر مرة اتعملت فيها الصيانة دي، والمرة الجاية إمتى، وكل قد إيه بتتكرر.',en:'When this service was last done, when it is due next, and how often it repeats.'},
+  s:[{ar:'دوس <b>عملتها تاني / عدّل آخر مرة</b> واكتب التاريخ والعداد.',en:'Tap <b>Done again / edit last time</b> and type the date and odometer.'},
+   {ar:'من <b>الفترة</b> غيّر الكيلومترات أو الشهور، أو دوس <b>رجّع المقترح</b>.',en:'Under <b>Interval</b> change the km or months, or tap <b>Use suggested</b>.'},
+   {ar:'لو العربية مفيهاش الصيانة دي، اقفلها.',en:'If your car does not have this, turn it off.'}]},
+ settings:{t:{ar:'الإعدادات',en:'Settings'},
+  d:{ar:'اللغة والشكل، التنبيهات، النسخة الاحتياطية والبيانات.',en:'Language and look, reminders, backup and data.'},
+  s:[{ar:'من <b>المظهر</b> اختار اللغة والشكل.',en:'Under <b>Appearance</b> choose the language and theme.'},
+   {ar:'شغّل <b>نبّهني بمواعيد الصيانة</b>، واختار الميعاد وقبلها بقد إيه.',en:'Turn on <b>Remind me about services</b>, and pick the time and how early.'},
+   {ar:'دوس <b>جرّب تنبيه</b> عشان تتأكد إن التنبيهات شغالة.',en:'Tap <b>Send a test reminder</b> to check reminders work.'},
+   {ar:'وصّل Google Drive أو دوس <b>نسخة احتياطية</b> عشان بياناتك متضيعش.',en:'Connect Google Drive or tap <b>Back up</b> so you never lose your data.'}]},
+ more:{t:{ar:'المزيد',en:'More'},
+  d:{ar:'الصفحات اللي مش موجودة في الشريط اللي تحت.',en:'The pages that do not fit on the bottom bar.'},
+  s:[{ar:'دوس على أي صفحة عشان تفتحها.',en:'Tap a page to open it.'},
+   {ar:'دوس <b>اختار زراير الشريط</b> عشان تختار الصفحات اللي في الشريط.',en:'Tap <b>Choose the bar buttons</b> to pick the pages on the bar.'}]}
+},
+faq:[
+ {c:'home',q:{ar:'أضيف عربيتي إزاي؟',en:'How do I add my car?'},k:'add car new عربية جديدة',
+  s:[{ar:'في الرئيسية دوس <b>+ إضافة عربيتي</b> (أو من "عربياتي" دوس <b>+</b>).',en:'On Home tap <b>+ Add my car</b> (or in My cars tap <b>+</b>).'},{ar:'اختار الماركة والموديل والسنة، واكتب العداد.',en:'Choose the make, model and year, and type the odometer.'},{ar:'دوس <b>كمّل واعرض جدول الصيانة</b>. هيظهرلك جدول الصيانة المقترح.',en:'Tap <b>Continue and show the schedule</b>. The suggested schedule appears.'},{ar:'افتح كل صيانة وسجّل آخر مرة عملتها عشان المواعيد تتحسب.',en:'Open each service and log when it was last done so dates can be worked out.'}]},
+ {c:'home',q:{ar:'أحدّث قراءة العداد إزاي؟',en:'How do I update the odometer?'},k:'odometer km عداد كيلومتر',
+  s:[{ar:'في الرئيسية دوس <b>تحديث العداد</b>.',en:'On Home tap <b>Update odometer</b>.'},{ar:'اكتب الرقم، أو دوس <b>📷 صوّر العداد</b> والتطبيق يقرا الرقم من الصورة.',en:'Type the number, or tap <b>📷 Take a photo</b> and the app reads it.'},{ar:'دوس <b>حفظ</b>.',en:'Tap <b>Save</b>.'}],
+  tips:[{ar:'قراءة العداد من الصورة شغالة في التطبيق المتسطب.',en:'Reading from a photo works in the installed app.'}]},
+ {c:'log',q:{ar:'أسجّل صيانة عملتها إزاي؟',en:'How do I log a service I did?'},k:'service oil log صيانة زيت',
+  s:[{ar:'دوس زرار <b>+</b> الدايري.',en:'Tap the round <b>+</b> button.'},{ar:'اختار الصيانات اللي اتعملت (تقدر تختار أكتر من واحدة).',en:'Choose the services that were done (you can pick several).'},{ar:'اكتب التاريخ والعداد، والتكلفة والورشة لو حابب.',en:'Type the date and odometer, and the cost and workshop if you like.'},{ar:'دوس <b>حفظ</b>. الميعاد الجاي لكل صيانة بيتحسب لوحده.',en:'Tap <b>Save</b>. The next date of each service is worked out.'}]},
+ {c:'plan',q:{ar:'مش فاكر آخر مرة غيّرت فيها الزيت، أعمل إيه؟',en:'I don\'t remember when I last changed the oil. What do I do?'},k:'remember last oil فاكر',
+  s:[{ar:'افتح <b>الصيانات</b> ودوس على الصيانة.',en:'Open <b>Services</b> and tap the service.'},{ar:'اكتب أقرب تاريخ وقراءة عداد فاكرهم.',en:'Type the closest date and reading you remember.'},{ar:'لو هتعملها النهارده، سيب تاريخ النهارده واكتب العداد دلوقتي.',en:'If you are doing it today, keep today\'s date and type the odometer now.'}]},
+ {c:'plan',q:{ar:'أغيّر كل قد إيه الصيانة بتتعمل إزاي؟',en:'How do I change how often a service is done?'},k:'interval km months مدة',
+  s:[{ar:'افتح <b>الصيانات</b> ودوس على الصيانة.',en:'Open <b>Services</b> and tap the service.'},{ar:'تحت <b>الفترة</b> اكتب الكيلومترات أو الشهور.',en:'Under <b>Interval</b> type the km or the months.'},{ar:'دوس <b>حفظ الفترة</b>. اللي ييجي الأول هو الميعاد.',en:'Tap <b>Save interval</b>. Whichever comes first is the due date.'}]},
+ {c:'fuel',q:{ar:'أسجّل تفويلة وأعرف الاستهلاك إزاي؟',en:'How do I log fuel and see consumption?'},k:'fuel petrol consumption بنزين استهلاك',
+  s:[{ar:'افتح <b>البنزين</b> ودوس <b>+</b>.',en:'Open <b>Fuel</b> and tap <b>+</b>.'},{ar:'اكتب العداد واتنين من: المبلغ، السعر، اللترات.',en:'Type the odometer and two of: amount, price, litres.'},{ar:'شغّل <b>فوّلت فل تانك</b> لو ملّيت التانك.',en:'Turn on <b>Filled the tank</b> if you filled it.'},{ar:'بعد تفويلتين فل، الاستهلاك لكل 100 كم بيظهر.',en:'After two full tanks, use per 100 km appears.'}]},
+ {c:'home',q:{ar:'أخلي التطبيق يفكرني بتجديد الرخصة إزاي؟',en:'How do I get reminded to renew my licence?'},k:'licence papers رخصة ترخيص',
+  s:[{ar:'افتح <b>عربياتي</b> واضغط ضغطة طويلة على العربية، واختار تعديل.',en:'Open <b>My cars</b>, press and hold the car and choose Edit.'},{ar:'تحت <b>الأوراق</b> اكتب تاريخ انتهاء رخصة العربية والرخصة بتاعتك.',en:'Under <b>Papers</b> type the car licence and driving licence expiry dates.'},{ar:'احفظ. هيوصلك تنبيه قبلها بشهر وبأسبوع.',en:'Save. You get a reminder a month and a week before.'}]},
+ {c:'cars',q:{ar:'عندي أكتر من عربية، أبدّل بينهم إزاي؟',en:'I have more than one car. How do I switch?'},k:'switch cars عربيات',
+  s:[{ar:'افتح <b>عربياتي</b> (من المزيد لو مش في الشريط).',en:'Open <b>My cars</b> (from More if it is not on the bar).'},{ar:'دوس على العربية اللي عايزها.',en:'Tap the car you want.'},{ar:'كل الصفحات بتعرض العربية دي لحد ما تختار غيرها.',en:'Every page shows that car until you pick another.'}]},
+ {c:'cars',q:{ar:'أمسح عربية إزاي؟',en:'How do I delete a car?'},k:'delete car مسح',
+  s:[{ar:'افتح <b>عربياتي</b>.',en:'Open <b>My cars</b>.'},{ar:'اضغط ضغطة طويلة على العربية واختار <b>مسح</b>.',en:'Press and hold the car and choose <b>Delete</b>.'},{ar:'خلي بالك: سجل الصيانة والبنزين بتاعها بيتمسح معاها.',en:'Note: its service and fuel history is deleted too.'}]},
+ {c:'settings',q:{ar:'التنبيهات مش بتوصلني، أعمل إيه؟',en:'I don\'t get reminders. What do I do?'},k:'notification reminder تنبيه إشعار',
+  s:[{ar:'افتح <b>الإعدادات › التنبيهات</b> وشغّل <b>نبّهني بمواعيد الصيانة</b>.',en:'Open <b>Settings › Reminders</b> and turn on <b>Remind me about services</b>.'},{ar:'دوس <b>جرّب تنبيه</b>.',en:'Tap <b>Send a test reminder</b>.'},{ar:'لو مجاش، اسمح للتطبيق بالإشعارات من إعدادات الموبايل وجرّب تاني.',en:'If nothing comes, allow notifications for the app in the phone\'s settings and try again.'}]},
+ {c:'settings',q:{ar:'أعمل نسخة احتياطية إزاي؟',en:'How do I back up my data?'},k:'backup drive restore نسخة',
+  s:[{ar:'افتح <b>الإعدادات</b>.',en:'Open <b>Settings</b>.'},{ar:'دوس <b>وصّل Google Drive</b> عشان يتعمل نسخة كل يوم، أو <b>نسخة احتياطية</b> عشان تحفظ ملف.',en:'Tap <b>Connect Google Drive</b> for a daily backup, or <b>Back up</b> to save a file.'},{ar:'عشان ترجّعها، دوس <b>استرجاع</b>.',en:'To bring it back, tap <b>Restore</b>.'}]},
+ {c:'settings',q:{ar:'أغيّر اللغة أو الشكل إزاي؟',en:'How do I change the language or theme?'},k:'language theme لغة ثيم',
+  s:[{ar:'افتح <b>الإعدادات › المظهر</b>.',en:'Open <b>Settings › Appearance</b>.'},{ar:'اختار العربي أو الإنجليزي، وفاتح أو غامق أو زي الموبايل.',en:'Choose Arabic or English, and light, dark or like the phone.'}]},
+ {c:'',q:{ar:'أتنقل بين الصفحات إزاي؟',en:'How do I move between pages?'},k:'swipe navigate سحب تنقل',
+  s:[{ar:'دوس على الصفحة من الشريط اللي تحت، أو اسحب الشاشة يمين وشمال.',en:'Tap a page on the bottom bar, or swipe the screen.'},{ar:'زرار البيت الدايري اللي فوق بيرجعك للرئيسية.',en:'The round house button at the top takes you Home.'},{ar:'الصفحات اللي مش في الشريط في <b>المزيد</b>.',en:'Pages not on the bar are in <b>More</b>.'}]}
+]};
+Object.assign(window.MKCFG,{
+ home:()=>{if(__app.view()==='home')return false;__app.go('home');return true},
+ help:{name:'CarCare',at:'#mkxSearch',
+  home:{go:()=>__app.go('home'),on:()=>__app.view()==='home'},
+  cur:()=>__app.view(),
+  hide:()=>__app.view()==='lang',
+  settings:{find:'.ms[data-ms=theme]',root:'#view'}}
+});
+</script>
+<!-- mkhelp:start · shared help: round Home and ? buttons in the top bar, a help pop-up for the screen you are on, and a FAQ page with search (opened from Settings). Same block in every app; configure through MKCFG.help, write the content in window.MKHELP. -->
+<style>
+.mkh-hb:not(#mk-z){display:inline-grid!important;place-items:center;padding:0!important;cursor:pointer;flex:none;font:inherit}
+/* four round buttons have to fit next to the title on a small phone */
+.mkh-row:not(#mk-z):not(#mk-z){gap:6px!important;column-gap:6px!important}
+.mkh-row>.mk-hbtn:not(#mk-z):not(#mk-z):not(#mk-z),.mkh-row>.ib:not(#mk-z):not(#mk-z):not(#mk-z){width:42px!important;height:42px!important;min-width:42px!important;margin-inline:0!important}
+.mkh-row>.mk-hbtn svg{width:21px;height:21px}
+@media (max-width:379px){.mkh-row:not(#mk-z):not(#mk-z){gap:4px!important;column-gap:4px!important}.mkh-row>.mk-hbtn:not(#mk-z):not(#mk-z):not(#mk-z),.mkh-row>.ib:not(#mk-z):not(#mk-z):not(#mk-z){width:40px!important;height:40px!important;min-width:40px!important}.mkh-bar .mk-title:not(#mk-z):not(#mk-z):not(#mk-z),.mkh-bar h1:not(#mk-z):not(#mk-z):not(#mk-z){font-size:clamp(19px,5.9vw,32px)!important}}
+.mkh-bar .mk-title:not(#mk-z):not(#mk-z),.mkh-bar h1:not(#mk-z):not(#mk-z){font-size:clamp(21px,6.6vw,32px)!important;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mkh-bar.mk-glass .mk-title:not(#mk-z):not(#mk-z),.mkh-bar.mk-glass h1:not(#mk-z):not(#mk-z){font-size:min(25px,6.2vw)!important}
+.mkh-hb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mkh-hb.on:not(#mk-z):not(#mk-z):not(#mk-z){background:var(--mk-acc,var(--acc,var(--accent,#0d3b8c)))!important;color:var(--mk-on,var(--on,var(--on-accent,#fff)))!important;border-color:transparent!important}
+.mkh-pop{position:fixed;inset:0;z-index:2147483001;background:color-mix(in srgb,var(--mk-bg,var(--bg,#f1f4f9)) 40%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}.mkh-pop[hidden]{display:none}
+.mkh-box{position:absolute;left:12px;right:12px;top:50%;transform:translateY(-50%);max-width:560px;margin:0 auto;max-height:min(80vh,680px);overflow:auto;overscroll-behavior:contain;box-sizing:border-box;background:var(--mk-card,var(--card,#fff));color:var(--mk-ink,var(--ink,var(--text,#0a1a33)));border:1px solid var(--mk-line,var(--line,#e0e6ef));border-radius:28px;padding:8px 16px 16px;box-shadow:0 24px 60px rgba(4,12,30,.35),0 6px 16px rgba(4,12,30,.18);font:inherit;text-align:start}
+.mkh-t{display:flex;align-items:center;gap:12px;padding:8px 0 2px;position:sticky;top:-8px;background:inherit;z-index:1}
+.mkh-t h2{flex:1;min-width:0;margin:0;font-size:21px;line-height:1.25;font-weight:800}
+.mkh-ic:not(#mk-z){width:44px;height:44px;min-width:0;max-width:none;padding:0;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--mk-tint,var(--tint,var(--soft,#dce7f8)));color:var(--mk-acc,var(--acc,var(--accent,#0d3b8c)))}
+.mkh-ic svg,.mkh-x svg,.mkh-set svg,.mkh-srch svg,.mkh-q svg,.mkh-rel svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mkh-x{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:none;color:inherit;display:grid;place-items:center;cursor:pointer;padding:0}
+.mkh-x:active,.mkh-rel button:active{background:var(--mk-soft,color-mix(in srgb,currentColor 9%,transparent))}
+[dir=rtl] .mkh-x.bk svg,[dir=rtl] .mkh-rel .mkh-go svg{transform:scaleX(-1)}
+.mkh-d{color:var(--mk-mute,var(--mute,var(--muted,var(--mut,#55647c))));font-size:15px;line-height:1.6;margin:8px 2px 14px}
+.mkh-sub{font-size:13px;font-weight:700;color:var(--mk-mute,var(--mute,var(--muted,var(--mut,#55647c))));margin:18px 2px 10px}
+.mkh-steps{list-style:none;counter-reset:mkh;margin:0;padding:0;display:grid;gap:12px}
+.mkh-steps li{counter-increment:mkh;display:flex;gap:12px;align-items:flex-start;line-height:1.55;font-size:15px}
+.mkh-steps li::before{content:counter(mkh);flex:none;width:28px;height:28px;margin-top:-2px;border-radius:50%;background:var(--mk-tint,var(--tint,var(--soft,#dce7f8)));color:var(--mk-acc,var(--acc,var(--accent,#0d3b8c)));display:grid;place-items:center;font-weight:800;font-size:14px}
+.mkh-tips{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.mkh-tips li{position:relative;padding-inline-start:18px;line-height:1.55;font-size:14px;color:var(--mk-mute,var(--mute,var(--muted,var(--mut,#55647c))))}
+.mkh-tips li::before{content:'';position:absolute;inset-inline-start:4px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--mk-acc,var(--acc,var(--accent,#0d3b8c)))}
+.mkh-rel{display:grid;gap:4px;margin:0 -6px}
+.mkh-rel button{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;border:0;background:none;color:inherit;font:inherit;font-size:15px;font-weight:600;text-align:start;padding:8px 10px;border-radius:14px;cursor:pointer}
+.mkh-rel button>span{flex:1}.mkh-rel .mkh-go{color:var(--mk-mute,var(--mute,#55647c));display:grid}
+.mkh-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:16px 0 0;min-height:50px;border-radius:999px;border:0;background:var(--mk-tint,var(--tint,var(--soft,#dce7f8)));color:var(--mk-acc,var(--acc,var(--accent,#0d3b8c)));font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.mkh-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mkh-page{position:fixed;inset:0;z-index:2147482990;background:var(--mk-bg,var(--bg,#f1f4f9));color:var(--mk-ink,var(--ink,var(--text,#0a1a33)));overflow:auto;overscroll-behavior:contain;padding-bottom:calc(28px + env(safe-area-inset-bottom));text-align:start;font:inherit}
+.mkh-page[hidden]{display:none}
+.mkh-top{position:sticky;top:0;z-index:2;background:var(--mk-bg,var(--bg,#f1f4f9));padding:calc(10px + env(safe-area-inset-top)) 12px 10px}
+.mkh-tr{display:flex;align-items:center;gap:8px;max-width:720px;margin:0 auto}
+.mkh-tr h1{flex:1;min-width:0;margin:0;font-size:30px;line-height:1.15;font-weight:800;letter-spacing:-.4px}
+.mkh-tr h1 small{display:block;font-size:14px;font-weight:600;letter-spacing:0;color:var(--mk-mute,var(--mute,var(--muted,var(--mut,#55647c))))}
+.mkh-srch{display:flex;align-items:center;gap:6px;max-width:720px;margin:12px auto 0;height:54px;box-sizing:border-box;border-radius:999px;background:var(--mk-card,var(--card,#fff));border:1px solid var(--mk-line,var(--line,#e0e6ef));padding:0 6px 0 16px;color:var(--mk-mute,var(--mute,#55647c))}
+[dir=rtl] .mkh-srch{padding:0 16px 0 6px}
+.mkh-srch input{flex:1;min-width:0;height:50px;border:0!important;background:none!important;box-shadow:none!important;outline:0;font:inherit;font-size:16px;color:var(--mk-ink,var(--ink,var(--text,#0a1a33)));padding:0;margin:0}
+.mkh-srch input::-webkit-search-cancel-button{display:none}
+.mkh-chips{display:flex;gap:8px;overflow-x:auto;max-width:720px;margin:12px auto 0;padding:0 0 2px;scrollbar-width:none}.mkh-chips::-webkit-scrollbar{display:none}
+.mkh-chips button{flex:none;border:1px solid var(--mk-line,var(--line,#e0e6ef));background:var(--mk-card,var(--card,#fff));color:inherit;border-radius:999px;padding:0 16px;min-height:40px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.mkh-chips button.on{background:var(--mk-acc,var(--acc,var(--accent,#0d3b8c)));color:var(--mk-on,var(--on,var(--on-accent,#fff)));border-color:transparent}
+.mkh-list{max-width:720px;margin:6px auto 0;padding:0 12px;display:grid;gap:10px}
+.mkh-list .mkh-sub{margin:14px 6px 2px}
+.mkh-q{background:var(--mk-card,var(--card,#fff));border:1px solid var(--mk-line,var(--line,#e0e6ef));border-radius:20px;overflow:hidden}
+.mkh-q summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:60px;box-sizing:border-box;cursor:pointer;font-weight:700;font-size:16px;line-height:1.4}
+.mkh-q summary::-webkit-details-marker{display:none}
+.mkh-q summary .mkh-ic:not(#mk-z){width:38px;height:38px}.mkh-q summary .mkh-ic svg{width:20px;height:20px}
+.mkh-q summary>span:not(.mkh-ic){flex:1;min-width:0}
+.mkh-q summary .mkh-ch{flex:none;display:grid;color:var(--mk-mute,var(--mute,#55647c));transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.mkh-q[open] summary .mkh-ch{transform:rotate(180deg)}
+.mkh-a{padding:2px 16px 18px}
+.mkh-a .mkh-d{margin-top:0}
+.mkh-q[open] .mkh-a{animation:mkhIn .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes mkhIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.mkh-none{text-align:center;padding:40px 20px;color:var(--mk-mute,var(--mute,#55647c));line-height:1.6}
+.mkh-page mark,.mkh-pop mark{background:color-mix(in srgb,var(--mk-acc,var(--acc,#0d3b8c)) 22%,transparent);color:inherit;border-radius:4px;padding:0 1px}
+.mkh-set:not(#mk-z){display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;margin:0 0 14px;padding:12px 14px;border-radius:20px;border:1px solid var(--mk-line,var(--line,#e0e6ef));background:var(--mk-card,var(--card,#fff));color:var(--mk-ink,var(--ink,var(--text,#0a1a33)));font:inherit;text-align:start;cursor:pointer;min-height:68px;box-shadow:none}
+.mkh-set>span:not(.mkh-ic){flex:1;min-width:0}.mkh-set b{display:block;font-size:16px}.mkh-set small{display:block;margin-top:2px;font-size:13px;color:var(--mk-mute,var(--mute,var(--muted,var(--mut,#55647c))))}
+.mkh-set .mkh-go{color:var(--mk-mute,var(--mute,#55647c));display:grid}[dir=rtl] .mkh-set .mkh-go svg{transform:scaleX(-1)}
+.mkh-set:active{transform:scale(.99)}
+</style>
+<script>
+(function(){'use strict';
+const C=window.MKCFG||{},H=C.help;if(!H)return;
+const D=document,R=D.documentElement,q=(s,r)=>(r||D).querySelector(s),RM=matchMedia('(prefers-reduced-motion: reduce)');
+const ar=()=>H.lang?H.lang()==='ar':getComputedStyle(R).direction==='rtl';
+const L=o=>o==null?'':typeof o==='string'?o:(ar()?(o.ar!=null?o.ar:o.en):(o.en!=null?o.en:o.ar))||'';
+const T=(en,a)=>ar()?a:en;
+const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const I={
+ home:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.6 12 3.8l8.5 6.8"/><path d="M5.5 9.2V20h4.6v-5.6h3.8V20h4.6V9.2"/></svg>',
+ help:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M9.4 9.3a2.7 2.7 0 0 1 5.2 1c0 1.8-2.6 2.4-2.6 4"/><path d="M12 17.4h.01" stroke-width="2.8"/></svg>',
+ x:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+ back:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
+ search:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>',
+ down:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+ go:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>',
+ book:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 11.5h5"/></svg>'
+};
+const M=()=>window.MKHELP||{screens:{},faq:[]};
+/* the text here is already in the right language: keep the apps' own translators away from it */
+const noTr=el=>{el.setAttribute('translate','no');el.setAttribute('data-notr','');el.classList.add('notr')};
+const haptic=k=>{try{if(window.MK&&MK.haptic)MK.haptic(k||'tap')}catch(e){}};
+
+/* ---------- round buttons in the top bar: Home (if the app wants it) and ? ---------- */
+let hb=null,qb=null;
+function mkBtn(id,ic,label,cls){const b=D.createElement('button');b.type='button';b.id=id;noTr(b);b.className='mk-hbtn mkh-hb'+(cls?' '+cls:'');b.innerHTML=ic;b.setAttribute('aria-label',label);return b}
+function placeBtns(){const at=H.at&&q(H.at);if(!at)return;
+ if(H.home&&(!hb||!hb.isConnected)){hb=q('#mkhHome')||mkBtn('mkhHome',I.home,T('Home','الرئيسية'),H.homeCls);hb.addEventListener('click',()=>{haptic('tick');H.home.go();setTimeout(sync,60)});}
+ if(!qb||!qb.isConnected){qb=q('#mkhHelp')||mkBtn('mkhHelp',I.help,T('Help for this screen','مساعدة للشاشة دي'),H.homeCls);qb.addEventListener('click',()=>{haptic('tap');openHelp(qb)});}
+ if(hb&&hb.nextElementSibling!==qb)at.parentNode.insertBefore(hb,at);
+ if(qb.nextElementSibling!==at)at.parentNode.insertBefore(qb,at);
+ if(hb&&hb.parentNode!==at.parentNode)at.parentNode.insertBefore(hb,qb);
+ at.parentNode.classList.add('mkh-row');const bar=at.closest('.mk-appbar')||at.closest('header');if(bar)bar.classList.add('mkh-bar');
+ sync()}
+function sync(){
+ /* first-run screens (language pick…) have no top buttons */
+ if(H.hide){const h=!!H.hide();[hb,qb].forEach(x=>{if(x&&x.hidden!==h){x.hidden=h;if(h)x.style.setProperty('display','none','important');else x.style.removeProperty('display')}})}
+ if(hb&&H.home.on){const on=!!H.home.on();if(hb.classList.contains('on')!==on){hb.classList.toggle('on',on);if(on)hb.setAttribute('aria-current','page');else hb.removeAttribute('aria-current')}}
+ if(hb){const w=T('Home','الرئيسية');if(hb.getAttribute('aria-label')!==w)hb.setAttribute('aria-label',w)}
+ if(qb){const w=T('Help for this screen','مساعدة للشاشة دي');if(qb.getAttribute('aria-label')!==w)qb.setAttribute('aria-label',w)}}
+const later=()=>setTimeout(()=>{placeBtns();sync();setCard()},60);
+['click','popstate','hashchange','touchend'].forEach(ev=>window.addEventListener(ev,later,{passive:true}));
+
+/* ---------- pop-up that grows from the button, centred on the screen ---------- */
+const STACK=[];
+function makePop(label){const box=D.createElement('div');box.className='mkh-pop';noTr(box);box.hidden=true;box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label',label);
+ const panel=D.createElement('div');panel.className='mkh-box';box.appendChild(panel);D.body.appendChild(box);
+ const P={box,panel,from:null,anim:null,closing:false,kind:'pop'};
+ const run=open=>{if(P.anim)P.anim.forEach(a=>a.cancel());if(RM.matches||!panel.animate)return Promise.resolve();
+  const b=(P.from&&P.from.isConnected?P.from:panel).getBoundingClientRect(),p=panel.getBoundingClientRect(),cx=b.left+b.width/2-p.left,cy=b.top+b.height/2-p.top,r=Math.max(8,Math.min(b.width,b.height)/2),
+   Rr=Math.hypot(Math.max(Math.abs(cx),Math.abs(p.width-cx)),Math.max(Math.abs(cy),Math.abs(p.height-cy)))+8,c0=`circle(${r}px at ${cx}px ${cy}px)`,c1=`circle(${Rr}px at ${cx}px ${cy}px)`,k=open?[c0,c1]:[c1,c0],d=open?380:260;
+  P.anim=[panel.animate([{clipPath:k[0],opacity:open?.6:1},{clipPath:k[1],opacity:open?1:.4}],{duration:d,easing:open?'cubic-bezier(.2,.9,.25,1)':'cubic-bezier(.4,0,.8,.4)',fill:'both'}),box.animate([{opacity:open?0:1},{opacity:open?1:0}],{duration:d,easing:'ease',fill:'both'})];
+  return P.anim[0].finished.catch(()=>{})};
+ P.open=from=>{hookBack();P.from=from||null;P.closing=false;box.hidden=false;D.body.style.overflow='hidden';if(!STACK.includes(P))STACK.push(P);panel.scrollTop=0;
+  run(true).then(()=>{if(P.anim&&!P.closing){P.anim.forEach(a=>a.cancel());P.anim=null}})};
+ P.close=()=>{if(box.hidden||P.closing)return;P.closing=true;const i=STACK.indexOf(P);if(i>=0)STACK.splice(i,1);const a=D.activeElement;if(a&&box.contains(a))a.blur();
+  run(false).then(()=>{box.hidden=true;P.closing=false;if(!STACK.length)D.body.style.overflow='';if(P.anim){P.anim.forEach(a=>a.cancel());P.anim=null}})};
+ box.addEventListener('click',e=>{if(e.target===box)P.close()});
+ box.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();P.close()}});
+ return P}
+/* Android back (and Escape) closes the top help layer first */
+function hookBack(){if(!window.MK||MK.__mkh)return;const ob=MK.back;MK.back=function(){const p=STACK[STACK.length-1];if(p){p.close();return true}return ob?ob.apply(this,arguments):false};MK.__mkh=1}
+D.addEventListener('keydown',e=>{if(e.key==='Escape'&&STACK.length){e.preventDefault();STACK[STACK.length-1].close()}});
+
+/* ---------- help for the screen you are on ---------- */
+let HP=null;
+const stepsHtml=s=>s&&s.length?`<ol class="mkh-steps">${s.map(x=>`<li><span>${L(x)}</span></li>`).join('')}</ol>`:'';
+const tipsHtml=s=>s&&s.length?`<ul class="mkh-tips">${s.map(x=>`<li>${L(x)}</li>`).join('')}</ul>`:'';
+function curKey(){let k='';try{k=H.cur?H.cur():''}catch(e){}const S=M().screens||{};return S[k]?k:(S._?'_':k)}
+function openHelp(btn){const S=M().screens||{},k=curKey(),s=S[k]||{t:T('Help','مساعدة'),d:T('Open the questions and answers to learn how to use the app.','افتح الأسئلة والأجوبة عشان تعرف تستخدم التطبيق إزاي.')};
+ if(!HP){HP=makePop(T('Help','مساعدة'));HP.panel.addEventListener('click',e=>{const b=e.target.closest('[data-mkh]');if(!b)return;const a=b.dataset.mkh;
+  if(a==='close')HP.close();else if(a==='faq'){HP.close();openFaq({cat:HP.k})}else if(a==='q'){HP.close();openFaq({open:+b.dataset.i})}})}
+ HP.k=k;const rel=(M().faq||[]).map((f,i)=>[f,i]).filter(([f])=>f.c===k).slice(0,5);
+ HP.panel.innerHTML=`<div class="mkh-t"><span class="mkh-ic">${I.help}</span><h2>${E(L(s.t))}</h2><button type="button" class="mkh-x" data-mkh="close" aria-label="${E(T('Close','إغلاق'))}">${I.x}</button></div>`+
+  (s.d?`<p class="mkh-d">${L(s.d)}</p>`:'')+
+  (s.s&&s.s.length?`<div class="mkh-sub">${E(T('How to use it','إزاي تستخدمها'))}</div>${stepsHtml(s.s)}`:'')+
+  (s.tips&&s.tips.length?`<div class="mkh-sub">${E(T('Good to know','حاجات مفيدة'))}</div>${tipsHtml(s.tips)}`:'')+
+  (rel.length?`<div class="mkh-sub">${E(T('Common questions','أسئلة شائعة'))}</div><div class="mkh-rel">${rel.map(([f,i])=>`<button type="button" data-mkh="q" data-i="${i}"><span>${E(L(f.q))}</span><i class="mkh-go">${I.go}</i></button>`).join('')}</div>`:'')+
+  `<button type="button" class="mkh-btn" data-mkh="faq">${I.book}${E(T('All questions (FAQ)','كل الأسئلة (FAQ)'))}</button>`;
+ HP.box.setAttribute('aria-label',L(s.t));HP.open(btn)}
+
+/* ---------- FAQ page: search, filter by screen, answers with numbered steps ---------- */
+const N=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[\u064B-\u065F\u0670\u0640\u0300-\u036f]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+let FP=null,fCat='',fOpen=-1;
+function catsOf(){const S=M().screens||{},F=M().faq||[],seen=[];F.forEach(f=>{if(f.c&&!seen.includes(f.c))seen.push(f.c)});const cl=M().cats||{};return seen.map(c=>[c,L(cl[c])||L((S[c]||{}).t).split(' — ')[0]||c])}
+function mark(txt,words){let h=E(txt);if(!words.length)return h;const n=N(txt);/* highlight only when the plain text matches as-is */
+ words.forEach(w=>{if(w.length<2)return;const re=new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');h=h.replace(re,'<mark>$1</mark>')});return n?h:E(txt)}
+function faqList(){const F=M().faq||[],inp=q('input',FP),qs=N(inp.value),words=qs?qs.split(' '):[],raw=inp.value.trim().split(/\s+/).filter(Boolean);
+ const hits=F.map((f,i)=>[f,i]).filter(([f])=>{if(fCat&&!qs&&f.c!==fCat)return false;if(!words.length)return true;
+  const hay=N([L(f.q),L(f.a),(f.s||[]).map(L).join(' '),L(f.k),L((M().cats||{})[f.c]),L(((M().screens||{})[f.c]||{}).t)].join(' '));return words.every(w=>hay.includes(w))});
+ const box=q('.mkh-list',FP);if(!hits.length){box.innerHTML=`<div class="mkh-none">${E(T('No answer matches that yet. Try other words, like the name of the screen or what you want to do.','مفيش إجابة بالكلام ده. جرّب كلمات تانية، زي اسم الشاشة أو اللي عايز تعمله.'))}</div>`;return}
+ const cats=catsOf(),groups=qs||fCat?[['',hits]]:cats.map(([c,n])=>[n,hits.filter(([f])=>f.c===c)]).concat([['',hits.filter(([f])=>!f.c)]]).filter(g=>g[1].length);
+ box.innerHTML=groups.map(([n,list])=>(n?`<div class="mkh-sub">${E(n)}</div>`:'')+list.map(([f,i])=>`<details class="mkh-q" data-i="${i}"${i===fOpen||(words.length&&hits.length<=2)?' open':''}><summary><span class="mkh-ic">${I.help}</span><span>${mark(L(f.q),raw)}</span><i class="mkh-ch">${I.down}</i></summary><div class="mkh-a">${f.a?`<p class="mkh-d">${L(f.a)}</p>`:''}${stepsHtml(f.s)}${f.tips?`<div class="mkh-sub">${E(T('Good to know','حاجات مفيدة'))}</div>${tipsHtml(f.tips)}`:''}</div></details>`).join('')).join('');
+ if(fOpen>=0){const d=q(`.mkh-q[data-i="${fOpen}"]`,box);if(d)setTimeout(()=>d.scrollIntoView({block:'start',behavior:'auto'}),30);fOpen=-1}}
+function chips(){const c=q('.mkh-chips',FP),cats=catsOf();c.innerHTML=`<button type="button" data-c=""${fCat?'':' class="on"'}>${E(T('All','الكل'))}</button>`+cats.map(([k,n])=>`<button type="button" data-c="${E(k)}"${fCat===k?' class="on"':''}>${E(n)}</button>`).join('');c.hidden=cats.length<2;
+ const on=q('button.on',c);if(on)setTimeout(()=>on.scrollIntoView({inline:'center',block:'nearest'}),30)}
+function openFaq(o){o=o||{};hookBack();
+ if(!FP){FP=D.createElement('div');FP.className='mkh-page';noTr(FP);FP.hidden=true;FP.setAttribute('role','dialog');FP.setAttribute('aria-modal','true');D.body.appendChild(FP);
+  FP.addEventListener('click',e=>{const b=e.target.closest('[data-mkh],[data-c]');if(!b)return;if(b.dataset.c!=null){fCat=b.dataset.c;haptic('tick');chips();faqList();FP.scrollTop=0;return}
+   const a=b.dataset.mkh;if(a==='close')F.close();else if(a==='clear'){const i=q('input',FP);i.value='';i.dispatchEvent(new Event('input'));i.focus()}});
+  FP.addEventListener('input',e=>{if(e.target.matches('input')){q('[data-mkh=clear]',FP).hidden=!e.target.value;faqList()}});
+  FP.addEventListener('toggle',e=>{if(e.target.open)haptic('tick')},true);
+  FP.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();F.close()}})}
+ const app=L(H.name)||D.title||'';
+ FP.setAttribute('aria-label',T('Questions and answers','الأسئلة والأجوبة'));
+ FP.innerHTML=`<div class="mkh-top"><div class="mkh-tr"><button type="button" class="mkh-x bk" data-mkh="close" aria-label="${E(T('Back','رجوع'))}">${I.back}</button><h1>FAQ<small>${E(T('How to do anything in ','إزاي تعمل أي حاجة في ')+app)}</small></h1></div>
+  <form class="mkh-srch" role="search" onsubmit="return false">${I.search}<input type="search" enterkeyhint="search" placeholder="${E(T('What do you want to do?','عايز تعمل إيه؟'))}" aria-label="${E(T('Search the questions','ابحث في الأسئلة'))}"><button type="button" class="mkh-x" data-mkh="clear" aria-label="${E(T('Clear','مسح'))}" hidden>${I.x}</button></form>
+  <div class="mkh-chips"></div></div><div class="mkh-list"></div>`;
+ fCat=o.cat&&(M().faq||[]).some(f=>f.c===o.cat)?o.cat:'';fOpen=o.open!=null?o.open:-1;if(fOpen>=0){const f=(M().faq||[])[fOpen];if(f)fCat=f.c||''}
+ chips();faqList();F.open()}
+const F={open(){FP.hidden=false;FP.scrollTop=0;D.body.style.overflow='hidden';if(!STACK.includes(F))STACK.push(F);
+  if(!RM.matches&&FP.animate){const x=getComputedStyle(R).direction==='rtl'?-44:44;FP.animate([{opacity:0,transform:`translateX(${x}px)`},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'})}},
+ close(){if(FP.hidden||F.closing)return;F.closing=true;const i=STACK.indexOf(F);if(i>=0)STACK.splice(i,1);const a=D.activeElement;if(a&&FP.contains(a))a.blur();
+  const done=()=>{FP.hidden=true;F.closing=false;if(!STACK.length)D.body.style.overflow=''};
+  if(RM.matches||!FP.animate)return done();const x=getComputedStyle(R).direction==='rtl'?-44:44;FP.animate([{opacity:1,transform:'none'},{opacity:0,transform:`translateX(${x}px)`}],{duration:220,easing:'cubic-bezier(.4,0,.8,.4)'}).finished.then(done,done)}};
+
+/* ---------- FAQ button at the top of Settings ---------- */
+function setCard(){const st=H.settings;if(!st)return;const a=q(st.find);if(!a)return;const root=st.root?a.closest(st.root):a.parentElement;if(!root||q('.mkh-set',root))return;
+ const b=D.createElement('button');b.type='button';b.className='mkh-set';noTr(b);
+ b.innerHTML=`<span class="mkh-ic">${I.help}</span><span><b>FAQ</b><small>${E(T('Questions and answers: how to do anything in the app, step by step','أسئلة وأجوبة: إزاي تعمل أي حاجة في التطبيق خطوة بخطوة'))}</small></span><i class="mkh-go">${I.go}</i>`;
+ b.addEventListener('click',()=>{haptic('tap');openFaq({})});
+ const af=st.after&&q(st.after,root);if(af)af.after(b);else root.prepend(b)}
+let raf=0;new MutationObserver(()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;setCard();sync();if(!qb||!qb.isConnected||(hb&&!hb.isConnected))placeBtns()})}).observe(D.body,{childList:true,subtree:true});
+
+window.MKH={help:openHelp,faq:openFaq,sync};
+placeBtns();setCard();
+})();
+</script>
+<!-- mkhelp:end -->
 </body>
 </html>
