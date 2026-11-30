@@ -1155,14 +1155,39 @@ MK.snack=snack;
     W.bg.className='mk-swbg '+(W.dx>0?'e':'d');W.bg.textContent=W.dx>0?'✏️':'🗑';
     if(cross!==W.cross){W.cross=cross;MK.haptic('tick')}
     W.row.style.transform='translateX('+W.dx+'px)'},{passive:true,capture:true});
+  /* the question asked after a swipe: a small centred card, same look as the app's other pop-ups */
+  const swAsk=(del,row,cb)=>{const ar=R.dir==='rtl'||/^ar/i.test(R.lang||''),t=(e,a)=>ar?a:e;
+    if(!q('#mk-swq-css')){const st=D.createElement('style');st.id='mk-swq-css';st.textContent=
+      '.mk-swq{position:fixed;inset:0;z-index:2147483002;display:grid;place-items:center;padding:20px;background:color-mix(in srgb,var(--mk-bg,#f1f4f9) 45%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transition:opacity .2s}'+
+      '.mk-swq.on{opacity:1}.mk-swq>div{width:100%;max-width:400px;box-sizing:border-box;background:var(--mk-card,#fff);color:var(--mk-ink,#0a1a33);border:1px solid var(--mk-line,#e0e6ef);border-radius:28px;padding:22px 20px 18px;box-shadow:0 24px 60px rgba(4,12,30,.35);text-align:center;transform:scale(.92);transition:transform .26s cubic-bezier(.2,.8,.2,1.15)}'+
+      '.mk-swq.on>div{transform:none}.mk-swq>div>i{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;margin:0 auto 12px;font-style:normal;font-size:24px;background:var(--mk-tint,#dce7f8)}'+
+      '.mk-swq>div>i.d{background:color-mix(in srgb,#dc2626 16%,transparent);color:#dc2626}.mk-swq>div>i svg{width:26px;height:26px}.mk-swq h3{margin:0 0 6px;font-size:19px}.mk-swq p{margin:0 0 18px;color:var(--mk-mute,#5b6b84);font-size:14px;line-height:1.45;overflow-wrap:anywhere}'+
+      '.mk-swq .r{display:flex;gap:10px}.mk-swq button{flex:1;min-height:50px;border-radius:999px;border:0;font:inherit;font-size:15px;font-weight:700;cursor:pointer;background:var(--mk-tint,#dce7f8);color:var(--mk-acc,#0d3b8c)}'+
+      '.mk-swq button.y{background:var(--mk-acc,#0d3b8c);color:var(--mk-on,#fff)}.mk-swq button.y.d{background:#dc2626;color:#fff}';D.head.appendChild(st)}
+    const nm=(row.innerText||'').split('\n').map(x=>x.trim()).filter(x=>x&&/[\p{L}\p{N}]/u.test(x)).slice(0,4).join(' · ').slice(0,90);
+    const o=D.createElement('div');o.className='mk-swq notr';o.setAttribute('translate','no');o.setAttribute('data-notr','');o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+    o.innerHTML='<div><i class="'+(del?'d':'')+'">'+(del?'🗑':'✏️')+'</i><h3></h3><p></p><div class="r"><button type="button" class="n"></button><button type="button" class="y'+(del?' d':'')+'"></button></div></div>';
+    o.querySelector('h3').textContent=del?t('Delete this entry?','تمسح العملية دي؟'):t('Edit this entry?','تعدّل العملية دي؟');
+    o.querySelector('p').textContent=nm;o.querySelector('.n').textContent=t('Cancel','إلغاء');o.querySelector('.y').textContent=del?t('Delete','مسح'):t('Edit','تعديل');
+    D.body.appendChild(o);requestAnimationFrame(()=>cA(o,'on'));MK.haptic&&MK.haptic('tick');
+    const pb=MK.back;let done=false;
+    const close=ok=>{if(done)return;done=true;if(MK.back===bk)MK.back=pb;cR(o,'on');setTimeout(()=>o.remove(),220);cb(ok)};
+    const bk=function(){close(false);return true};MK.back=bk;
+    o.addEventListener('click',e=>{if(e.target===o)close(false)});o.querySelector('.n').onclick=()=>close(false);o.querySelector('.y').onclick=()=>close(true);
+    setTimeout(()=>{try{o.querySelector('.n').focus({preventScroll:true})}catch(x){}},60)};
   const unwrap=w=>{const row=w.row;row.style.transform='';row.style.transition='';row.style.margin='';cR(row,'mk-swrow');if(w.wrap&&w.wrap.parentNode){w.wrap.parentNode.insertBefore(row,w.wrap);w.wrap.remove()}};
   const end=e=>{if(!W||!W.on){W=null;return}e.stopPropagation();const w=W;W=null;const width=w.row.offsetWidth;
-    if(Math.abs(w.dx)>width*.33){const left=w.dx<0;w.row.style.transition='transform .22s ease';w.row.style.transform='translateX('+(left?-width:width)+'px)';
+    const back=()=>{w.row.style.transition='transform .28s cubic-bezier(.2,.9,.3,1.2)';w.row.style.transform='translateX(0)';setTimeout(()=>unwrap(w),300)};
+    if(Math.abs(w.dx)>width*.33){const left=w.dx<0;
+      /* nothing happens yet: the row waits half-way and asks first, so a stray swipe never edits or deletes by mistake */
+      w.row.style.transition='transform .22s cubic-bezier(.2,.8,.2,1)';w.row.style.transform='translateX('+(left?-1:1)*Math.min(width*.42,150)+'px)';
+      swAsk(left,w.row,ok=>{if(!ok){back();return}
+      w.row.style.transition='transform .22s ease';w.row.style.transform='translateX('+(left?-width:width)+'px)';
       setTimeout(()=>{if(left){const key=C.store,snap=key?localStorage.getItem(key):null;
           w.wrap.animate([{height:w.wrap.offsetHeight+'px'},{height:'0px'}],{duration:200,easing:'ease'}).onfinish=()=>{unwrap(w);try{w.c.del(w.row)}catch(x){}
             snack(TX.deleted||'Deleted',TX.undo||'Undo',key&&snap!=null&&C.reload?()=>{try{localStorage.setItem(key,snap);C.reload()}catch(x){}}:null)}}
-        else{unwrap(w);try{w.c.edit(w.row)}catch(x){}}},220)}
-    else{w.row.style.transition='transform .28s cubic-bezier(.2,.9,.3,1.2)';w.row.style.transform='translateX(0)';setTimeout(()=>unwrap(w),300)}};
+        else{unwrap(w);try{w.c.edit(w.row)}catch(x){}}},220)})}
+    else back()};
   D.addEventListener('touchend',end,{passive:true,capture:true});D.addEventListener('touchcancel',e=>{if(W&&W.on&&e.isTrusted)end(e)},{passive:true,capture:true})}
 
 /* ======================= 24 · Material You (wallpaper colours, Android 12+) ======================= */
@@ -2505,6 +2530,9 @@ document.addEventListener('pointerdown',ev=>{
 window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-mkx-morebtn]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();switchTab('more')},true);
 new MutationObserver(()=>{if(view==='more')render()}).observe($('#tabs'),{subtree:true,attributes:true,attributeFilter:['data-mkx-more']});
 /* ---- swipe left/right between tabs: in English swipe left for the next tab, in Arabic (RTL) swipe right ---- */
+/* the page being left keeps moving the way the finger went and fades, then the next one slides in: one continuous motion */
+function swLeave(e,dx,fn){const s=dx<0?-1:1;e.style.transition='transform .15s cubic-bezier(.4,0,1,1),opacity .15s linear';e.style.transform='translateX('+(s*innerWidth*.3)+'px)';e.style.opacity='0';setTimeout(()=>{e.style.transition='none';e.style.transform='';e.style.opacity='';fn();requestAnimationFrame(()=>requestAnimationFrame(()=>{e.style.transition=''}))},150)}
+function swFade(dx,edge){return edge?'':String(1-Math.min(Math.abs(dx)/innerWidth,1)*.45)}
 (function(){
   let sx=0,sy=0,mode=0,on=false;const el=()=>$('#view');const fw=dx=>getComputedStyle(document.documentElement).direction==='rtl'?dx>0:dx<0;
   const blocked=t=>(window.__hscroll&&__hscroll(t))||$('#modal').classList.contains('show')||$('#pick').classList.contains('show')||document.querySelector('.mk-ddpop')||t.closest('input,textarea,.ms,#top,.fab,.chips');
@@ -2512,13 +2540,13 @@ new MutationObserver(()=>{if(view==='more')render()}).observe($('#tabs'),{subtre
   document.addEventListener('touchmove',ev=>{
     if(!on)return;const dx=ev.touches[0].clientX-sx,dy=ev.touches[0].clientY-sy;
     if(!mode){if(Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy)*1.4)mode=1;else if(Math.abs(dy)>12){on=false;return}}
-    if(mode){const i=seqPos(view),edge=(!fw(dx)&&i===0)||(fw(dx)&&i===barSeq().length-1);el().style.transform='translateX('+(dx*(edge?.12:.35))+'px)'}
+    if(mode){const i=seqPos(view),edge=(!fw(dx)&&i===0)||(fw(dx)&&i===barSeq().length-1);el().style.transform='translateX('+(dx*(edge?.12:.5))+'px)';el().style.opacity=swFade(dx,edge)}
   },{passive:true});
   document.addEventListener('touchend',ev=>{
     if(!on||!mode){on=false;return}on=false;
     const dx=ev.changedTouches[0].clientX-sx,s=barSeq(),i=seqPos(view),e=el(),nxt=fw(dx)?i+1:i-1;
-    if(Math.abs(dx)>70&&nxt>=0&&nxt<s.length){e.style.transform='';switchTab(s[nxt],fw(dx)?1:-1)}
-    else{e.classList.add('snap');e.style.transform='';setTimeout(()=>e.classList.remove('snap'),260)}
+    if(Math.abs(dx)>70&&nxt>=0&&nxt<s.length){const t=s[nxt],d=fw(dx)?1:-1;swLeave(e,dx,()=>switchTab(t,d))}
+    else{e.classList.add('snap');e.style.transition='transform .24s ease,opacity .24s ease';e.style.transform='';e.style.opacity='';setTimeout(()=>{e.style.transition=''},260);setTimeout(()=>e.classList.remove('snap'),260)}
   },{passive:true});
   document.addEventListener('touchcancel',()=>{on=false;el().style.transform=''},{passive:true});
 })();
