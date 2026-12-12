@@ -192,12 +192,14 @@ html[dir=rtl] body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto S
 [dir=rtl] #back{transform:scaleX(-1)}
 [dir=rtl] .row .r{justify-content:flex-start}
 .fld{position:relative;margin-top:14px}
-.fld .ms-l{z-index:2}
+.fld .ms-l{z-index:2;max-width:calc(100% - 16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fld input:not([type=hidden]),.fld textarea{margin:0;min-height:54px;padding:0 16px;border-radius:8px;border:1px solid var(--outline);font-size:16px;background:transparent}
 .fld textarea{min-height:90px;padding:14px 16px;font:16px/1.4 inherit;font-family:inherit;resize:vertical}
 .fld input:focus,.fld textarea:focus{outline:none;border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .fld:focus-within .ms-l{color:var(--accent)}
 .fld .mk-df{width:100%;min-height:54px}
+.det{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:14px}
+.det .chips{margin-top:8px}
 .fld .unit{position:absolute;inset-inline-end:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px;pointer-events:none}
 .two .fld,.two .ms{margin-top:14px}
 .chkline{justify-content:space-between;min-height:48px;margin:6px 0 0}
@@ -1726,7 +1728,16 @@ function load(){
   }catch(e){}}
   return d;
 }
-let S=load();
+/* an entry that only holds "when it was done": no cost, details, shop or notes */
+const bare=l=>!(+l.cost)&&!l.shop&&!l.note&&!Object.keys(l.det||{}).length;
+function addLastToHistory(d){
+  d.cars.forEach(c=>{const made={};Object.keys(c.last||{}).forEach(id=>{const x=c.last[id];if(!x||!x.d||x.log)return;
+    const key=x.d+'|'+x.km;let l=made[key];
+    if(!l){l=made[key]={id:uid(),car:c.id,d:x.d,km:x.km,items:[],cost:0,shop:'',note:''};d.log.push(l)}
+    l.items.push(id);x.log=l.id})});
+  return d;
+}
+let S=addLastToHistory(load());
 function save(){const s=JSON.stringify(S);try{localStorage.setItem(KEY,s)}catch(e){mem=s}syncNative()}
 const car=()=>S.cars.find(c=>c.id===S.cur)||S.cars[0]||null;
 const carName=c=>c.nick||(c.make+' '+c.model);
@@ -1907,7 +1918,7 @@ function vLog(){
   let h='<div class="stats"><div class="stat"><b>'+n0(ty)+_('</b><span>مصاريف ')+yr(NOW_Y)+_(' (ج.م)</span></div><div class="stat"><b>')+n0(tot)+_('</b><span>الإجمالي (ج.م)</span></div></div>');
   if(!L.length)return h+_('<section class="card empty"><span class="big">🧾</span>لسه مفيش صيانات متسجلة.<br>دوس "+ صيانة جديدة" لما تعمل أي صيانة.</section>');
   h+='<section class="card" style="padding:4px 16px">'+L.map(x=>'<button class="lg" data-a="openlog" data-id="'+x.id+'"><span class="tx"><b>'+esc(x.items.map(i=>ITEM[i]?ITEM[i].n:i).join(_('، '))||_('صيانة'))+'</b>'+
-    '<div class="muted">'+esc(dLong(x.d))+(x.km?' · '+km(x.km):'')+(x.shop?' · '+esc(x.shop):'')+'</div>'+(x.note?'<div class="muted">'+esc(x.note)+'</div>':'')+'</span>'+
+    '<div class="muted">'+esc(dLong(x.d))+(x.km?' · '+km(x.km):'')+(x.shop?' · '+esc(x.shop):'')+'</div>'+x.items.map(i=>{const q=(x.det||{})[i];return q&&ITEM[i]?'<div class="muted"><bdi>'+esc(ITEM[i].n)+'</bdi>: <bdi>'+esc(detText(i,q))+'</bdi>'+(q.cost?' · '+n0(q.cost)+' '+T('ج.م','EGP'):'')+'</div>':''}).join('')+(x.note?'<div class="muted">'+esc(x.note)+'</div>':'')+'</span>'+
     (x.cost?'<span class="amt">'+n0(x.cost)+_(' ج.م</span>'):'')+'</button>').join('')+'</section>';
   return h;
 }
@@ -2182,22 +2193,23 @@ function vItem(){
     h+='</div><button class="btn full" style="margin-top:14px" data-a="lastset">'+(st.state==='unknown'?_('سجّل آخر مرة اتعملت'):_('عملتها تاني / عدّل آخر مرة'))+'</button>';
   }
   h+=_('</section><section class="card"><h3>الفترة</h3><div class="two">')+
-    fld(_('كل كام كيلو'),'<input type="text" inputmode="numeric" id="i-km" value="'+(iv.km?iv.km:'')+_('" placeholder="—"><span class="unit">كم</span>'))+
-    fld(_('أو كل كام شهر'),'<input type="text" inputmode="numeric" id="i-mo" value="'+(iv.mo?iv.mo:'')+_('" placeholder="—"><span class="unit">شهر</span>'))+'</div>'+
+    fld(T('كل كام كيلو','Every (km)'),'<input type="text" inputmode="numeric" id="i-km" value="'+(iv.km?iv.km:'')+_('" placeholder="—"><span class="unit">كم</span>'))+
+    fld(T('أو كل كام شهر','Or (months)'),'<input type="text" inputmode="numeric" id="i-mo" value="'+(iv.mo?iv.mo:'')+_('" placeholder="—"><span class="unit">شهر</span>'))+'</div>'+
     _('<div class="muted small" style="margin-top:8px">المقترح لعربيتك: ')+esc(ivText(iv.base)||'—')+_('. اللي ييجي الأول من الاتنين هو الميعاد.</div>')+
     '<div class="btns"><button class="btn ghost" data-a="ivreset"'+(iv.custom?'':' disabled')+_('>رجّع المقترح</button><button class="btn" data-a="ivsave">حفظ الفترة</button></div>')+
     '<div style="margin-top:12px">'+swLine('id="i-on"',!st.off,_('تابع الصيانة دي'),_('اقفلها لو مش موجودة في عربيتك، زي سير التايمن في الموتور اللي بجنزير.'))+'</div>'+
     '<button class="btn ghost" data-a="rmitem" data-id="'+id+'" style="color:var(--danger-fg);width:100%;margin-top:8px">🗑️ '+T('مسح الصيانة دي من عربيتي','Remove this service from my car')+'</button></section>';
   const L=S.log.filter(x=>x.car===c.id&&x.items.includes(id)).sort((a,b)=>a.d<b.d?1:-1);
-  if(L.length)h+=_('<section class="card" style="padding:4px 16px"><h4 style="margin-top:12px">اتعملت قبل كده</h4>')+L.map(x=>'<button class="lg" data-a="openlog" data-id="'+x.id+'"><span class="tx"><b>'+esc(dLong(x.d))+'</b><div class="muted">'+(x.km?km(x.km):'')+(x.shop?' · '+esc(x.shop):'')+'</div></span>'+(x.cost?'<span class="amt">'+n0(x.cost)+_(' ج.م</span>'):'')+'</button>').join('')+'</section>';
+  if(L.length)h+=_('<section class="card" style="padding:4px 16px"><h4 style="margin-top:12px">اتعملت قبل كده</h4>')+L.map(x=>'<button class="lg" data-a="openlog" data-id="'+x.id+'"><span class="tx"><b>'+esc(dLong(x.d))+'</b><div class="muted">'+(x.km?km(x.km):'')+(x.shop?' · '+esc(x.shop):'')+'</div>'+(detText(id,(x.det||{})[id])?'<div class="muted"><bdi>'+esc(detText(id,x.det[id]))+'</bdi></div>':'')+'</span>'+((q=>q?'<span class="amt">'+n0(q)+_(' ج.م</span>'):'')(((x.det||{})[id]||{}).cost||x.cost))+'</button>').join('')+'</section>';
   return h;
 }
 function lastSheet(){
   const c=car(),id=itemId,cur=(c.last||{})[id]||{},o=odoNow(c);
-  draft={kind:'last'};
+  draft={kind:'last',det:{}};
   openModal(_('<h3>آخر مرة: ')+esc(ITEM[id].n)+_('</h3><div class="muted small">لو مش فاكر بالظبط، اكتب أقرب رقم وتاريخ. لو عملتها النهارده، سيب التاريخ زي ما هو واكتب العداد.</div>')+
     '<div class="two">'+fld(_('التاريخ'),'<input type="date" id="l-d" value="'+esc(cur.d||todayStr())+'" max="'+todayStr()+'" data-clear="no">')+
     fld(_('العداد ساعتها'),'<input type="text" inputmode="numeric" id="l-km" value="'+(cur.km!=null&&cur.km!==''?cur.km:'')+'" placeholder="'+Math.round(o.km)+_('"><span class="unit">كم</span>'))+'</div>'+
+    '<div class="muted small" style="margin-top:14px">'+T('بيتسجّل في السجل. التفاصيل اختيارية.','This is saved in History. Details are optional.')+'</div>'+detBlock(id)+
     _('<div class="btns"><button class="btn ghost" data-a="close">إلغاء</button><button class="btn" data-a="l-save">حفظ</button></div>')+
     ((c.last||{})[id]?_('<button class="link" style="margin-top:6px" data-a="l-clear">مش فاكر (امسح التسجيل)</button>'):''));
 }
@@ -2207,17 +2219,71 @@ function saveLast(){
   let k=isNaN(kmv)?'':Math.round(kmv);
   if(k===''&&d===todayStr())k=Math.round(odoNow(c).km);
   if(k===''){/* estimate km from the date and the daily average */const o=odoNow(c);k=Math.max(0,Math.round(o.km-avgPerDay(c).v*daysBetween(d,todayStr())))}
-  c.last[itemId]={d:d,km:k};c.fresh=false;save();closeModal();render();toast(_('اتسجّلت'));
+  readDet();
+  const det=cleanDet(draft.det,[itemId]),cur=c.last[itemId];
+  /* same date: update that entry. An earlier date corrects a bare entry. Otherwise add one. */
+  let rec=S.log.find(l=>l.car===c.id&&l.d===d&&l.items.includes(itemId));
+  if(!rec&&cur&&d<cur.d)rec=S.log.find(l=>l.id===cur.log&&l.items.length===1&&bare(l));
+  if(!rec){rec={id:uid(),car:c.id,d:d,km:k,items:[itemId],cost:0,shop:'',note:''};S.log.push(rec)}
+  else{rec.d=d;if(!isNaN(kmv))rec.km=k}
+  if(det[itemId]){
+    const old=(rec.det||{})[itemId]||{},now=Object.assign({},old,det[itemId]);
+    rec.cost=(+rec.cost||0)+(+now.cost||0)-(+old.cost||0);rec.det=Object.assign({},rec.det,{[itemId]:now});
+  }
+  c.last[itemId]={d:d,km:rec.km,log:rec.id};
+  if(!isNaN(kmv)&&rec.km>lastRead(c).km)addReading(c,rec.d,rec.km);
+  c.fresh=false;save();closeModal();render();toast(_('اتسجّلت'));
 }
+
+/* ---- per-service details: position, brand, type/size, cost ---- */
+const POS={
+  tires:[['fl',T('أمامي شمال','Front left')],['fr',T('أمامي يمين','Front right')],['rl',T('خلفي شمال','Rear left')],['rr',T('خلفي يمين','Rear right')],['sp',T('الاستبن','Spare')]],
+  pads:[['f',T('أمامي','Front')],['r',T('خلفي','Rear')]],
+  wipers:[['d',T('السواق','Driver')],['p',T('الراكب','Passenger')],['b',T('الخلفية','Rear')]]
+};
+const posText=(id,pos)=>(POS[id]||[]).filter(x=>(pos||[]).includes(x[0])).map(x=>x[1]).join(T('، ',', '));
+const detText=(id,x)=>x?[posText(id,x.pos),x.brand,x.type].filter(Boolean).join(' · '):'';
+const typeLabel=id=>id==='tires'?T('المقاس / الموديل','Size / model'):id==='oil'||id==='trans'?T('النوع / اللزوجة','Type / grade'):T('النوع / الموديل','Type / model');
+function detBlock(id,x){
+  x=x||{};
+  const inp=(f,extra,unit)=>'<input type="text" '+extra+' data-det="'+id+'" data-f="'+f+'" value="'+esc(x[f]==null?'':x[f])+'">'+(unit?'<span class="unit">'+unit+'</span>':'');
+  return '<div class="det"><b>'+ITEM[id].ic+' '+esc(ITEM[id].n)+'</b>'+
+    (POS[id]?'<div class="chips">'+POS[id].map(q=>{const on=(x.pos||[]).includes(q[0]);return '<button type="button" class="chip'+(on?' on':'')+'" data-a="dpos" data-id="'+id+'" data-v="'+q[0]+'" aria-pressed="'+on+'">'+q[1]+'</button>'}).join('')+'</div>':'')+
+    fld(T('الشركة المصنعة','Manufacturer'),inp('brand','dir="auto"'))+
+    '<div class="two">'+fld(typeLabel(id),inp('type','dir="auto"'))+
+    fld(_('التكلفة'),inp('cost','inputmode="decimal" placeholder="0"',T('ج.م','EGP')))+'</div></div>';
+}
+function readDet(){
+  const d=draft;d.det=d.det||{};
+  document.querySelectorAll('#sheet [data-det]').forEach(i=>{const x=d.det[i.dataset.det]=d.det[i.dataset.det]||{};x[i.dataset.f]=i.value.trim()});
+}
+/* keep only the filled details of the chosen services */
+function cleanDet(det,items){
+  const out={};
+  items.forEach(id=>{const x=(det||{})[id];if(!x)return;const o={},c=toNum(x.cost);
+    if(x.pos&&x.pos.length)o.pos=x.pos.slice();if(x.brand)o.brand=x.brand;if(x.type)o.type=x.type;if(!isNaN(c)&&c>0)o.cost=c;
+    if(Object.keys(o).length)out[id]=o});
+  return out;
+}
+const detCost=det=>Object.values(det).reduce((a,x)=>a+(+x.cost||0),0);
+function logTotal(){
+  const el=$('#g-total');if(!el||!draft)return;
+  readDet();const c=toNum($('#g-cost').value);
+  el.textContent=n0(detCost(cleanDet(draft.det,draft.items))+(isNaN(c)?0:c))+' '+T('ج.م','EGP');
+}
+document.addEventListener('input',e=>{if(draft&&draft.kind==='log'&&e.target.closest('#sheet'))logTotal()});
 
 /* ---- service log entry (one visit can cover several items) ---- */
 function logSheet(id){
   const c=car();if(!c){startCar();return}
   const x=id?S.log.find(l=>l.id===id):null,o=odoNow(c);
-  draft=x?Object.assign({},x,{items:x.items.slice()}):{id:uid(),car:c.id,d:todayStr(),km:'',items:[],cost:'',shop:'',note:'',_new:true};
+  draft=x?Object.assign({},x,{items:x.items.slice(),det:JSON.parse(JSON.stringify(x.det||{}))}):{id:uid(),car:c.id,d:todayStr(),km:'',items:[],cost:'',shop:'',note:'',det:{},_new:true};
+  /* in the form the cost field holds labour and other costs; parts are entered per service */
+  if(x)draft.cost=Math.max(0,(+x.cost||0)-detCost(x.det||{}))||'';
   if(!x&&itemId&&view==='item')draft.items=[itemId];
   draft.kind='log';renderLog(o);
 }
+const logDet=()=>draft.items.map(i=>ITEM[i]?detBlock(i,(draft.det||{})[i]):'').join('');
 function renderLog(o){
   const c=car(),d=draft;o=o||odoNow(c);
   const ids=carItems(c).filter(i=>!isOff(c,i)||d.items.includes(i));
@@ -2225,13 +2291,16 @@ function renderLog(o){
     '<div class="two">'+fld(_('التاريخ'),'<input type="date" id="g-d" value="'+esc(d.d)+'" max="'+todayStr()+'" data-clear="no">')+
     fld(_('العداد'),'<input type="text" inputmode="numeric" id="g-km" value="'+esc(d.km)+'" placeholder="'+Math.round(o.km)+_('"><span class="unit">كم</span>'))+'</div>'+
     _('<label style="margin-top:16px">اللي اتعمل</label><div class="chips">')+ids.map(i=>'<button type="button" class="chip'+(d.items.includes(i)?' on':'')+'" data-a="gchip" data-id="'+i+'" aria-pressed="'+d.items.includes(i)+'">'+ITEM[i].ic+' '+esc(ITEM[i].n)+'</button>').join('')+'</div>'+
-    '<div class="two">'+fld(_('التكلفة'),'<input type="text" inputmode="decimal" id="g-cost" value="'+esc(d.cost)+_('" placeholder="0"><span class="unit">ج.م</span>'))+
-    fld(_('المركز / الميكانيكي'),'<input type="text" id="g-shop" value="'+esc(d.shop)+'">')+'</div>'+
+    '<div id="g-det">'+logDet()+'</div>'+
+    '<div class="two">'+fld(T('مصنعية / أخرى','Labour / other'),'<input type="text" inputmode="decimal" id="g-cost" value="'+esc(d.cost)+_('" placeholder="0"><span class="unit">ج.م</span>'))+
+    fld(T('المركز / الميكانيكي','Workshop'),'<input type="text" id="g-shop" value="'+esc(d.shop)+'">')+'</div>'+
     fld(_('ملاحظات'),_('<textarea id="g-note" placeholder="مثلاً نوع الزيت أو القطع اللي اتغيرت">')+esc(d.note)+'</textarea>')+
+    '<div class="line" style="margin-top:14px"><span>'+T('إجمالي التكلفة','Total cost')+'</span><b id="g-total"></b></div>'+
     _('<div class="btns"><button class="btn ghost" data-a="close">إلغاء</button><button class="btn" data-a="g-save">حفظ</button></div>')+
     (d._new?'':_('<button class="btn danger full" style="margin-top:10px" data-a="g-del">مسح</button>')));
+  logTotal();
 }
-function readLog(){const d=draft;if(!d||d.kind!=='log')return;d.d=$('#g-d').value||todayStr();d.km=$('#g-km').value.trim();d.cost=$('#g-cost').value.trim();d.shop=$('#g-shop').value.trim();d.note=$('#g-note').value.trim()}
+function readLog(){const d=draft;if(!d||d.kind!=='log')return;d.d=$('#g-d').value||todayStr();d.km=$('#g-km').value.trim();d.cost=$('#g-cost').value.trim();d.shop=$('#g-shop').value.trim();d.note=$('#g-note').value.trim();readDet()}
 function recomputeLast(c){
   /* the latest log entry for each item wins over an older manual record */
   c.last=c.last||{};
@@ -2242,8 +2311,8 @@ function saveLog(){
   if(!d.items.length){toast(_('اختار الصيانات اللي اتعملت'));return}
   let k=toNum(d.km);
   if(isNaN(k)){if(d.d===todayStr())k=Math.round(odoNow(c).km);else{const o=odoNow(c);k=Math.max(0,Math.round(o.km-avgPerDay(c).v*daysBetween(d.d,todayStr())))}}
-  const cost=toNum(d.cost);
-  const rec={id:d.id,car:c.id,d:d.d,km:Math.round(k),items:d.items,cost:isNaN(cost)?0:cost,shop:d.shop,note:d.note};
+  const cost=toNum(d.cost),det=cleanDet(d.det,d.items);
+  const rec={id:d.id,car:c.id,d:d.d,km:Math.round(k),items:d.items,cost:(isNaN(cost)?0:cost)+detCost(det),shop:d.shop,note:d.note,det:det};
   const i=S.log.findIndex(l=>l.id===rec.id);if(i>=0)S.log[i]=rec;else S.log.push(rec);
   /* entries made from the log replace older "last time" records */
   Object.keys(c.last||{}).forEach(id=>{if(c.last[id].log===rec.id)delete c.last[id]});
@@ -2316,7 +2385,7 @@ function restoreFrom(text,fromDrive){
   const d=defaults();d.cars=p.cars;d.log=Array.isArray(p.log)?p.log:[];d.fuel=Array.isArray(p.fuel)?p.fuel:[];d.cur=p.cur||(p.cars[0]||{}).id||'';
   if(p.settings)Object.keys(d.settings).forEach(k=>{if(p.settings[k]!==undefined)d.settings[k]=p.settings[k]});
   d.settings.lang=LANG||d.settings.lang;
-  S=d;save();applyTheme();closeModal();view='home';render();toast(_('اترجّعت ')+n0(S.cars.length)+_(' عربية')+(fromDrive?_(' من Drive'):''));return true;
+  S=addLastToHistory(d);save();applyTheme();closeModal();view='home';render();toast(_('اترجّعت ')+n0(S.cars.length)+_(' عربية')+(fromDrive?_(' من Drive'):''));return true;
 }
 function showExport(){
   exportData={text:backupJson(),name:'carcare-backup-'+todayStr()+'.json',mime:'application/json'};
@@ -2435,13 +2504,14 @@ document.addEventListener('click',ev=>{
     case 'item':itemId=id;go('item');break;
     case 'lastset':lastSheet();break;
     case 'l-save':saveLast();break;
-    case 'l-clear':{const c=car();delete c.last[itemId];save();closeModal();render();toast(_('اتمسح'));break}
+    case 'l-clear':{const c=car(),x=c.last[itemId],l=x&&S.log.find(e=>e.id===x.log);if(l&&bare(l)){l.items=l.items.filter(i=>i!==itemId);if(!l.items.length)S.log=S.log.filter(e=>e!==l)}delete c.last[itemId];save();closeModal();render();toast(_('اتمسح'));break}
     case 'ivsave':{const c=car(),k=toNum($('#i-km').value),m=toNum($('#i-mo').value);
       if((isNaN(k)||k<=0)&&(isNaN(m)||m<=0)){toast(_('اكتب الكيلومترات أو الشهور'));break}
       c.cust=c.cust||{};const o=c.cust[itemId]||{};o.km=isNaN(k)||k<=0?0:Math.round(k);o.mo=isNaN(m)||m<=0?0:Math.round(m);c.cust[itemId]=o;save();render();toast(_('اتحفظت الفترة'));break}
     case 'ivreset':{const c=car(),o=(c.cust||{})[itemId];if(o){delete o.km;delete o.mo}save();render();toast(_('رجعت للمقترح'));break}
     case 'gchip':{const d=draft;if(!d)break;readLog();const i=d.items.indexOf(id);if(i>=0)d.items.splice(i,1);else d.items.push(id);
-      const on=i<0;if(t.classList.contains('on')!==on)t.classList.toggle('on',on);t.setAttribute('aria-pressed',String(on));break}
+      const on=i<0;if(t.classList.contains('on')!==on)t.classList.toggle('on',on);t.setAttribute('aria-pressed',String(on));$('#g-det').innerHTML=logDet();logTotal();break}
+    case 'dpos':{const d=draft;if(!d)break;d.det=d.det||{};const x=d.det[id]=d.det[id]||{},v=t.dataset.v,p=x.pos||[];x.pos=p.includes(v)?p.filter(q=>q!==v):p.concat(v);const on=x.pos.includes(v);t.classList.toggle('on',on);t.setAttribute('aria-pressed',String(on));break}
     case 'g-save':saveLog();break;
     case 'scan':startScan(t.dataset.src,t.dataset.t);break;
     case 'scanpick':{const inp=document.getElementById(t.dataset.t);if(inp)inp.value=t.dataset.v;document.querySelectorAll('.scanres .chip').forEach(b=>{const on=b===t;if(b.classList.contains('on')!==on)b.classList.toggle('on',on)});break}
